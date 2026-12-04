@@ -1,12 +1,81 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BillionArcade · 도움말</title>
-<link rel="stylesheet" href="./ui/i18n.css"><script src="./ui/strings.js"></script><script src="./ui/i18n.js"></script>
-<style>body{font:16px/1.7 system-ui,sans-serif;color:#192741;background:#f3f6fc;margin:0}main{max-width:860px;margin:32px auto;padding:0 20px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}h1{font-size:28px}h2{font-size:20px}section{background:white;border:1px solid #dce3ed;border-radius:16px;padding:18px 24px;margin:20px 0}a{color:#315bbe}code{background:#eff3fa;padding:2px 5px;border-radius:4px}</style></head>
-<body><main><header><h1>BillionArcade · 도움말</h1><a href="./">아케이드 홈</a></header>
-<section><h2>한글·영문 전환</h2><p>브라우저 상단의 언어 선택에서 한국어와 English를 전환합니다. 선택은 이 브라우저에 저장됩니다.</p><p>트레이의 Language / 언어 메뉴에서 언어를 선택합니다. 설치 마법사의 오른쪽 위에서도 선택할 수 있습니다.</p><p>입력 내용·기존 대화·사용자 작성 정책은 자동 번역하지 않습니다. AI의 새 설명은 요청 당시 선택한 언어를 따릅니다.</p></section>
-<section><h2>게임 실행</h2><p>게임 카드에서 게임을 선택합니다. 저장은 각 브라우저의 기기 저장소를 사용합니다.</p><p>루도·마작·블록 퍼즐·미니 팩토리·미니 카트·포인트 윙만 공개본에 포함합니다. 기본 설치 게임은 루도·마작·블록 퍼즐입니다.</p></section>
-<section><h2>관리자 · MCP 연결</h2><p>게임 제작·등록·수정은 클로드, ChatGPT, 지원되는 제미나이 MCP 클라이언트의 웹채팅에서 진행합니다. 관리자 화면은 MCP·터널·회원 설정을 관리합니다.</p><ol><li>서버 PC에서 관리자 로그인 후 터널 설정의 게임 및 회원·MCP 로그인용 HTTPS 연결을 켭니다.</li><li>관리자 홈의 https://게임터널주소/mcp를 AI 채팅의 사용자 지정 MCP 연결에 등록합니다.</li><li>OAuth 자동 등록을 선택하고 아케이드 관리자 비밀번호로 연결을 승인합니다.</li><li>게임 제작 가이드를 읽고 게임을 만들어 등록하도록 요청합니다. 트레이가 ZIP을 설치하면 등록 완료입니다.</li></ol><p>제미나이 일반 웹앱의 사용자 지정 연결은 현재 미국·영어 제한이 있어 한국 계정에서는 메뉴가 없을 수 있습니다.</p><p>내장 LLM API 키·CLI 연결과 대화 기능은 제거되었습니다. 기존 게임·관리자 암호·회원·개인 데이터는 보존합니다.</p><p data-i18n-skip>Game: 18188 · Administrator: 18189 · Members / OAuth consent: 18191</p></section>
-<section><h2>회원·상점 테스트</h2><p>회원 등록과 상품 주문은 테스트 기능입니다. 실제 청구나 유료 이용권 해제는 수행하지 않습니다.</p><p>사이트 운영에는 별도 인증, HTTPS, 방화벽 설정과 개인정보 고지가 필요합니다. 실제 결제는 연결되어 있지 않습니다.</p></section>
-<section><h2>설치 및 빌드</h2><p>GitHub Releases에서 BillionArcade-Setup.exe를 실행하거나, 소스에서 <code>installer/build.ps1</code>으로 설치 파일을 직접 빌드할 수 있습니다.</p><p data-i18n-skip>installer/build.ps1 · LICENSE · SECURITY.md · PRIVACY.md</p></section>
-<section><h2>저작권과 개인정보</h2><p>이 프로젝트는 MIT 라이선스로 배포되며(상업적 이용·수정·배포 허용), 외부 구성 요소 고지는 THIRD_PARTY_NOTICES.md를 확인하세요.</p><p data-i18n-skip><a href="https://github.com/OnTechnologyCo/BillionArcade">GitHub</a> · <a href="https://github.com/OnTechnologyCo/BillionArcade/blob/main/docs/PUBLIC_RELEASE_REVIEW.md">Publication review / 공개 검토</a></p></section>
-</main></body></html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EduVibeMaker · 사용 설명서</title>
+<style>
+  body{font:15.5px/1.75 system-ui,-apple-system,"Malgun Gothic",sans-serif;color:#0f172a;background:#f1f5f9;margin:0}
+  main{max-width:880px;margin:28px auto 48px;padding:0 20px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+  h1{font-size:26px;margin:0;color:#1e3a8a}
+  h2{font-size:19px;margin:0 0 10px;color:#0f172a}
+  section{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:20px 24px;margin:16px 0;box-shadow:0 4px 16px rgba(15,23,42,.04)}
+  a{color:#2563eb;text-decoration:none;font-weight:700}
+  a:hover{text-decoration:underline}
+  code{background:#eff6ff;color:#1d4ed8;padding:2px 6px;border-radius:5px;font:13.5px ui-monospace,Consolas,monospace}
+  ul,ol{padding-left:22px;margin:8px 0}
+  li{margin:5px 0}
+  .pill-row{display:flex;gap:8px;flex-wrap:wrap}
+  .pill{display:inline-block;padding:6px 12px;border-radius:999px;background:#dbeafe;color:#1e40af;font-size:13px;font-weight:800}
+  .tip{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:12px 14px;color:#166534;font-size:14px;margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>🎓 EduVibeMaker · 사용 설명서</h1>
+    <div class="pill-row">
+      <a class="pill" href="http://127.0.0.1:18188/">📚 교실 홈</a>
+      <a class="pill" href="http://127.0.0.1:18188/teacher">👩‍🏫 교사 스튜디오</a>
+      <a class="pill" href="http://127.0.0.1:18188/community">🏆 우리 반 자랑</a>
+      <a class="pill" href="http://127.0.0.1:18189/">🤖 AI MCP 관리자</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>1. EduVibeMaker란?</h2>
+    <p><strong>EduVibeMaker</strong>는 초·중·고 선생님이 자연어 AI 대화(Claude · ChatGPT · Gemini MCP)로 게임형 교과 학습 프로그램을 만들고, 학생들이 별도 앱 설치 없이 교실 크롬북·태블릿·PC 브라우저에서 즐겁게 학습할 수 있는 무료 오픈소스(MIT) 교실 스튜디오입니다.</p>
+    <ul>
+      <li><strong>초등 수학 · 분수 피자 팩토리 (<code>fraction-pizza-lab</code>):</strong> 피자를 2~8등분하며 단위분수·동치분수(<code>1/2 = 3/6</code>, <code>3/4 = 6/8</code>) 체득</li>
+      <li><strong>중등 수학 · 일차함수 레이저 랩 (<code>linear-laser-lab</code>):</strong> 좌표평면에서 기울기 <em>a</em>와 <em>y</em>절편 <em>b</em>를 조절해 목표 크리스탈 명중</li>
+      <li><strong>고등 영어 · 수능 영단어 문맥 챌린지 (<code>vocab-context-rush</code>):</strong> 문맥 추론 + 어원 힌트 + 종료 시 개인별 자동 오답 노트 생성</li>
+      <li><strong>전 학년 · 우리 반 퀴즈 배틀 빌더 (<code>class-quiz-battle</code>):</strong> 기본 교과 덱 3종 + 선생님 커스텀 문제 즉시 실행</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. 교실 수업 진행 &amp; 학생 접속 방법</h2>
+    <ol>
+      <li>작업 표시줄 우측 하단의 <strong>초록색 학사모 트레이 아이콘</strong>을 확인합니다.</li>
+      <li>트레이 우클릭 → <strong>「학생 접속 주소 복사 (같은 Wi-Fi용)」</strong>을 눌러 교사 PC의 LAN 주소(예: <code>http://192.168.0.15:18188</code>)를 복사해 학생들에게 공유합니다.</li>
+      <li>학생들은 브라우저에서 접속해 학급 코드와 이름(또는 학생 회원가입)으로 로그인한 뒤 수업을 진행합니다.</li>
+      <li>수업 완료 후 <strong>「우리 반 자랑 게시판」</strong>(<code>/community</code>)에 성취 카드를 올리고 친구·선생님과 응원 댓글을 나눌 수 있습니다.</li>
+    </ol>
+    <div class="tip">💡 <strong>교사 스튜디오 접속:</strong> <code>http://127.0.0.1:18188/teacher</code> · 기본 PIN은 <code>1234</code>입니다. 학급 과제 배포, 제출 결과·오답 분석, 칭찬 도장·비공개 지도 메모, 학생별 A4 인쇄/PDF 종합 리포트, 엑셀용 UTF-8 CSV 내보내기를 지원합니다.</div>
+  </section>
+
+  <section>
+    <h2>3. AI MCP 연결 (Claude · ChatGPT · Gemini로 새 수업 만들기)</h2>
+    <ol>
+      <li>트레이 우클릭 → <strong>「관리자 설정 코드 · 교사 PIN 확인」</strong>을 눌러 최초 관리자 설정 코드를 복사합니다.</li>
+      <li>트레이 우클릭 → <strong>「AI MCP 연결 · 관리자 화면 열기」</strong>(<code>http://127.0.0.1:18189/</code>)에서 최초 설정 코드를 입력해 관리자 비밀번호를 설정합니다.</li>
+      <li>터널 설정(<code>SSHTunnel</code> 또는 HTTPS)을 켠 뒤, 발급된 <code>https://.../mcp</code> 주소를 Claude·ChatGPT·Gemini MCP 클라이언트에 연결합니다.</li>
+      <li>AI 채팅에서 <em>"초5 약수와 배수 인터랙티브 학습 게임 만들어서 교실에 등록해줘"</em> 라고 요청하면 <code>LESSON_DEV_GUIDE.md</code> 규칙에 맞춰 자동으로 제작·등록됩니다.</li>
+    </ol>
+    <p><code>교실 포털: 18188 · AI MCP 관리자: 18189 · OAuth 인증: 18191</code></p>
+  </section>
+
+  <section>
+    <h2>4. 개인정보 보호 &amp; 오픈소스 라이선스</h2>
+    <p>모든 학급·학생·리포트·커뮤니티 데이터는 외부 서버가 아닌 교사 PC의 로컬 <code>data/</code> 폴더에만 안전하게 저장되며, 외부 CDN 의존성이 없어 학교 방화벽·오프라인 환경에서도 안정적으로 동작합니다.</p>
+    <p>MIT 라이선스로 누구나 학교·학원·개인 학습에 무료로 사용할 수 있습니다.</p>
+    <p>
+      <a href="https://github.com/OnTechnologyCo/EduVibeMaker" target="_blank" rel="noopener">GitHub 저장소</a> ·
+      <a href="https://github.com/OnTechnologyCo/EduVibeMaker/releases/latest" target="_blank" rel="noopener">최신 Windows 설치 파일</a> ·
+      <a href="https://ontechnologyco.github.io/EduVibeMaker/" target="_blank" rel="noopener">웹 라이브 데모 (Open Agentic Web)</a>
+    </p>
+  </section>
+</main>
+</body>
+</html>

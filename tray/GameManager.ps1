@@ -1,4 +1,4 @@
-﻿# 억만 아케이드 게임 가져오기·관리 (ArcadeTray.ps1에서 불러서 쓴다)
+﻿# EduVibeMaker 수업 활동 가져오기·관리 (ArcadeTray.ps1에서 불러서 쓴다)
 # - 게임 패키지 = index.html + game.json (+ cover.*, 기타 파일)을 담은 zip 또는 폴더
 # - games\import 에 zip을 넣으면 자동으로 등록한다. 결과 zip은 import\done / import\failed 로 옮긴다.
 # - 같은 ID가 이미 있으면 기존 폴더를 _backup 으로 옮기고 교체한다.
@@ -238,7 +238,7 @@ function Update-GameManagerList {
 
 function Get-SelectedGame {
   if ($script:mgrList.SelectedItems.Count -eq 0) {
-    [void][BillionArcadeUi.Messages]::Show($script:mgrForm, '목록에서 게임을 먼저 선택하세요.', '게임 관리')
+    [void][BillionArcadeUi.Messages]::Show($script:mgrForm, '목록에서 수업 활동을 먼저 선택하세요.', '수업 활동 관리')
     return $null
   }
   return $script:mgrList.SelectedItems[0].Tag
@@ -267,7 +267,7 @@ function Show-GameManager {
   if ($script:mgrForm -and -not $script:mgrForm.IsDisposed) { Update-GameManagerList; $script:mgrForm.Activate(); return }
 
   $form = New-Object System.Windows.Forms.Form
-  $form.Text = '억만 아케이드 - 게임 관리'
+  $form.Text = 'EduVibeMaker - 수업 활동 관리'
   $form.ClientSize = New-Object System.Drawing.Size(820, 460)
   $form.MinimumSize = New-Object System.Drawing.Size(640, 360)
   $form.StartPosition = 'CenterScreen'
@@ -308,7 +308,7 @@ function Show-GameManager {
 
   $bZip.Add_Click({
     $dlg = New-Object System.Windows.Forms.OpenFileDialog
-    $dlg.Title = [BillionArcadeUi.Language]::Text('게임 zip 선택'); $dlg.Filter = '게임 패키지 (*.zip)|*.zip'; $dlg.Multiselect = $true
+    $dlg.Title = [BillionArcadeUi.Language]::Text('수업 활동 zip 선택'); $dlg.Filter = '수업 패키지 (*.zip)|*.zip'; $dlg.Multiselect = $true
     if ($dlg.ShowDialog($script:mgrForm) -eq 'OK') {
       foreach ($f in $dlg.FileNames) { Invoke-ManualImport ${function:Import-GameZip} $f ([IO.Path]::GetFileName($f)) }
     }
