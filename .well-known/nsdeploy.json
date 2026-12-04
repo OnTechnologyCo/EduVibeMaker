@@ -1,0 +1,19 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "eduvibe_classroom",
+      "front_man": "classroom_coordinator",
+      "aliases": [
+        "eduvibe_classroom",
+        "classroom_coordinator",
+        "eduvibemaker"
+      ],
+      "url": "eduvibe_classroom"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

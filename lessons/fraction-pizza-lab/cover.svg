@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#c2410c"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="575" cy="225" r="150" fill="#fde68a" stroke="#92400e" stroke-width="16"/>
+  <path d="M575,225 L575,75 A150,150 0 0,1 725,225 Z" fill="#ef4444" opacity="0.85"/>
+  <path d="M575,225 L725,225 A150,150 0 0,1 575,375 Z" fill="#ef4444" opacity="0.85"/>
+  <path d="M575,225 L575,375 A150,150 0 0,1 425,225 Z" fill="#ef4444" opacity="0.85"/>
+  <line x1="575" y1="75" x2="575" y2="375" stroke="#fff7ed" stroke-width="5"/>
+  <line x1="425" y1="225" x2="725" y2="225" stroke="#fff7ed" stroke-width="5"/>
+  <circle cx="625" cy="155" r="16" fill="#991b1b"/>
+  <circle cx="655" cy="275" r="16" fill="#991b1b"/>
+  <circle cx="520" cy="285" r="16" fill="#991b1b"/>
+  <text x="48" y="168" fill="#fff" font-family="sans-serif" font-weight="900" font-size="52">분수 피자</text>
+  <text x="48" y="230" fill="#fef08a" font-family="sans-serif" font-weight="900" font-size="52">팩토리</text>
+  <text x="48" y="286" fill="#ffedd5" font-family="sans-serif" font-weight="600" font-size="22">피자를 등분해 3/4 · 크기가 같은 분수</text>
+  <text x="48" y="318" fill="#ffedd5" font-family="sans-serif" font-weight="600" font-size="22">주문을 완성하는 인터랙티브 실습</text>
+  <rect x="48" y="352" width="142" height="46" rx="12" fill="#fff"/>
+  <text x="119" y="382" text-anchor="middle" fill="#c2410c" font-family="sans-serif" font-weight="900" font-size="22">3 / 4 완성!</text>
+</svg>

@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>일차함수 레이저 랩 · EduVibeMaker</title>
+<script src="../../eduvibe-sdk-static.js"></script>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--ink:#f8fafc;--muted:#94a3b8;--cyan:#38bdf8;--yellow:#facc15;--green:#22c55e;--red:#ef4444;--line:#334155}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#1e3a8a,#0f172a 60%);color:var(--ink);font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif}
+.app{max-width:980px;margin:0 auto;padding:18px 16px 48px}
+.hud{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;background:rgba(30,41,59,.9);border:1px solid var(--line);border-radius:16px;padding:12px 18px;margin-bottom:18px;font-weight:800}
+.hud span{color:var(--cyan)}
+.stage{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+@media(max-width:780px){.stage{grid-template-columns:1fr}}
+.panel{background:rgba(30,41,59,.92);border:1px solid var(--line);border-radius:20px;padding:18px}
+
+canvas{width:100%;max-width:480px;aspect-ratio:1/1;display:block;margin:0 auto;border-radius:14px;background:#0b1220;border:1px solid #334155}
+.eq-box{text-align:center;padding:14px;border-radius:14px;background:#0b1220;border:1px solid #38bdf8;margin-bottom:14px}
+.eq-formula{font:900 32px ui-monospace,Consolas,monospace;color:var(--cyan)}
+.eq-sub{font-size:13px;color:var(--muted);margin-top:4px}
+
+.slider-group{margin-bottom:14px}
+.slider-head{display:flex;justify-content:space-between;font-weight:700;font-size:14.5px;margin-bottom:6px}
+.slider-head b{color:var(--yellow);font-size:17px}
+input[type=range]{width:100%;accent-color:#38bdf8;cursor:pointer}
+
+.mission-box{padding:12px 14px;border-radius:12px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.35);margin-bottom:14px;font-size:13.5px;line-height:1.5}
+.btn-row{display:flex;gap:10px;margin-top:12px}
+.btn{flex:1;padding:13px;border-radius:12px;border:0;font:800 15.5px inherit;cursor:pointer}
+.btn.fire{background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;box-shadow:0 4px 0 #1e40af}
+.btn.hint{background:#334155;color:#fde047;flex:0.55}
+.fb{margin-top:12px;padding:12px;border-radius:12px;font-size:13.5px;font-weight:700;line-height:1.5;display:none}
+.fb.ok{display:block;background:rgba(34,197,94,.18);color:#86efac;border:1px solid #22c55e}
+.fb.err{display:block;background:rgba(239,68,68,.18);color:#fca5a5;border:1px solid #ef4444}
+.fb.info{display:block;background:rgba(250,204,21,.15);color:#fde047;border:1px solid #facc15}
+
+.done-card{background:var(--card);border:2px solid #22c55e;border-radius:22px;padding:28px;text-align:center}
+.stats{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:16px 0}
+.st{background:#0f172a;border:1px solid var(--line);border-radius:14px;padding:12px 18px;font-weight:700}
+.st b{display:block;font-size:22px;color:var(--cyan)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="hud">
+    <div>스테이지 <span id="stTxt">1 / 8</span></div>
+    <div>점수 <span id="scTxt">0</span>점</div>
+    <div>연속 명중 <span id="strTxt">0</span>⚡</div>
+    <div>시간 <span id="tmTxt">0초</span></div>
+  </div>
+
+  <div id="playArea" class="stage">
+    <section class="panel">
+      <canvas id="grid" width="480" height="480"></canvas>
+    </section>
+    <section class="panel">
+      <div class="mission-box" id="missionTxt"></div>
+      <div class="eq-box">
+        <div class="eq-formula" id="eqFormula">y = 1x + 0</div>
+        <div class="eq-sub">파란 다이아몬드(목표 좌표) 2개를 동시에 통과하도록 직선을 맞추세요</div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-head"><span>기울기 a (x가 1 커질 때 y의 변화량)</span><b id="aVal">1</b></div>
+        <input id="aSlider" type="range" min="-3" max="3" step="0.5" value="1">
+      </div>
+      <div class="slider-group">
+        <div class="slider-head"><span>y절편 b (y축과 만나는 점)</span><b id="bVal">0</b></div>
+        <input id="bSlider" type="range" min="-5" max="5" step="1" value="0">
+      </div>
+
+      <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;color:#cbd5e1;margin-bottom:8px;cursor:pointer">
+        <input type="checkbox" id="showSlope" checked> 기울기 삼각형 (Δx, Δy) 보조선 보기
+      </label>
+
+      <div class="btn-row">
+        <button type="button" class="btn hint" id="hintBtn">힌트</button>
+        <button type="button" class="btn fire" id="fireBtn">레이저 발사!</button>
+      </div>
+      <div class="fb" id="fb"></div>
+    </section>
+  </div>
+  <div id="doneArea" class="done-card" hidden></div>
+</div>
+
+<script>
+EduVibe.mountTopBar(null, '일차함수 레이저 랩 (중등 수학)');
+
+const LEVELS = [
+  { name: '정비례 기본 (y = x + 1)', targets: [[0, 1], [3, 4]], aAns: 1, bAns: 1, hint: 'y축과 (0, 1)에서 만나므로 b = 1, x가 3 커질 때 y도 3 커지므로 a = 1이에요.' },
+  { name: '양의 기울기 (y = 2x - 1)', targets: [[0, -1], [2, 3]], aAns: 2, bAns: -1, hint: 'y절편은 (0, -1) → b = -1! x가 2 증가할 때 y가 4 증가하므로 a = 4/2 = 2입니다.' },
+  { name: '음의 기울기 (y = -x + 3)', targets: [[0, 3], [3, 0]], aAns: -1, bAns: 3, hint: '오른쪽 아래로 내려가는 직선이에요! y절편 b = 3, x가 3 커질 때 y는 -3 변하므로 a = -1.' },
+  { name: '분수 기울기 (y = 0.5x + 2)', targets: [[0, 2], [4, 4]], aAns: 0.5, bAns: 2, hint: 'x가 4 커질 때 y가 2 커지므로 기울기 a = 2/4 = 0.5입니다.' },
+  { name: '상수함수 (y = 3)', targets: [[-4, 3], [4, 3]], aAns: 0, bAns: 3, hint: 'x값이 변해도 y값이 항상 3으로 같아요. 기울기 a = 0, y절편 b = 3!' },
+  { name: '음수 절편·급한 기울기 (y = 2x - 4)', targets: [[1, -2], [3, 2]], aAns: 2, bAns: -4, hint: '두 점 (1,-2), (3,2)의 기울기는 (2-(-2))/(3-1)=2! y = 2x + b에 (1,-2)를 대입하면 b = -4.' },
+  { name: '음의 분수 기울기 (y = -0.5x + 1)', targets: [[-2, 2], [4, -1]], aAns: -0.5, bAns: 1, hint: 'x가 6 커질 때 y가 -3 변하므로 기울기 a = -3/6 = -0.5, y축 교점은 (0, 1).' },
+  { name: '최종 마스터 (y = -1.5x + 2)', targets: [[-2, 5], [2, -1]], aAns: -1.5, bAns: 2, hint: '기울기 a = (-1 - 5) / (2 - (-2)) = -6/4 = -1.5, y절편 b = 2!' },
+];
+
+const cv = document.getElementById('grid');
+const ctx = cv.getContext('2d');
+const $a = document.getElementById('aSlider');
+const $b = document.getElementById('bSlider');
+const $fb = document.getElementById('fb');
+
+let idx = 0, score = 0, streak = 0, firstOk = 0, failed = false, laserFlash = 0;
+const wrongTopics = [];
+const startMs = Date.now();
+const tm = setInterval(() => { document.getElementById('tmTxt').textContent = Math.floor((Date.now() - startMs) / 1000) + '초'; }, 500);
+
+const MIN = -6, MAX = 6;
+const toPx = x => ((x - MIN) / (MAX - MIN)) * 480;
+const toPy = y => ((MAX - y) / (MAX - MIN)) * 480;
+
+function formatEq(a, b) {
+  const aStr = a === 0 ? '' : (a === 1 ? 'x' : (a === -1 ? '-x' : `${a}x`));
+  if (!aStr) return `y = ${b}`;
+  if (b === 0) return `y = ${aStr}`;
+  return b > 0 ? `y = ${aStr} + ${b}` : `y = ${aStr} - ${Math.abs(b)}`;
+}
+
+function draw() {
+  const a = parseFloat($a.value);
+  const b = parseFloat($b.value);
+  document.getElementById('aVal').textContent = a;
+  document.getElementById('bVal').textContent = b;
+  document.getElementById('eqFormula').textContent = formatEq(a, b);
+
+  ctx.clearRect(0, 0, 480, 480);
+  // Grid
+  for (let i = MIN; i <= MAX; i++) {
+    const p = toPx(i);
+    ctx.strokeStyle = i === 0 ? '#94a3b8' : '#1e293b';
+    ctx.lineWidth = i === 0 ? 2.2 : 1;
+    ctx.beginPath(); ctx.moveTo(p, 0); ctx.lineTo(p, 480); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, p); ctx.lineTo(480, p); ctx.stroke();
+    if (i !== 0 && i % 2 === 0) {
+      ctx.fillStyle = '#64748b'; ctx.font = '12px monospace';
+      ctx.fillText(String(i), toPx(i) + 3, toPy(0) + 14);
+      ctx.fillText(String(i), toPx(0) + 5, toPy(i) - 4);
+    }
+  }
+
+  // Slope triangle helper
+  if (document.getElementById('showSlope').checked && a !== 0) {
+    const x1 = 0, y1 = b, x2 = 2, y2 = a * 2 + b;
+    ctx.strokeStyle = 'rgba(250,204,21,0.7)';
+    ctx.setLineDash([5, 4]);
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(toPx(x1), toPy(y1));
+    ctx.lineTo(toPx(x2), toPy(y1));
+    ctx.lineTo(toPx(x2), toPy(y2));
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#fde047';
+    ctx.font = 'bold 12px sans-serif';
+    ctx.fillText('Δx = +2', toPx(0.6), toPy(y1) + (a > 0 ? 15 : -8));
+    ctx.fillText(`Δy = ${a * 2 > 0 ? '+' : ''}${a * 2}`, toPx(2.15), toPy((y1 + y2) / 2));
+  }
+
+  // Line y = ax + b
+  const yL = a * MIN + b, yR = a * MAX + b;
+  ctx.strokeStyle = laserFlash > 0 ? '#4ade80' : '#38bdf8';
+  ctx.lineWidth = laserFlash > 0 ? 6 : 3.5;
+  ctx.beginPath();
+  ctx.moveTo(toPx(MIN), toPy(yL));
+  ctx.lineTo(toPx(MAX), toPy(yR));
+  ctx.stroke();
+
+  // y-intercept dot
+  ctx.fillStyle = '#facc15';
+  ctx.beginPath(); ctx.arc(toPx(0), toPy(b), 6, 0, Math.PI * 2); ctx.fill();
+
+  // Target crystals
+  const lv = LEVELS[idx];
+  lv.targets.forEach(([tx, ty]) => {
+    const px = toPx(tx), py = toPy(ty);
+    const hit = Math.abs(a * tx + b - ty) < 0.01;
+    ctx.save();
+    ctx.translate(px, py);
+    ctx.fillStyle = hit ? '#22c55e' : '#f43f5e';
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(0, -13); ctx.lineTo(13, 0); ctx.lineTo(0, 13); ctx.lineTo(-13, 0); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 12px monospace';
+    ctx.fillText(`(${tx},${ty})`, 14, -8);
+    ctx.restore();
+  });
+}
+
+function loadLevel() {
+  const lv = LEVELS[idx];
+  failed = false; laserFlash = 0;
+  $a.value = 1; $b.value = 0;
+  document.getElementById('stTxt').textContent = `${idx + 1} / ${LEVELS.length}`;
+  const coords = lv.targets.map(([x, y]) => `(${x}, ${y})`).join(' , ');
+  document.getElementById('missionTxt').innerHTML = `<strong>미션 ${idx + 1}:</strong> 목표 좌표 <strong>${coords}</strong> 두 점을 모두 통과하는 일차함수 <code>y = ax + b</code>를 찾으세요!`;
+  $fb.className = 'fb'; $fb.textContent = '';
+  draw();
+}
+
+$a.oninput = draw;
+$b.oninput = draw;
+document.getElementById('showSlope').onchange = draw;
+document.getElementById('hintBtn').onclick = () => {
+  $fb.className = 'fb info';
+  $fb.textContent = '힌트: ' + LEVELS[idx].hint;
+};
+
+document.getElementById('fireBtn').onclick = () => {
+  const a = parseFloat($a.value), b = parseFloat($b.value);
+  const lv = LEVELS[idx];
+  const allHit = lv.targets.every(([tx, ty]) => Math.abs(a * tx + b - ty) < 0.01);
+  if (allHit) {
+    EduVibe.sfxCorrect();
+    laserFlash = 1; draw();
+    streak += 1;
+    if (!failed) firstOk += 1;
+    const pts = failed ? 80 : 100 + Math.min(streak - 1, 5) * 15;
+    score += pts;
+    document.getElementById('scTxt').textContent = score;
+    document.getElementById('strTxt').textContent = streak;
+    $fb.className = 'fb ok';
+    $fb.textContent = `명중! ${formatEq(a, b)} 직선이 모든 크리스탈을 관통했습니다! (+${pts}점)`;
+    setTimeout(() => {
+      idx += 1;
+      if (idx < LEVELS.length) loadLevel();
+      else finish();
+    }, 1150);
+  } else {
+    EduVibe.sfxWrong();
+    streak = 0; document.getElementById('strTxt').textContent = 0;
+    if (!failed) { failed = true; wrongTopics.push(lv.name); }
+    const [tx, ty] = lv.targets[0];
+    $fb.className = 'fb err';
+    $fb.textContent = `빗나갔어요! 현재 직선 ${formatEq(a, b)}에서는 x=${tx}일 때 y=${a * tx + b}입니다. 목표 (${tx}, ${ty})에 맞춰 보세요!`;
+  }
+};
+
+async function finish() {
+  clearInterval(tm);
+  EduVibe.sfxWin();
+  const durationSec = Math.max(1, Math.round((Date.now() - startMs) / 1000));
+  const accuracy = Math.round((firstOk / LEVELS.length) * 100);
+  const rep = await EduVibe.reportResult({
+    lessonId: 'linear-laser-lab',
+    lessonTitle: '일차함수 레이저 랩',
+    gradeLevel: 'middle',
+    subject: '수학',
+    score,
+    maxScore: 1050,
+    accuracy,
+    durationSec,
+    wrongItems: wrongTopics,
+    bestKey: 'ev_linear_best',
+  });
+  document.getElementById('playArea').hidden = true;
+  const d = document.getElementById('doneArea');
+  d.hidden = false;
+  d.innerHTML =
+    `<h2 style="color:#4ade80;margin:0 0 8px">일차함수 레이저 랩 클리어!</h2>` +
+    `<p style="color:#cbd5e1;margin:0">기울기 a와 y절편 b의 원리를 완벽하게 정복했습니다.</p>` +
+    `<div class="stats"><div class="st">총점<b>${score}점</b></div><div class="st">첫 시도 정답률<b>${accuracy}%</b></div><div class="st">소요 시간<b>${durationSec}초</b></div></div>` +
+    `<p style="font-weight:700;color:${rep.ok ? '#4ade80' : '#facc15'}">${rep.ok ? '✓ 교사 성취도 대시보드에 결과가 자동 전송되었습니다!' : '결과 저장 완료'}</p>` +
+    (wrongTopics.length ? `<p style="color:#fca5a5;font-size:13.5px">복습 개념: ${wrongTopics.join(', ')}</p>` : '') +
+    `<div id="shareSlot"></div>` +
+    `<div class="btn-row" style="max-width:420px;margin:18px auto 0"><button class="btn fire" onclick="location.reload()">다시 도전</button><button class="btn hint" onclick="location.href='/'">교실 홈</button></div>`;
+  EduVibe.renderShareWidget(document.getElementById('shareSlot'), {
+    lessonId: 'linear-laser-lab', lessonTitle: '일차함수 레이저 랩', resultId: rep.record?.id, score, maxScore: 1050, accuracy, durationSec
+  });
+}
+
+loadLevel();
+</script>
+</body>
+</html>

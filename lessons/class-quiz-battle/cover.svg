@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#065f46"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect x="440" y="68" width="310" height="314" rx="22" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+  <rect x="466" y="100" width="258" height="44" rx="12" fill="#fff"/>
+  <text x="595" y="129" text-anchor="middle" fill="#065f46" font-family="sans-serif" font-weight="800" font-size="18">초등 과학 · 상식 덱</text>
+  <rect x="466" y="158" width="258" height="44" rx="12" fill="#d1fae5"/>
+  <text x="595" y="187" text-anchor="middle" fill="#065f46" font-family="sans-serif" font-weight="800" font-size="18">중등 역사 · 사회 덱</text>
+  <rect x="466" y="216" width="258" height="44" rx="12" fill="#a7f3d0"/>
+  <text x="595" y="245" text-anchor="middle" fill="#065f46" font-family="sans-serif" font-weight="800" font-size="18">정보 · AI 리터러시 덱</text>
+  <rect x="466" y="286" width="258" height="58" rx="14" fill="#facc15"/>
+  <text x="595" y="322" text-anchor="middle" fill="#1e293b" font-family="sans-serif" font-weight="900" font-size="20">+ 교사 CSV 직접 입력</text>
+  <text x="48" y="168" fill="#fff" font-family="sans-serif" font-weight="900" font-size="48">우리 반 퀴즈</text>
+  <text x="48" y="230" fill="#fde047" font-family="sans-serif" font-weight="900" font-size="48">배틀 빌더</text>
+  <text x="48" y="286" fill="#d1fae5" font-family="sans-serif" font-weight="600" font-size="21">선생님이 문제를 붙여넣으면 10초 만에</text>
+  <text x="48" y="318" fill="#d1fae5" font-family="sans-serif" font-weight="600" font-size="21">우리 반 전용 형성평가 게임 완성</text>
+</svg>

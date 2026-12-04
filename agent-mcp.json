@@ -1,0 +1,8 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "eduvibe_classroom",
+  "front_man": "classroom_coordinator",
+  "available": false,
+  "self_hosted_mcp": "https://github.com/OnTechnologyCo/EduVibeMaker",
+  "reason": "Static browser-native Open Agentic Website; full remote OAuth PKCE /mcp is included in the EduVibeMaker Windows installer and Node.js server."
+}
