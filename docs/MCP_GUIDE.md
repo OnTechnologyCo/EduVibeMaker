@@ -1,6 +1,6 @@
-# 억만 아케이드 MCP 연결 · 외부 AI 채팅으로 게임 만들기
+# EduVibeMaker MCP 연결 · 외부 AI 채팅으로 초·중·고 수업 활동 만들기
 
-2026-10-24. 내장 LLM 제작실 대신 외부 AI 채팅의 모델·대화 기능을 사용합니다. 서버에는 LLM API 키나 Claude/Codex/Gemini CLI가 필요하지 않습니다. 기존 관리자 비밀번호, 회원 데이터, 게임, 저장된 개인 설정과 이전 제작실 대화 파일은 유지됩니다. 이전 제작실 UI/API는 제거되며 옛 대화는 새 MCP 프로젝트로 자동 변환하지 않습니다.
+외부 AI 채팅(Claude · ChatGPT · Gemini)의 모델과 대화 기능을 활용해 **초·중·고 인터랙티브 교육 활동(수업용 게임·시뮬레이션·퀴즈)**을 제작하고 교실 포털에 즉시 배포하는 안내서입니다. 서버에는 LLM API 키나 CLI가 필요하지 않습니다.
 
 ## 연결
 
@@ -48,13 +48,13 @@
 
 ## LLM 작업 절차
 
-1. `arcade_status`로 서버 상태를 확인하고 `arcade_read_guide`의 `document=game`, `document=rights`를 읽습니다.
-2. 새 게임은 `arcade_open_project`에 `{game_id:"my-game",mode:"new",title:"게임 이름"}`을 전달합니다.
+1. `arcade_status`로 서버 상태를 확인하고 `arcade_read_guide`의 `document="lesson"`(구 `game` 호환), `document="rights"`를 반드시 먼저 읽습니다.
+2. 새 수업 활동은 `arcade_open_project`에 `{game_id:"element-molecule-lab",mode:"new",title:"원소기호 분자 조합 랩"}`을 전달합니다.
 3. 수정은 `arcade_list_games`로 ID를 확인한 다음 `mode:"update"`로 작업 사본을 만듭니다. `arcade_get_project`, `arcade_read_file`로 실제 파일을 읽습니다.
-4. `arcade_write_files`에 `project_id`, 최신 `expected_revision`, `files:[{path,content}]`를 전달합니다. 여러 번 나눠 저장할 수 있으며 호출마다 revision이 증가합니다. 동시에 다른 채팅이 고친 경우 최신 revision을 다시 읽습니다.
-5. 신규 게임은 `index.html`, `game.json`, `CREDITS.txt`, `RIGHTS_MANIFEST.json`을 작성합니다. manifest의 `files` 배열에는 자기 자신을 제외한 각 파일의 `path`, `method`(제작/출처 기록)가 필요합니다. 등록 시 해시와 크기를 실제 내용으로 갱신합니다. 외부 자료는 가이드의 출처·권리 항목을 추가합니다.
-6. `arcade_validate_project`로 기본 검사를 수행합니다. 반환되는 preview_url로 조작·화면·저장·성능을 별도 확인합니다. sandbox 미리보기는 저장소와 네트워크가 제한됩니다. 미리보기 검사가 실제 게임 URL의 저장 호환성을 보장하지 않습니다.
-7. 사용자가 요청한 등록/수정 범위에 맞게 `arcade_publish_project`에 최신 revision과 `reviewed:true`를 전달합니다. 서버는 ZIP을 `import/`에 넣습니다. **트레이가 실행 중이어야 설치가 진행됩니다.**
+4. `arcade_write_files`에 `project_id`, 최신 `expected_revision`, `files:[{path,content}]`를 전달합니다. `index.html`에는 반드시 `/ui/eduvibe-sdk.js`를 로드해 `EduVibe.mountTopBar()`, `EduVibe.reportResult()`, `EduVibe.renderShareWidget()`을 연동하고, `game.json`에 `gradeLevel`·`gradeLabel`·`subject`·`learningObjective`·`estimatedMinutes`를 작성합니다.
+5. 신규 수업 활동은 `index.html`, `game.json`, `cover.svg`, `CREDITS.txt`, `RIGHTS_MANIFEST.json`을 작성합니다. manifest의 `files` 배열에는 자기 자신을 제외한 각 파일의 `path`, `method`(제작/출처 기록)가 필요합니다.
+6. `arcade_validate_project`로 기본 검사를 수행합니다. 반환되는 `preview_host_url`로 조작·화면·교육적 정확성을 별도 확인합니다.
+7. 선생님이 요청한 등록/수정 범위에 맞게 `arcade_publish_project`에 최신 revision과 `reviewed:true`를 전달합니다. 서버는 ZIP을 `import/`에 넣습니다. **트레이가 실행 중이어야 설치가 진행됩니다.**
 8. `arcade_get_project`의 publication을 확인합니다. `queued`는 대기, `installed`는 등록 완료, `failed`는 실패입니다. 대기 상태를 완료라고 보고하지 마세요. 완료된 작업의 추가 수정은 새 `mode:update` 작업으로 진행합니다.
 
 작업 도구: `arcade_upload_asset`, `arcade_status`, `arcade_read_guide`, `arcade_list_games`, `arcade_list_projects`, `arcade_open_project`, `arcade_get_project`, `arcade_read_file`, `arcade_write_files`, `arcade_validate_project`, `arcade_publish_project`.
