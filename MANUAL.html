@@ -3,79 +3,228 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EduVibeMaker · 사용 설명서</title>
+<title>EduVibeMaker · 선생님을 위한 단계별 사용 설명서</title>
 <style>
-  body{font:15.5px/1.75 system-ui,-apple-system,"Malgun Gothic",sans-serif;color:#0f172a;background:#f1f5f9;margin:0}
-  main{max-width:880px;margin:28px auto 48px;padding:0 20px}
-  header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
-  h1{font-size:26px;margin:0;color:#1e3a8a}
-  h2{font-size:19px;margin:0 0 10px;color:#0f172a}
-  section{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:20px 24px;margin:16px 0;box-shadow:0 4px 16px rgba(15,23,42,.04)}
-  a{color:#2563eb;text-decoration:none;font-weight:700}
-  a:hover{text-decoration:underline}
-  code{background:#eff6ff;color:#1d4ed8;padding:2px 6px;border-radius:5px;font:13.5px ui-monospace,Consolas,monospace}
-  ul,ol{padding-left:22px;margin:8px 0}
-  li{margin:5px 0}
-  .pill-row{display:flex;gap:8px;flex-wrap:wrap}
-  .pill{display:inline-block;padding:6px 12px;border-radius:999px;background:#dbeafe;color:#1e40af;font-size:13px;font-weight:800}
-  .tip{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:12px 14px;color:#166534;font-size:14px;margin-top:10px}
+  :root{--bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#475569;--brand:#2563eb;--emerald:#059669;--amber:#d97706;--line:#e2e8f0}
+  *{box-sizing:border-box}
+  body{font:15.5px/1.75 system-ui,-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);margin:0}
+  main{max-width:900px;margin:0 auto;padding:24px 18px 64px}
+  .hero{background:linear-gradient(135deg,#1e3a8a,#2563eb 60%,#0284c7);color:#fff;border-radius:22px;padding:28px 26px;margin-bottom:22px;box-shadow:0 12px 32px rgba(37,99,235,.18)}
+  .hero h1{margin:0 0 8px;font-size:26px;font-weight:900}
+  .hero p{margin:0 0 16px;opacity:.94;font-size:15px}
+  .quick-links{display:flex;gap:8px;flex-wrap:wrap}
+  .qbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;text-decoration:none;font-weight:800;font-size:13.5px;border:1px solid rgba(255,255,255,.3)}
+  .qbtn:hover{background:rgba(255,255,255,.28)}
+  .qbtn.primary{background:#fff;color:#1d4ed8}
+
+  .step-card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:22px 24px;margin-bottom:18px;box-shadow:0 6px 20px rgba(15,23,42,.04)}
+  .step-head{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+  .step-num{display:inline-flex;align-items:center;justify-content:center;padding:5px 13px;border-radius:999px;background:#dbeafe;color:#1d4ed8;font-weight:900;font-size:13px;letter-spacing:.3px}
+  .step-num.green{background:#dcfce7;color:#15803d}
+  .step-num.amber{background:#fef3c7;color:#b45309}
+  .step-num.violet{background:#ede9fe;color:#6d28d9}
+  .step-card h2{margin:0;font-size:20px;font-weight:900;color:var(--ink)}
+  .time-tag{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--muted);background:#f1f5f9;padding:3px 10px;border-radius:999px}
+
+  ol.guide{padding-left:22px;margin:10px 0}
+  ol.guide li{margin:8px 0}
+  .badge-inline{display:inline-block;padding:1px 8px;border-radius:7px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;font-weight:800;font-size:13.5px}
+  .pin-box{display:inline-block;padding:2px 10px;border-radius:8px;background:#fef3c7;border:1px solid #fcd34d;color:#92400e;font-weight:900;font-size:15px}
+
+  .status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px}
+  .status-item{padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:#f8fafc;font-size:13.5px}
+  .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:middle}
+
+  .tip{margin-top:12px;padding:13px 15px;border-radius:12px;background:#f0fdf4;border:1.5px solid #bbf7d0;color:#166534;font-size:14px}
+  .warn{margin-top:12px;padding:13px 15px;border-radius:12px;background:#fffbeb;border:1.5px solid #fde68a;color:#92400e;font-size:14px}
+
+  .lesson-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:12px}
+  .lesson-box{padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:#f8fafc}
+  .lesson-box strong{display:block;font-size:15px;color:#1e3a8a;margin-bottom:3px}
+  .lesson-box span{font-size:13.5px;color:var(--muted)}
+
+  .prompt-card{margin-top:10px;padding:12px 14px;border-radius:12px;background:#f8fafc;border:1px solid #cbd5e1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .prompt-text{font-size:14px;font-weight:600;color:#1e293b;flex:1;min-width:240px}
+  .copy-btn{padding:7px 13px;border-radius:9px;border:0;background:var(--brand);color:#fff;font:800 13px inherit;cursor:pointer;white-space:nowrap}
+  .copy-btn:hover{background:#1d4ed8}
+
+  details.faq{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:10px;background:#f8fafc}
+  details.faq summary{font-weight:800;font-size:15px;cursor:pointer;color:#0f172a}
+  details.faq p{margin:8px 0 0;font-size:14.5px;color:var(--muted)}
+
+  footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:26px}
+  footer a{color:var(--brand);text-decoration:none;font-weight:700}
 </style>
 </head>
 <body>
 <main>
-  <header>
-    <h1>🎓 EduVibeMaker · 사용 설명서</h1>
-    <div class="pill-row">
-      <a class="pill" href="http://127.0.0.1:18188/">📚 교실 홈</a>
-      <a class="pill" href="http://127.0.0.1:18188/teacher">👩‍🏫 교사 스튜디오</a>
-      <a class="pill" href="http://127.0.0.1:18188/community">🏆 우리 반 자랑</a>
-      <a class="pill" href="http://127.0.0.1:18189/">🤖 AI MCP 관리자</a>
+  <section class="hero">
+    <h1>🎓 EduVibeMaker 선생님 가이드</h1>
+    <p>코딩이나 서버를 전혀 몰라도 괜찮습니다! 아래 <strong>4단계만 순서대로 따라 하시면</strong> 3분 만에 우리 반 게임형 수업을 시작할 수 있습니다.</p>
+    <div class="quick-links">
+      <a class="qbtn primary" href="http://127.0.0.1:18188/" target="_blank" rel="noopener">📚 교실 홈 바로 열기</a>
+      <a class="qbtn" href="http://127.0.0.1:18188/teacher" target="_blank" rel="noopener">👩‍🏫 교사 스튜디오 (PIN: 1234)</a>
+      <a class="qbtn" href="http://127.0.0.1:18188/community" target="_blank" rel="noopener">🏆 우리 반 자랑 게시판</a>
+      <a class="qbtn" href="http://127.0.0.1:18189/" target="_blank" rel="noopener">🤖 AI 수업 만들기 연결</a>
     </div>
-  </header>
-
-  <section>
-    <h2>1. EduVibeMaker란?</h2>
-    <p><strong>EduVibeMaker</strong>는 초·중·고 선생님이 자연어 AI 대화(Claude · ChatGPT · Gemini MCP)로 게임형 교과 학습 프로그램을 만들고, 학생들이 별도 앱 설치 없이 교실 크롬북·태블릿·PC 브라우저에서 즐겁게 학습할 수 있는 무료 오픈소스(MIT) 교실 스튜디오입니다.</p>
-    <ul>
-      <li><strong>초등 수학 · 분수 피자 팩토리 (<code>fraction-pizza-lab</code>):</strong> 피자를 2~8등분하며 단위분수·동치분수(<code>1/2 = 3/6</code>, <code>3/4 = 6/8</code>) 체득</li>
-      <li><strong>중등 수학 · 일차함수 레이저 랩 (<code>linear-laser-lab</code>):</strong> 좌표평면에서 기울기 <em>a</em>와 <em>y</em>절편 <em>b</em>를 조절해 목표 크리스탈 명중</li>
-      <li><strong>고등 영어 · 수능 영단어 문맥 챌린지 (<code>vocab-context-rush</code>):</strong> 문맥 추론 + 어원 힌트 + 종료 시 개인별 자동 오답 노트 생성</li>
-      <li><strong>전 학년 · 우리 반 퀴즈 배틀 빌더 (<code>class-quiz-battle</code>):</strong> 기본 교과 덱 3종 + 선생님 커스텀 문제 즉시 실행</li>
-    </ul>
   </section>
 
-  <section>
-    <h2>2. 교실 수업 진행 &amp; 학생 접속 방법</h2>
-    <ol>
-      <li>작업 표시줄 우측 하단의 <strong>초록색 학사모 트레이 아이콘</strong>을 확인합니다.</li>
-      <li>트레이 우클릭 → <strong>「학생 접속 주소 복사 (같은 Wi-Fi용)」</strong>을 눌러 교사 PC의 LAN 주소(예: <code>http://192.168.0.15:18188</code>)를 복사해 학생들에게 공유합니다.</li>
-      <li>학생들은 브라우저에서 접속해 학급 코드와 이름(또는 학생 회원가입)으로 로그인한 뒤 수업을 진행합니다.</li>
-      <li>수업 완료 후 <strong>「우리 반 자랑 게시판」</strong>(<code>/community</code>)에 성취 카드를 올리고 친구·선생님과 응원 댓글을 나눌 수 있습니다.</li>
+  <!-- STEP 1 -->
+  <section class="step-card">
+    <div class="step-head">
+      <span class="step-num">STEP 1</span>
+      <h2>프로그램 켜고 초록색 학사모 아이콘 확인하기</h2>
+      <span class="time-tag">⏱ 약 10초</span>
+    </div>
+    <ol class="guide">
+      <li>바탕화면의 <span class="badge-inline">EduVibeMaker</span> 아이콘을 더블클릭합니다.</li>
+      <li>화면 오른쪽 맨 아래(시계 옆) 작업 표시줄에 <strong>초록색 학사모 아이콘</strong>이 나타나면 준비 완료입니다!</li>
+      <li>아이콘이 바로 안 보이면 시계 옆의 <strong><code>^</code> (숨겨진 아이콘 표시)</strong> 화살표를 눌러 보세요.</li>
     </ol>
-    <div class="tip">💡 <strong>교사 스튜디오 접속:</strong> <code>http://127.0.0.1:18188/teacher</code> · 기본 PIN은 <code>1234</code>입니다. 학급 과제 배포, 제출 결과·오답 분석, 칭찬 도장·비공개 지도 메모, 학생별 A4 인쇄/PDF 종합 리포트, 엑셀용 UTF-8 CSV 내보내기를 지원합니다.</div>
+    <div class="status-grid">
+      <div class="status-item"><span class="dot" style="background:#10b981"></span><strong>초록색:</strong> 수업 준비 완료 (정상)</div>
+      <div class="status-item"><span class="dot" style="background:#f59e0b"></span><strong>주황색:</strong> 교실 서버 켜는 중 (3초 대기)</div>
+      <div class="status-item"><span class="dot" style="background:#64748b"></span><strong>회색:</strong> 서버 중지 상태</div>
+      <div class="status-item"><span class="dot" style="background:#e11d48"></span><strong>빨간색:</strong> 우클릭 → 서버 재시작 클릭</div>
+    </div>
   </section>
 
-  <section>
-    <h2>3. AI MCP 연결 (Claude · ChatGPT · Gemini로 새 수업 만들기)</h2>
-    <ol>
-      <li>트레이 우클릭 → <strong>「관리자 설정 코드 · 교사 PIN 확인」</strong>을 눌러 최초 관리자 설정 코드를 복사합니다.</li>
-      <li>트레이 우클릭 → <strong>「AI MCP 연결 · 관리자 화면 열기」</strong>(<code>http://127.0.0.1:18189/</code>)에서 최초 설정 코드를 입력해 관리자 비밀번호를 설정합니다.</li>
-      <li>터널 설정(<code>SSHTunnel</code> 또는 HTTPS)을 켠 뒤, 발급된 <code>https://.../mcp</code> 주소를 Claude·ChatGPT·Gemini MCP 클라이언트에 연결합니다.</li>
-      <li>AI 채팅에서 <em>"초5 약수와 배수 인터랙티브 학습 게임 만들어서 교실에 등록해줘"</em> 라고 요청하면 <code>LESSON_DEV_GUIDE.md</code> 규칙에 맞춰 자동으로 제작·등록됩니다.</li>
+  <!-- STEP 2 -->
+  <section class="step-card">
+    <div class="step-head">
+      <span class="step-num green">STEP 2</span>
+      <h2>우리 반 만들고 오늘의 학습 과제 지정하기</h2>
+      <span class="time-tag">⏱ 약 1분</span>
+    </div>
+    <ol class="guide">
+      <li>초록색 학사모 아이콘을 <strong>마우스 오른쪽 버튼 클릭</strong> → <span class="badge-inline">교사 스튜디오 열기 (성취도 · 리포트)</span> 를 누릅니다.</li>
+      <li>교사 PIN 입력 화면이 나오면 기본 번호 <span class="pin-box">1234</span> 를 입력하고 입장합니다.</li>
+      <li><strong>[학급 · 과제 관리]</strong> 탭에서 우리 반 코드(예: <code>5학년-2반</code>), 공지사항, 오늘 학생들이 풀 학습 활동을 체크하고 저장합니다.</li>
     </ol>
-    <p><code>교실 포털: 18188 · AI MCP 관리자: 18189 · OAuth 인증: 18191</code></p>
+    <div class="lesson-grid">
+      <div class="lesson-box"><strong>🍕 분수 피자 팩토리 (초등 수학)</strong><span>피자를 직접 자르고 토핑을 올리며 1/2 = 3/6 등 분수 개념을 눈으로 배웁니다.</span></div>
+      <div class="lesson-box"><strong>⚡ 일차함수 레이저 랩 (중등 수학)</strong><span>기울기와 y절편을 조절해 레이저로 목표 크리스탈을 맞추며 그래프를 체득합니다.</span></div>
+      <div class="lesson-box"><strong>📘 수능 영단어 문맥 챌린지 (고등 영어)</strong><span>문맥 빈칸 추론 + 어원 힌트 + 활동이 끝나면 개인별 오답 노트가 자동 생성됩니다.</span></div>
+      <div class="lesson-box"><strong>🎯 우리 반 퀴즈 배틀 빌더 (전 학년)</strong><span>기본 과학·한국사·AI 덱은 물론, 선생님이 직접 만든 문제를 붙여넣어 바로 퀴즈 수업을 진행합니다.</span></div>
+    </div>
   </section>
 
-  <section>
-    <h2>4. 개인정보 보호 &amp; 오픈소스 라이선스</h2>
-    <p>모든 학급·학생·리포트·커뮤니티 데이터는 외부 서버가 아닌 교사 PC의 로컬 <code>data/</code> 폴더에만 안전하게 저장되며, 외부 CDN 의존성이 없어 학교 방화벽·오프라인 환경에서도 안정적으로 동작합니다.</p>
-    <p>MIT 라이선스로 누구나 학교·학원·개인 학습에 무료로 사용할 수 있습니다.</p>
-    <p>
-      <a href="https://github.com/OnTechnologyCo/EduVibeMaker" target="_blank" rel="noopener">GitHub 저장소</a> ·
-      <a href="https://github.com/OnTechnologyCo/EduVibeMaker/releases/latest" target="_blank" rel="noopener">최신 Windows 설치 파일</a> ·
-      <a href="https://ontechnologyco.github.io/EduVibeMaker/" target="_blank" rel="noopener">웹 라이브 데모 (Open Agentic Web)</a>
-    </p>
+  <!-- STEP 3 -->
+  <section class="step-card">
+    <div class="step-head">
+      <span class="step-num amber">STEP 3</span>
+      <h2>학생들 접속시켜 게임처럼 수업하기</h2>
+      <span class="time-tag">⏱ 약 30초</span>
+    </div>
+    <ol class="guide">
+      <li>초록색 학사모 아이콘 우클릭 → <span class="badge-inline">학생 접속 주소 복사 (같은 Wi-Fi용)</span> 를 클릭합니다.</li>
+      <li>자동 복사된 주소(예: <code>http://192.168.0.15:18188</code>)를 칠판에 적거나 학급 알림장·클래스룸에 붙여넣어 학생들에게 알려줍니다.</li>
+      <li>학생들은 크롬북·태블릿·스마트폰의 인터넷 브라우저에 주소를 입력해 들어옵니다. <strong>(별도 앱 설치 필요 없음!)</strong></li>
+      <li>학생이 반을 고르고 간편 가입(또는 이름 입력) 후 수업을 끝내면, 버튼 하나로 <strong>「🏆 우리 반 자랑 게시판」</strong>에 점수를 자랑하고 친구들과 👏 응원 댓글을 주고받을 수 있습니다.</li>
+    </ol>
+    <div class="warn">📌 <strong>학생 기기 접속 체크:</strong> 선생님 PC와 학생 기기가 <strong>같은 교실 Wi-Fi(같은 네트워크)</strong>에 연결되어 있어야 합니다. 처음 실행 시 Windows 방화벽 허용 창이 뜨면 <strong>[액세스 허용]</strong>을 한 번만 눌러 주세요.</div>
   </section>
+
+  <!-- STEP 4 -->
+  <section class="step-card">
+    <div class="step-head">
+      <span class="step-num green">STEP 4</span>
+      <h2>결과 확인 · 칭찬 도장 · 개별 리포트 인쇄하기</h2>
+      <span class="time-tag">⏱ 약 1분</span>
+    </div>
+    <ol class="guide">
+      <li>학생들이 활동을 마칠 때마다 <strong>교사 스튜디오</strong>에 점수와 정답률, <strong>우리 반에서 가장 많이 틀린 개념 TOP 8</strong>이 실시간으로 모입니다.</li>
+      <li>학생 제출 기록마다 <strong>칭찬 도장(🌟 참 잘했어요 등)</strong>과 <strong>학생이 보는 칭찬 댓글</strong>, 그리고 <strong>선생님만 보는 비공개 지도 메모</strong>를 따로 기록할 수 있습니다.</li>
+      <li><strong>[학생별 종합 리포트]</strong> 탭에서 학생을 고르면 자동으로 종합 의견 초안이 만들어지며, <strong>「인쇄 / PDF 저장」</strong> 버튼으로 가정통신문·상담용 A4 리포트를 바로 출력할 수 있습니다.</li>
+      <li>전체 성적표는 <strong>「엑셀 CSV 다운로드」</strong> 버튼 한 번으로 한글 깨짐 없이 엑셀에서 바로 열립니다.</li>
+    </ol>
+    <div class="tip">🔒 <strong>개인정보 안심 설계:</strong> 학생 이름, 점수, 선생님 비공개 메모, 댓글은 외부 클라우드 서버로 전송되지 않고 <strong>오직 선생님 컴퓨터 안</strong>에만 안전하게 저장됩니다.</div>
+  </section>
+
+  <!-- BONUS STEP: AI -->
+  <section class="step-card">
+    <div class="step-head">
+      <span class="step-num violet">선택 기능 · AI 활용</span>
+      <h2>Claude · ChatGPT에게 말로 새 수업 게임 만들어 달라고 하기</h2>
+      <span class="time-tag">⏱ 처음 1회 설정</span>
+    </div>
+    <p style="margin:0 0 10px;color:var(--muted)">기본 4종 수업 외에 <strong>우리 반 단원에 딱 맞는 새 학습 게임</strong>을 만들고 싶을 때 사용하는 기능입니다. (기본 수업만 사용하실 경우 설정하지 않으셔도 됩니다!)</p>
+    <ol class="guide">
+      <li>초록색 학사모 우클릭 → <span class="badge-inline">관리자 설정 코드 · 교사 PIN 확인</span> 을 눌러 <strong>최초 설정 코드</strong>를 복사합니다.</li>
+      <li>트레이 우클릭 → <span class="badge-inline">AI MCP 연결 · 관리자 화면 열기</span> 에서 방금 복사한 코드와 원하는 관리자 비밀번호(12자 이상)를 입력합니다.</li>
+      <li>화면 안내에 따라 터널(외부 연결)을 켜고 표시된 <strong>MCP 주소</strong>를 Claude 또는 ChatGPT 설정의 커스텀 MCP 서버에 붙여넣습니다.</li>
+      <li>이제 AI 채팅창에 아래 예시 문장을 복사해서 말하면, 1~2분 안에 새 학습 게임이 만들어져 우리 반 교실 홈에 자동 등록됩니다!</li>
+    </ol>
+
+    <div class="prompt-card">
+      <div class="prompt-text">“EduVibeMaker 수업 제작 가이드를 읽고, 초등 5학년 수학 '약수와 배수 보물찾기' 인터랙티브 학습 게임을 만들어 교실에 등록해줘.”</div>
+      <button type="button" class="copy-btn" data-copy="EduVibeMaker 수업 제작 가이드를 읽고, 초등 5학년 수학 '약수와 배수 보물찾기' 인터랙티브 학습 게임을 만들어 교실에 등록해줘.">문구 복사</button>
+    </div>
+    <div class="prompt-card">
+      <div class="prompt-text">“EduVibeMaker 수업 제작 가이드를 읽고, 중등 2학년 과학 '원소기호와 주기율표 실험실' 학습 활동을 만들어 교실에 등록해줘.”</div>
+      <button type="button" class="copy-btn" data-copy="EduVibeMaker 수업 제작 가이드를 읽고, 중등 2학년 과학 '원소기호와 주기율표 실험실' 학습 활동을 만들어 교실에 등록해줘.">문구 복사</button>
+    </div>
+    <div class="prompt-card">
+      <div class="prompt-text">“EduVibeMaker 수업 제작 가이드를 읽고, 고등 한국사 '근현대 주요 사건 연표 맞추기' 퀴즈 게임을 만들어 교실에 등록해줘.”</div>
+      <button type="button" class="copy-btn" data-copy="EduVibeMaker 수업 제작 가이드를 읽고, 고등 한국사 '근현대 주요 사건 연표 맞추기' 퀴즈 게임을 만들어 교실에 등록해줘.">문구 복사</button>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="step-card">
+    <div class="step-head">
+      <span class="step-num">FAQ</span>
+      <h2>선생님이 자주 묻는 질문 5가지</h2>
+    </div>
+
+    <details class="faq">
+      <summary>Q1. 프로그램을 켰는데 화면에 아무 창도 안 떠요. 정상인가요?</summary>
+      <p>네, 정상입니다! EduVibeMaker는 수업 방해가 되지 않도록 <strong>작업 표시줄 우측 하단(시계 옆, 또는 <code>^</code> 화살표 안)</strong>에 초록색 학사모 아이콘으로 조용히 실행됩니다. 그 아이콘을 더블클릭하면 바로 교실 홈이 열립니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Q2. 교사 스튜디오 비밀번호(PIN)와 최초 관리자 설정 코드는 다른 건가요?</summary>
+      <p>네! <strong>교사 스튜디오(<code>/teacher</code>)</strong>는 학급·성적·리포트를 보는 곳이며 기본 PIN은 <strong><code>1234</code></strong>입니다. <strong>최초 관리자 설정 코드</strong>는 AI(Claude/ChatGPT)를 연결하는 관리자 화면(<code>18189</code>)에 처음 로그인할 때만 쓰는 일회용 코드이며, 트레이 메뉴 <strong>「관리자 설정 코드 · 교사 PIN 확인」</strong>에서 둘 다 바로 확인하실 수 있습니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Q3. AI 연결 없이도 선생님이 직접 퀴즈 문제를 만들 수 있나요?</summary>
+      <p>물론입니다! 교실 홈에서 <strong>「우리 반 퀴즈 배틀 빌더」</strong>를 열고, 아래 입력칸에 <code>문제 | 보기1 | 보기2 | 보기3 | 보기4 | 정답번호 | 해설</code> 형식으로 한 줄씩 붙여넣으면 10초 만에 우리 반 전용 퀴즈 게임이 실행됩니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Q4. 학생이 우리 반 자랑 게시판에 장난 댓글을 달면 지울 수 있나요?</summary>
+      <p>네! 교사 스튜디오에서 로그인한 상태라면 <strong>우리 반 자랑 게시판(<code>/community</code>)</strong>에서 선생님 공식 <strong>[선생님]</strong> 배지 댓글로 칭찬할 수 있고, 부적절한 글이나 댓글은 버튼 한 번으로 즉시 삭제할 수 있습니다. 기본 비속어 필터도 켜져 있습니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Q5. 수업이 끝난 뒤 프로그램을 완전히 끄려면 어떻게 하나요?</summary>
+      <p>우측 하단 초록색 학사모 아이콘을 마우스 오른쪽 클릭한 뒤 맨 아래 <strong>「종료 (교실 서버도 중지)」</strong>를 누르면 깔끔하게 종료됩니다. 컴퓨터를 다시 켜면 필요할 때 바탕화면 아이콘으로 언제든 다시 켤 수 있습니다.</p>
+    </details>
+  </section>
+
+  <footer>
+    EduVibeMaker (MIT 오픈소스 · 학교/교사 무료 사용) ·
+    <a href="https://github.com/OnTechnologyCo/EduVibeMaker" target="_blank" rel="noopener">GitHub</a> ·
+    <a href="https://github.com/OnTechnologyCo/EduVibeMaker/releases/latest" target="_blank" rel="noopener">최신 버전 다운로드</a> ·
+    <a href="https://ontechnologyco.github.io/EduVibeMaker/" target="_blank" rel="noopener">웹 라이브 체험</a>
+  </footer>
 </main>
+
+<script>
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.onclick = async () => {
+    const txt = btn.getAttribute('data-copy') || '';
+    try { await navigator.clipboard.writeText(txt); } catch {
+      const ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    }
+    const prev = btn.textContent;
+    btn.textContent = '복사됨 ✓';
+    btn.style.background = '#059669';
+    setTimeout(() => { btn.textContent = prev; btn.style.background = ''; }, 1800);
+  };
+});
+</script>
 </body>
 </html>
