@@ -3,7 +3,7 @@ node_modules/
 dist/
 logs/
 *.log
-runtime/
+/runtime/
 import/
 _backup/
 _trash/
