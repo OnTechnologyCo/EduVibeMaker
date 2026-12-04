@@ -1,5 +1,7 @@
 # EduVibeMaker — 초·중·고 AI 바이브코딩 교실 활동 스튜디오
 
+> **🌐 브라우저 라이브 데모 (Open Agentic Web MVP 0.3):** [**https://ontechnologyco.github.io/EduVibeMaker/**](https://ontechnologyco.github.io/EduVibeMaker/) *(설치 없이 바로 4종 수업 + 5개 멀티 에이전트 체험)*
+
 **선생님은 AI와 대화하며 1분 만에 수업 활동을 만들고, 학생은 설치 없이 게임처럼 즐겁게 배우는 무료 오픈소스(MIT) 교실 플랫폼**
 
 - **교사 친화적 AI 바이브코딩 (MCP 내장):** Claude · ChatGPT · Gemini에 EduVibeMaker MCP 서버(`/mcp`)를 연결하고 *"초5 약수와 배수 보물찾기 수업 만들어 등록해줘"* 라고 말하면 즉시 교실 포털에 배포됩니다.

@@ -1,8 +1,9 @@
 # EduVibeMaker — K-12 AI Vibe-Coding Classroom Studio
 
-> **Korean guide:** [README.ko.md](README.ko.md) | **AI Lesson Creation Guide:** [LESSON_DEV_GUIDE.md](LESSON_DEV_GUIDE.md)
+> **Live Interactive Demo (Open Agentic Web MVP 0.3):** [**https://ontechnologyco.github.io/EduVibeMaker/**](https://ontechnologyco.github.io/EduVibeMaker/)
+> **Korean guide:** [README.ko.md](README.ko.md) | **AI Lesson Creation Guide:** [LESSON_DEV_GUIDE.md](LESSON_DEV_GUIDE.md) | **Agent Manifest:** [`agent-manifest.json`](https://ontechnologyco.github.io/EduVibeMaker/agent-manifest.json)
 
-**EduVibeMaker** is a free, open-source (MIT) self-hosted K-12 educational web platform where **teachers create interactive, gamified classroom lessons via natural-language AI chat (Claude, ChatGPT, Gemini MCP)** and **students learn playfully on Chromebooks, tablets, or phones — with zero app install or account signup.**
+**EduVibeMaker** is a free, open-source (MIT) K-12 educational studio — available both as a **live Open Agentic Website (Worldwide Agentic Web MVP Profile 0.3)** and a **self-hosted Desktop Classroom Studio** — where **teachers create interactive, gamified classroom lessons via natural-language AI (Claude, ChatGPT, Gemini MCP, or our 5-agent browser Neuro SAN network)** and **students learn playfully on Chromebooks, tablets, or phones.**
 
 ## Key Highlights
 - **4 Ready-to-Use K-12 Starter Lesson Modules:**
