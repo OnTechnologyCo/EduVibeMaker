@@ -1,0 +1,98 @@
+{
+  "brand": "EduVibeMaker Classroom Agent Network",
+  "networks": [
+    {
+      "name": "eduvibe_classroom",
+      "front_man": "classroom_coordinator",
+      "hocon": "./eduvibe_classroom.network.json",
+      "description": "K-12 Open Agentic Classroom Studio: design custom curriculum quizzes, tutor students with Socratic hints, analyze formative assessment data, and draft printable teacher evaluation reports directly in the browser.",
+      "tags": [
+        "agentified-website",
+        "education",
+        "k12",
+        "social-good",
+        "classroom-lms"
+      ],
+      "sample_queries": [
+        "Show all available K-12 lessons and recommend one for Grade 4 fractions.",
+        "Analyze our classroom's most missed concepts and create a 3-question review quiz for the class.",
+        "Tutor a student who missed equivalent fractions (2/3 = 4/6) using a Socratic hint without giving the answer away.",
+        "Draft and save a teacher evaluation report for Minjun Kim based on his classroom scores.",
+        "How do I connect a peer open agentic website or run this with my own Mozilla Otari / OpenAI key?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1",
+    "supported_providers": [
+      { "id": "otari", "label": "Mozilla Otari (OpenAI-compatible)", "base_url": "https://api.otari.ai/api/v1", "default_model": "gpt-4o-mini" },
+      { "id": "openai", "label": "OpenAI", "base_url": "https://api.openai.com/v1", "default_model": "gpt-4o-mini" },
+      { "id": "openrouter", "label": "OpenRouter", "base_url": "https://openrouter.ai/api/v1", "default_model": "openai/gpt-4o-mini" },
+      { "id": "local-demo", "label": "Zero-Key Local Browser Runtime (Instant Demo)", "base_url": "browser://local", "default_model": "eduvibe-deterministic-v1" }
+    ]
+  },
+  "allowed_peers": [
+    "https://worldwideagenticweb.org",
+    "https://ontechnologyco.github.io"
+  ],
+  "peer_policy": {
+    "mode": "consent",
+    "deny_origins": [],
+    "private_context_policy": "deny-by-default",
+    "blocked_sly_data_fields": ["teacherPrivateMemo", "teacherPin", "studentPasswordHash"],
+    "note": "Peer agentic websites are loaded in the caller's browser only after explicit visitor approval. Private teacher memos and credentials never cross site boundaries."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "eduvibe_classroom",
+    "front_man": "classroom_coordinator",
+    "available": false,
+    "self_hosted_mcp": "https://github.com/OnTechnologyCo/EduVibeMaker",
+    "reason": "This GitHub Pages deployment is a static browser-native Open Agentic Website; full remote OAuth PKCE /mcp is included in the open-source Windows installer & Node.js server."
+  },
+  "theme": {
+    "primary": "#0284c7"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "eduvibe_classroom",
+        "front_man": "classroom_coordinator",
+        "aliases": [
+          "eduvibe_classroom",
+          "classroom_coordinator",
+          "eduvibemaker"
+        ],
+        "url": "eduvibe_classroom"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "runtime_entry": "./runtime/eduvibe-agent-runtime.mjs",
+    "browser_mock": true,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "website_list_lessons",
+      "website_get_classroom_stats",
+      "website_open_lesson",
+      "website_create_custom_quiz",
+      "website_save_student_report",
+      "website_post_showcase"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "title": "우리 반 퀴즈 배틀 빌더",
+  "description": "선생님이 CSV/텍스트 문제를 붙여넣으면 10초 만에 수업용 퀴즈 게임이 완성됩니다! 초·중·고 기본 과목 덱 3종도 바로 실행 가능합니다.",
+  "category": "퀴즈·협동",
+  "subject": "퀴즈·협동",
+  "gradeLevel": "all",
+  "gradeLabel": "전 학년 공통",
+  "learningObjective": "교사가 직접 작성한 교과 문항으로 형성평가와 즉각적 피드백 복습을 수행한다.",
+  "estimatedMinutes": 10,
+  "tags": ["교사 커스텀", "형성평가 퀴즈", "전 과목"],
+  "color": "#059669",
+  "added": "2026-12-04",
+  "order": 40,
+  "progress": {
+    "key": "ev_quiz_best",
+    "label": "최고 {v}점"
+  },
+  "hidden": false,
+  "i18n": {
+    "en": {
+      "title": "Classroom Quiz Battle Builder",
+      "description": "Teachers paste CSV questions to launch a live classroom quiz in 10 seconds, or play 3 built-in K-12 starter decks.",
+      "tags": ["Teacher Custom", "Formative Quiz", "All Grades"]
+    }
+  }
+}

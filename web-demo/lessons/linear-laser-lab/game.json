@@ -1,0 +1,26 @@
+{
+  "title": "일차함수 레이저 랩",
+  "description": "일차함수 y = ax + b의 기울기(a)와 y절편(b)을 조절해 좌표평면 위 목표 크리스탈에 레이저를 명중시키는 중등 수학 시뮬레이션입니다.",
+  "category": "수학",
+  "subject": "수학",
+  "gradeLevel": "middle",
+  "gradeLabel": "중등 2학년",
+  "learningObjective": "일차함수 y = ax + b에서 기울기 a(증가량 비)와 y절편 b가 그래프에 미치는 영향을 이해한다.",
+  "estimatedMinutes": 10,
+  "tags": ["중등 수학", "일차함수", "좌표평면 랩"],
+  "color": "#2563eb",
+  "added": "2026-12-04",
+  "order": 20,
+  "progress": {
+    "key": "ev_linear_best",
+    "label": "최고 {v}점"
+  },
+  "hidden": false,
+  "i18n": {
+    "en": {
+      "title": "Linear Function Laser Lab",
+      "description": "Tune slope a and y-intercept b of y = ax + b to fire a laser through coordinate plane crystal targets.",
+      "tags": ["Middle School Math", "Linear Functions", "Simulation"]
+    }
+  }
+}

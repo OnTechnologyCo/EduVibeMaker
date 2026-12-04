@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4c1d95"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect x="435" y="70" width="315" height="305" rx="22" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+  <text x="462" y="122" fill="#fde047" font-family="sans-serif" font-weight="800" font-size="18">ETYMOLOGY HINT</text>
+  <text x="462" y="164" fill="#fff" font-family="monospace" font-weight="800" font-size="24">bene- (good)</text>
+  <text x="462" y="202" fill="#ddd6fe" font-family="monospace" font-weight="700" font-size="21">contra- (against)</text>
+  <text x="462" y="238" fill="#ddd6fe" font-family="monospace" font-weight="700" font-size="21">spec- (look)</text>
+  <text x="462" y="274" fill="#ddd6fe" font-family="monospace" font-weight="700" font-size="21">trans- (across)</text>
+  <rect x="462" y="306" width="260" height="44" rx="12" fill="#22c55e"/>
+  <text x="592" y="335" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="800" font-size="19">자동 오답 노트 포함 ✓</text>
+  <text x="48" y="168" fill="#fff" font-family="sans-serif" font-weight="900" font-size="48">수능 영단어</text>
+  <text x="48" y="230" fill="#fde047" font-family="sans-serif" font-weight="900" font-size="48">문맥 챌린지</text>
+  <text x="48" y="286" fill="#ede9fe" font-family="sans-serif" font-weight="600" font-size="21">영어 문맥 추론 + 어원 힌트 +</text>
+  <text x="48" y="318" fill="#ede9fe" font-family="sans-serif" font-weight="600" font-size="21">개인별 오답 노트 자동 정리</text>
+</svg>

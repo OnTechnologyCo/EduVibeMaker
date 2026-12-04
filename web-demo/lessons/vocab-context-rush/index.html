@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>수능 영단어 문맥 챌린지 · EduVibeMaker</title>
+<script src="../../eduvibe-sdk-static.js"></script>
+<style>
+:root{--bg:#f5f3ff;--card:#ffffff;--ink:#1e1b4b;--muted:#4c1d95;--brand:#7c3aed;--green:#16a34a;--red:#dc2626;--line:#ddd6fe}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,#ede9fe,#f8fafc 45%);color:var(--ink);font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif}
+.app{max-width:820px;margin:0 auto;padding:18px 16px 52px}
+.hud{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 18px;margin-bottom:16px;font-weight:800}
+.hud span{color:var(--brand)}
+.progress-bar{height:10px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin-bottom:18px}
+.progress-fill{height:100%;background:linear-gradient(90deg,#7c3aed,#ec4899);transition:width .3s}
+
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 12px 30px rgba(124,58,237,.08)}
+.etym-pill{display:inline-block;padding:5px 12px;border-radius:999px;background:#f3e8ff;color:#6b21a8;font-size:13px;font-weight:800;margin-bottom:12px}
+.sentence{font-size:21px;line-height:1.65;font-weight:700;color:#0f172a;margin:0 0 10px}
+.sentence .blank{display:inline-block;min-width:110px;border-bottom:3px solid var(--brand);color:var(--brand);text-align:center;padding:0 8px}
+.ko-trans{font-size:14.5px;color:#475569;margin:0 0 18px;padding:10px 12px;border-radius:10px;background:#f8fafc;border-left:4px solid #a78bfa}
+
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.choices{grid-template-columns:1fr}}
+.choice{padding:15px 16px;border-radius:14px;border:2px solid #cbd5e1;background:#fff;text-align:left;cursor:pointer;transition:all .15s}
+.choice:hover:not(:disabled){border-color:var(--brand);background:#faf5ff;transform:translateY(-2px)}
+.choice strong{display:block;font-size:17px;color:#0f172a}
+.choice small{color:#64748b;font-size:13px}
+.choice.correct{background:#dcfce7;border-color:#16a34a}
+.choice.wrong{background:#fee2e2;border-color:#dc2626}
+
+.tools-row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{padding:10px 15px;border-radius:12px;border:1px solid #cbd5e1;background:#fff;font:700 14px inherit;cursor:pointer}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.explain{margin-top:14px;padding:13px 15px;border-radius:12px;font-size:14px;line-height:1.55;display:none}
+.explain.show{display:block;background:#eff6ff;border:1px solid #93c5fd;color:#1e3a8a}
+
+.wrong-note{text-align:left;margin-top:18px;border:1px solid #fecaca;background:#fef2f2;border-radius:16px;padding:16px}
+.wrong-note h3{margin:0 0 10px;font-size:16px;color:#991b1b}
+.wrong-item{padding:8px 0;border-bottom:1px dashed #fca5a5;font-size:14px;line-height:1.5}
+.wrong-item:last-child{border-bottom:0}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="hud">
+    <div>문항 <span id="qNum">1 / 10</span></div>
+    <div>점수 <span id="qScore">0</span>점</div>
+    <div>콤보 <span id="qCombo">0</span>🔥</div>
+    <div>경과 <span id="qTime">0초</span></div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="pFill" style="width:0%"></div></div>
+
+  <section class="card" id="quizCard">
+    <span class="etym-pill" id="etymPill">어원 힌트 숨김</span>
+    <p class="sentence" id="sentence"></p>
+    <p class="ko-trans" id="koTrans"></p>
+    <div class="choices" id="choices"></div>
+    <div class="tools-row">
+      <button type="button" class="btn" id="hintBtn">어원 힌트 보기</button>
+      <button type="button" class="btn primary" id="nextBtn" hidden>다음 문제 →</button>
+    </div>
+    <div class="explain" id="explain"></div>
+  </section>
+
+  <section class="card" id="doneCard" hidden style="text-align:center"></section>
+</div>
+
+<script>
+EduVibe.mountTopBar(null, '수능 영단어 문맥 챌린지 (고등 영어)');
+
+const ITEMS = [
+  { word: 'beneficial', meaning: '유익한, 이로운', root: 'bene (좋은) + fic (만들다)', sentence: 'Regular sleep is highly ___ to long-term memory consolidation.', ko: '규칙적인 수면은 장기 기억 강화에 매우 ___하다.', options: ['beneficial', 'hostile', 'trivial', 'scarce'], note: 'bene-(좋은)가 들어간 benefit, benevolent와 함께 묶어 암기하세요.' },
+  { word: 'contradict', meaning: '모순되다, 반박하다', root: 'contra (반대) + dict (말하다)', sentence: 'The new experimental results ___ the earlier hypothesis.', ko: '새로운 실험 결과는 기존의 가설과 ___.', options: ['contradict', 'preserve', 'imitate', 'inherit'], note: 'contra-(반대) + dict(말하다: predict, dictate) = 반대로 말하다.' },
+  { word: 'transparent', meaning: '투명한, 명백한', root: 'trans (통과) + par (보이다)', sentence: 'The school adopted a ___ grading rubric so every student understood the criteria.', ko: '학교는 모든 학생이 기준을 이해하도록 ___한 채점 기준표를 도입했다.', options: ['transparent', 'obscure', 'fragile', 'reluctant'], note: 'trans-(건너서/통과해) + parent(보이는) = 속이 비치는, 투명한.' },
+  { word: 'perspective', meaning: '관점, 시각', root: 'per (통해) + spec (보다)', sentence: 'Studying history helps us examine modern issues from a broader ___.', ko: '역사를 공부하면 현대의 문제를 더 넓은 ___에서 살펴볼 수 있다.', options: ['perspective', 'obstacle', 'symptom', 'threshold'], note: 'spec(보다: inspect, respect, spectator) 어근의 대표 수능 단어입니다.' },
+  { word: 'inevitable', meaning: '피할 수 없는, 필연적인', root: 'in (부정) + evit (피하다) + able', sentence: 'With rapid urbanization, changes in local ecosystems became almost ___.', ko: '빠른 도시화와 함께 지역 생태계의 변화는 거의 ___하게 되었다.', options: ['inevitable', 'optional', 'redundant', 'temporary'], note: 'in-(not) + evitable(피할 수 있는) = 불가피한.' },
+  { word: 'substitute', meaning: '대체하다, 대용품', root: 'sub (아래/대신) + stit (세우다)', sentence: 'Plant-based proteins can ___ for animal meat in many traditional recipes.', ko: '식물성 단백질은 많은 전통 요리에서 육류를 ___할 수 있다.', options: ['substitute', 'accumulate', 'fluctuate', 'exaggerate'], note: 'sub-(대신) + stitute(놓다: constitute, institute) = 대신 놓다.' },
+  { word: 'sustainable', meaning: '지속 가능한', root: 'sus (아래서) + tain (지탱하다)', sentence: 'Engineers are designing ___ energy systems that minimize carbon emissions.', ko: '공학자들은 탄소 배출을 최소화하는 ___한 에너지 시스템을 설계하고 있다.', options: ['sustainable', 'vulnerable', 'arbitrary', 'superficial'], note: 'tain(잡다/유지하다: maintain, retain, contain)에서 파생되었습니다.' },
+  { word: 'collaborate', meaning: '협력하다, 공동 작업하다', root: 'col (함께) + labor (일하다)', sentence: 'Students from three schools decided to ___ on a local climate project.', ko: '세 학교의 학생들은 지역 기후 프로젝트에서 함께 ___하기로 결정했다.', options: ['collaborate', 'hesitate', 'isolate', 'dominate'], note: 'co/col-(함께) + labor(노동/작업) = 함께 일하다.' },
+  { word: 'ambiguous', meaning: '모호한, 애매한', root: 'ambi (양쪽) + ag (이끌다)', sentence: 'Because the instructions were ___, half the class interpreted them differently.', ko: '지시문이 ___해서 반 학생의 절반이 다르게 해석했다.', options: ['ambiguous', 'precise', 'abundant', 'mandatory'], note: 'ambi-(둘 다: ambivalent) = 양쪽으로 해석될 수 있는 → 모호한.' },
+  { word: 'resilient', meaning: '회복력이 있는, 탄력 있는', root: 're (다시) + sil (튀어 오르다)', sentence: 'A ___ community recovers quickly even after unexpected natural disasters.', ko: '___한 공동체는 예상치 못한 자연재해 이후에도 빠르게 회복한다.', options: ['resilient', 'indifferent', 'rigid', 'pessimistic'], note: 're-(다시) + sil(튀어 오르다) = 충격을 받아도 다시 튀어 오르는 회복력.' },
+];
+
+let idx = 0, score = 0, combo = 0, correctCnt = 0, answered = false, hintUsed = false;
+const wrongs = [];
+const startMs = Date.now();
+const timer = setInterval(() => { document.getElementById('qTime').textContent = Math.floor((Date.now() - startMs) / 1000) + '초'; }, 500);
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function renderQuestion() {
+  const q = ITEMS[idx];
+  answered = false;
+  hintUsed = false;
+  document.getElementById('qNum').textContent = `${idx + 1} / ${ITEMS.length}`;
+  document.getElementById('pFill').style.width = `${(idx / ITEMS.length) * 100}%`;
+  document.getElementById('etymPill').textContent = '어원 힌트 버튼으로 접두사·어근 단서 확인 가능';
+  document.getElementById('sentence').innerHTML = q.sentence.replace('___', '<span class="blank" id="blankSlot">_____</span>');
+  document.getElementById('koTrans').textContent = '해석: ' + q.ko;
+  document.getElementById('explain').className = 'explain';
+  document.getElementById('explain').textContent = '';
+  document.getElementById('nextBtn').hidden = true;
+
+  const box = document.getElementById('choices');
+  box.innerHTML = '';
+  shuffle(q.options).forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'choice';
+    btn.innerHTML = `<strong>${i + 1}. ${opt}</strong>`;
+    btn.onclick = () => pick(opt, btn);
+    box.appendChild(btn);
+  });
+}
+
+document.getElementById('hintBtn').onclick = () => {
+  hintUsed = true;
+  document.getElementById('etymPill').textContent = '어원 단서: ' + ITEMS[idx].root;
+};
+
+function pick(opt, btn) {
+  if (answered) return;
+  answered = true;
+  const q = ITEMS[idx];
+  document.querySelectorAll('.choice').forEach(b => {
+    b.disabled = true;
+    if (b.textContent.includes(q.word)) b.classList.add('correct');
+  });
+  document.getElementById('blankSlot').textContent = q.word;
+
+  if (opt === q.word) {
+    EduVibe.sfxCorrect();
+    combo += 1;
+    correctCnt += 1;
+    const pts = (hintUsed ? 85 : 100) + Math.min(combo - 1, 5) * 10;
+    score += pts;
+    document.getElementById('qScore').textContent = score;
+    document.getElementById('qCombo').textContent = combo;
+  } else {
+    EduVibe.sfxWrong();
+    btn.classList.add('wrong');
+    combo = 0;
+    document.getElementById('qCombo').textContent = 0;
+    wrongs.push(q);
+  }
+
+  const ex = document.getElementById('explain');
+  ex.className = 'explain show';
+  ex.innerHTML = `<strong>${q.word}</strong> (${q.meaning}) · 어원: <code>${q.root}</code><br>${q.note}`;
+  const nb = document.getElementById('nextBtn');
+  nb.hidden = false;
+  nb.textContent = idx + 1 < ITEMS.length ? '다음 문제 →' : '결과 및 오답 노트 보기 →';
+}
+
+document.getElementById('nextBtn').onclick = () => {
+  idx += 1;
+  if (idx < ITEMS.length) renderQuestion();
+  else finish();
+};
+
+async function finish() {
+  clearInterval(timer);
+  EduVibe.sfxWin();
+  document.getElementById('pFill').style.width = '100%';
+  const durationSec = Math.max(1, Math.round((Date.now() - startMs) / 1000));
+  const accuracy = Math.round((correctCnt / ITEMS.length) * 100);
+  const wrongSummary = wrongs.map(w => `${w.word}(${w.meaning})`);
+
+  const rep = await EduVibe.reportResult({
+    lessonId: 'vocab-context-rush',
+    lessonTitle: '수능 영단어 문맥 챌린지',
+    gradeLevel: 'high',
+    subject: '영어',
+    score,
+    maxScore: 1200,
+    accuracy,
+    durationSec,
+    wrongItems: wrongSummary,
+    bestKey: 'ev_vocab_best',
+  });
+
+  document.getElementById('quizCard').hidden = true;
+  const done = document.getElementById('doneCard');
+  done.hidden = false;
+  let noteHtml = '';
+  if (wrongs.length) {
+    noteHtml = '<div class="wrong-note"><h3>개인별 자동 오답 노트 (' + wrongs.length + '개)</h3>' +
+      wrongs.map(w => `<div class="wrong-item"><strong>${w.word}</strong> (${w.meaning}) — <code>${w.root}</code><br>${w.note}</div>`).join('') +
+      '</div>';
+  } else {
+    noteHtml = '<p style="color:#16a34a;font-weight:800;margin-top:16px">10문항 전 문항 정답! 완벽한 문맥 어휘력입니다!</p>';
+  }
+  done.innerHTML =
+    `<h2 style="margin:0 0 8px;color:#5b21b6">수능 영단어 챌린지 완료!</h2>` +
+    `<p style="font-size:18px;font-weight:800;margin:8px 0">총점 ${score}점 · 정답률 ${accuracy}% (${correctCnt}/${ITEMS.length}) · ${durationSec}초</p>` +
+    `<p style="font-size:13.5px;font-weight:700;color:${rep.ok ? '#15803d' : '#b45309'}">${rep.ok ? '✓ 교사 대시보드에 성취도와 오답 어휘가 자동 기록되었습니다!' : '결과 저장 완료'}</p>` +
+    noteHtml +
+    `<div id="shareSlot"></div>` +
+    `<div class="tools-row" style="justify-content:center;margin-top:20px">` +
+    `<button type="button" class="btn primary" onclick="location.reload()">다시 도전</button>` +
+    `<button type="button" class="btn" onclick="location.href='/'">교실 홈으로</button>` +
+    `</div>`;
+  EduVibe.renderShareWidget(document.getElementById('shareSlot'), {
+    lessonId: 'vocab-context-rush', lessonTitle: '수능 영단어 문맥 챌린지', resultId: rep.record?.id, score, maxScore: 1200, accuracy, durationSec
+  });
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
