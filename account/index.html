@@ -1,17 +1,40 @@
 <!doctype html>
-<html lang="ko"><head><link rel="stylesheet" href="/ui/i18n.css"><script src="/ui/strings.js"></script><script src="/ui/i18n.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>회원·상점</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script><link rel="icon" href="data:,"></head><body>
-<header><a id="portalLink" href="#">← EduVibeMaker 교실 홈</a><span>EDUVIBEMAKER ACCOUNT</span></header>
-<main><section class="hero"><p class="eyebrow">함께 만들고, 함께 배워요</p><h1 data-i18n-skip id="siteName">EduVibeMaker 교실</h1><p data-i18n-skip id="introduction"></p><p id="siteStatus" role="status"></p></section>
-<p id="notice" role="alert" hidden></p>
-<section id="recoveryBox" class="card recovery" hidden><h2>복구 코드를 안전한 곳에 보관하세요</h2><p>비밀번호를 잊었을 때 사용하는 일회용 코드입니다. 다른 사람에게 공유하지 마세요. 사용하면 새 코드로 교체되며, 이 화면을 떠난 뒤에는 다시 볼 수 없습니다.</p><code data-i18n-skip id="recoveryValue"></code><button id="saveRecovery" type="button">코드를 보관했습니다</button></section>
-<div class="columns"><section class="card"><p class="eyebrow">나의 계정</p><h2 data-i18n-skip id="memberName">가볍게 시작하세요</h2><p data-i18n-skip id="memberDetail">게스트로 시작한 뒤 회원으로 전환할 수 있습니다.</p><button id="guestButton" class="primary" type="button">게스트로 시작하기</button><button id="logoutButton" type="button" hidden>로그아웃</button>
-<div id="authArea"><div class="tabs"><button id="registerTab" type="button">회원 가입</button><button id="loginTab" type="button">로그인</button><button id="recoverTab" type="button">계정 복구</button></div>
-<form id="authForm"><h3 id="formTitle">회원 가입</h3><label>로그인 이름<input id="username" name="username" autocomplete="username" minlength="3" maxlength="40" pattern="[a-zA-Z0-9][a-zA-Z0-9_.-]{2,39}" autocapitalize="none" spellcheck="false" required><small>영문·숫자·밑줄·점·하이픈, 3~40자</small></label><label id="displayLabel">표시 이름<input id="displayName" autocomplete="nickname" maxlength="40" required></label><label for="password" id="passwordLabel">비밀번호 (12자 이상)</label><div class="password"><input id="password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="200" required><button id="eye" type="button" aria-label="암호 보기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-<label id="recoveryLabel" hidden>일회용 복구 코드<input id="recoveryCode" autocomplete="off" spellcheck="false" maxlength="100"></label>
-<label id="consentLabel" class="check"><input id="consent" type="checkbox">아래 이용 규칙과 개인정보 안내를 읽고 동의합니다.</label><label id="switchLabel" class="check" hidden><input id="switchAccount" type="checkbox">현재 게스트와 별도인 기존 회원 계정으로 전환합니다. 게스트 데이터는 자동 합쳐지지 않습니다.</label><button id="authSubmit" class="primary">동의하고 가입하기</button></form></div>
-<p class="note">회원 ID와 게임의 브라우저 저장은 별개입니다. 기존 게임의 진행 상황은 회원 가입만으로 다른 기기에 옮겨지지 않습니다. 연동된 게임만 별도 안내를 제공합니다.</p></section>
-<section class="card"><p class="eyebrow">우리 사이트 상점</p><h2>상품 둘러보기</h2><p class="test-banner">테스트 결제 모드 · 실제 돈이 청구되지 않습니다. 지급되는 권한도 테스트 전용입니다.</p><div id="products"></div></section></div>
-<section id="ordersSection" class="card" hidden><div class="row"><h2>내 주문</h2><button id="reloadOrders" type="button">새로고침</button></div><div id="orders"></div></section>
-<section class="card policies"><details><summary>이용 규칙</summary><p data-i18n-skip id="terms"></p></details><details><summary>개인정보 안내</summary><p data-i18n-skip id="privacy"></p></details><h3>문의</h3><p data-i18n-skip id="support"></p></section></main>
-<dialog id="checkout"><h2>테스트 주문 확인</h2><p data-i18n-skip id="checkoutDescription"></p><p>실제 결제·정산은 발생하지 않으며, 실제 구매 권한으로 사용할 수 없습니다.</p><div class="row"><button id="cancelOrder" type="button">주문 취소</button><button id="completeOrder" class="primary" type="button">테스트 결제 완료</button></div></dialog>
-</body></html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EduVibeMaker · 교실 계정 &amp; AI 인증 안내</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <a id="portalLink" href="http://127.0.0.1:18188/">← EduVibeMaker 교실 홈</a>
+  <span>EDUVIBEMAKER OAUTH</span>
+</header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">K-12 AI VIBE-CODING CLASSROOM</p>
+    <h1>EduVibeMaker 교실 계정 &amp; 인증 안내</h1>
+    <p>이 포트는 Claude · ChatGPT · Gemini의 <strong>AI MCP OAuth 연결 승인</strong>에 사용됩니다. 학생 회원가입·로그인과 수업 활동은 교실 홈에서 바로 이용하실 수 있습니다.</p>
+  </section>
+
+  <div class="columns">
+    <section class="card">
+      <p class="eyebrow">학생용</p>
+      <h2>교실 홈에서 학생 로그인 · 수업 시작</h2>
+      <p>학급 코드와 아이디로 간편하게 가입하고 학습 활동을 완료한 뒤, 우리 반 자랑 게시판에서 친구들과 소통해 보세요.</p>
+      <a class="primary" id="studentHubBtn" href="http://127.0.0.1:18188/" style="display:inline-block;padding:10px 16px;border-radius:10px;text-decoration:none;margin-top:8px">📚 교실 홈으로 이동 →</a>
+    </section>
+
+    <section class="card">
+      <p class="eyebrow">선생님용</p>
+      <h2>교사 스튜디오 · 성취도 &amp; 리포트</h2>
+      <p>학급 개설, 과제 배포, 학생 제출 결과·오답 분석, 칭찬 도장·피드백, 인쇄/PDF 종합 리포트 및 엑셀 CSV 내보내기를 지원합니다. (기본 PIN: <code>1234</code>)</p>
+      <a class="primary" id="teacherStudioBtn" href="http://127.0.0.1:18188/teacher" style="display:inline-block;padding:10px 16px;border-radius:10px;text-decoration:none;margin-top:8px">👩‍🏫 교사 스튜디오 열기 →</a>
+    </section>
+  </div>
+</main>
+</body>
+</html>
