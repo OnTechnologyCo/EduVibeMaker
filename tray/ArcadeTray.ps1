@@ -1,8 +1,7 @@
-﻿# 억만 아케이드 게임 서버 트레이
-# - games\server.js(node)를 실행하고 감시한다. 서버가 죽으면 다시 켠다.
+﻿# EduVibeMaker 교실 서버 트레이
+# - server.js(node)를 실행하고 상태를 감시합니다.
 # - 트레이 아이콘 색: 초록=실행 중, 주황=시작 중, 회색=중지됨, 빨강=오류
-# - 윈도우 시작 시 자동 실행: 시작프로그램 폴더의 바로가기(start-tray.vbs)
-# Windows PowerShell 5.1에서 한글이 깨지지 않도록 이 파일은 UTF-8(BOM)으로 저장한다.
+# - Windows PowerShell 5.1 한글 깨짐 방지를 위해 UTF-8(BOM)으로 저장합니다.
 param([switch]$Quiet)
 
 Add-Type -AssemblyName System.Windows.Forms
@@ -22,27 +21,58 @@ try { $Config = [IO.File]::ReadAllText((Join-Path $GamesDir 'config.json'), [Tex
 $Port = 18188
 if ($Config -and [int]$Config.port -gt 0) { $Port = [int]$Config.port }
 $LocalUrl  = "http://127.0.0.1:$Port"
-$PublicUrl = if ($Config -and $Config.publicUrl) { ([string]$Config.publicUrl).TrimEnd('/') } else { "http://localhost:$Port" }
-$DirectPublicUrl = $PublicUrl
+$AdminPort = if ($Config -and $Config.adminPort) { [int]$Config.adminPort } elseif ($Port -eq 65535) { 18189 } else { $Port + 1 }
+$AdminUrl  = "http://127.0.0.1:$AdminPort"
 $TunnelStatusFile = Join-Path $GamesDir 'data\tunnel-status.json'
-$AdminPortForTunnel = if ($Config -and $Config.adminPort) { [int]$Config.adminPort } elseif ($Port -eq 65535) { 18189 } else { $Port + 1 }
 $LogDir    = Join-Path $GamesDir 'logs'
+$DataDir   = Join-Path $GamesDir 'data'
 $TrayLog   = Join-Path $LogDir 'tray.log'
 $StartupLnk = Join-Path ([Environment]::GetFolderPath('Startup')) 'EduVibeMaker 교실 서버.lnk'
-New-Item -ItemType Directory -Force $LogDir | Out-Null
 
-# 트레이는 하나만
+function Get-LanIPv4 {
+  try {
+    $ip = Get-NetIPAddress -AddressFamily IPv4 -ErrorAction Stop |
+      Where-Object { $_.IPAddress -notmatch '^(127\.|169\.254\.)' -and $_.PrefixOrigin -ne 'WellKnown' } |
+      Sort-Object InterfaceMetric |
+      Select-Object -First 1 -ExpandProperty IPAddress
+    if ($ip) { return $ip }
+  } catch {}
+  try {
+    $ip = [System.Net.Dns]::GetHostAddresses([System.Net.Dns]::GetHostName()) |
+      Where-Object { $_.AddressFamily -eq 'InterNetwork' -and $_.IPAddressToString -notmatch '^(127\.|169\.254\.)' } |
+      Select-Object -First 1 -ExpandProperty IPAddressToString
+    if ($ip) { return $ip }
+  } catch {}
+  return '127.0.0.1'
+}
+
+$LanIp = Get-LanIPv4
+$DirectPublicUrl = if ($Config -and $Config.publicUrl) { ([string]$Config.publicUrl).TrimEnd('/') } else { "http://${LanIp}:$Port" }
+$PublicUrl = $DirectPublicUrl
+
+# 쓰기 권한 확인 (Program Files 등 읽기 전용 폴더 설치 시 명확히 안내)
+$script:isWritable = $true
+try {
+  New-Item -ItemType Directory -Force $LogDir, $DataDir | Out-Null
+  $probe = Join-Path $DataDir '.write-test'
+  [IO.File]::WriteAllText($probe, 'ok')
+  Remove-Item $probe -Force -ErrorAction SilentlyContinue
+} catch {
+  $script:isWritable = $false
+}
+
+# 트레이는 설치 폴더별로 하나만 실행
 $createdNew = $false
-# 설치 폴더별로 하나 (같은 PC에 테스트 설치가 있어도 서로 막지 않게)
 $pathKey = [BitConverter]::ToString((New-Object Security.Cryptography.SHA1Managed).ComputeHash([Text.Encoding]::UTF8.GetBytes($GamesDir.ToLowerInvariant()))).Replace('-', '').Substring(0, 12)
-$mutex = New-Object System.Threading.Mutex($true, "Local\BillionArcadeTray-$pathKey", [ref]$createdNew)
+$mutex = New-Object System.Threading.Mutex($true, "Local\EduVibeMakerTray-$pathKey", [ref]$createdNew)
 if (-not $createdNew) { exit }
 
 function Write-Log([string]$msg) {
+  if (-not $script:isWritable) { return }
   try { Add-Content -Path $TrayLog -Value ('[{0}] {1}' -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $msg) -Encoding UTF8 } catch {}
 }
 
-. (Join-Path $TrayDir 'GameManager.ps1')
+try { . (Join-Path $TrayDir 'GameManager.ps1') } catch { Write-Log "활동 관리자 로드 경고: $($_.Exception.Message)" }
 
 function Get-NodePath {
   $bundled = Join-Path $GamesDir 'runtime\node.exe'
@@ -53,7 +83,7 @@ function Get-NodePath {
   return $null
 }
 
-# ---------- 아이콘 ----------
+# ---------- 교육용 상태 아이콘 (학사모 + 상태 색상 원) ----------
 function New-StatusIcon([System.Drawing.Color]$color) {
   $bmp = New-Object System.Drawing.Bitmap 32, 32
   $g = [System.Drawing.Graphics]::FromImage($bmp)
@@ -62,21 +92,30 @@ function New-StatusIcon([System.Drawing.Color]$color) {
   $bg = New-Object System.Drawing.SolidBrush $color
   $g.FillEllipse($bg, 0, 0, 31, 31)
   $w = [System.Drawing.Brushes]::White
-  $g.FillEllipse($w, 4, 10, 11, 13)
-  $g.FillEllipse($w, 17, 10, 11, 13)
-  $g.FillRectangle($w, 9, 10, 14, 11)
-  $g.FillRectangle($bg, 7, 15, 6, 2)
-  $g.FillRectangle($bg, 9, 13, 2, 6)
-  $g.FillEllipse($bg, 19, 13, 3, 3)
-  $g.FillEllipse($bg, 22, 16, 3, 3)
+  # 학사모 윗면 다이아몬드
+  $cap = [System.Drawing.Point[]]@(
+    (New-Object System.Drawing.Point 16, 7),
+    (New-Object System.Drawing.Point 27, 13),
+    (New-Object System.Drawing.Point 16, 18),
+    (New-Object System.Drawing.Point 5, 13)
+  )
+  $g.FillPolygon($w, $cap)
+  # 학사모 아래 테두리
+  $g.FillRectangle($w, 10, 18, 12, 5)
+  # 술(Tassel)
+  $pen = New-Object System.Drawing.Pen ([System.Drawing.Color]::White, 2)
+  $g.DrawLine($pen, 25, 13, 25, 22)
+  $pen.Dispose()
+  $bg.Dispose()
   $g.Dispose()
   return [System.Drawing.Icon]::FromHandle($bmp.GetHicon())
 }
+
 $Icons = @{
-  running  = New-StatusIcon ([System.Drawing.Color]::FromArgb(34, 170, 90))
-  starting = New-StatusIcon ([System.Drawing.Color]::FromArgb(240, 150, 30))
-  stopped  = New-StatusIcon ([System.Drawing.Color]::FromArgb(130, 130, 140))
-  error    = New-StatusIcon ([System.Drawing.Color]::FromArgb(220, 60, 60))
+  running  = New-StatusIcon ([System.Drawing.Color]::FromArgb(16, 185, 129))
+  starting = New-StatusIcon ([System.Drawing.Color]::FromArgb(245, 158, 11))
+  stopped  = New-StatusIcon ([System.Drawing.Color]::FromArgb(100, 116, 139))
+  error    = New-StatusIcon ([System.Drawing.Color]::FromArgb(225, 29, 72))
 }
 $StateText = @{ running = '실행 중'; starting = '시작 중'; stopped = '중지됨'; error = '오류' }
 
@@ -102,14 +141,13 @@ function Get-PortOwnerId {
   try { return (Get-NetTCPConnection -State Listen -LocalPort $Port -ErrorAction Stop | Select-Object -First 1).OwningProcess } catch { return $null }
 }
 
-# 트레이가 관리하지 않는 서버(예: 수동으로 켠 것)가 포트를 쓰고 있으면 정리하고 넘겨받는다.
 function Clear-StrayServer {
   $owner = Get-PortOwnerId
   if (-not $owner) { return $true }
   if ($script:proc -and -not $script:proc.HasExited -and $script:proc.Id -eq $owner) { return $true }
   $p = Get-CimInstance Win32_Process -Filter "ProcessId=$owner" -ErrorAction SilentlyContinue
   if ($p -and $p.Name -eq 'node.exe' -and $p.CommandLine -match 'server\.js') {
-    Write-Log "기존 서버 프로세스 정리 (PID $owner)"
+    Write-Log "기존 교실 서버 프로세스 정리 (PID $owner)"
     Stop-Process -Id $owner -Force -ErrorAction SilentlyContinue
     for ($i = 0; $i -lt 20 -and (Get-PortOwnerId); $i++) { Start-Sleep -Milliseconds 150 }
     return $true
@@ -118,23 +156,29 @@ function Clear-StrayServer {
   return $false
 }
 
-function Start-GameServer {
+function Start-ClassroomServer {
   if ($script:proc -and -not $script:proc.HasExited) { return }
   $script:errorText = ''
+  if (-not $script:isWritable) {
+    $script:wantRunning = $false
+    $script:errorText = '설치 폴더 쓰기 권한 없음 (최신 설치 파일로 사용자 폴더에 재설치 필요)'
+    Set-TrayState 'error'
+    Show-Balloon '교실 서버 쓰기 권한 오류' "설치 폴더($GamesDir)에 데이터를 쓸 수 없습니다. 최신 v1.0.1 설치 파일로 다시 설치해 주세요." 'Error'
+    return
+  }
   if (-not (Clear-StrayServer)) { Write-Log $script:errorText; Set-TrayState 'error'; return }
   $node = Get-NodePath
   if (-not $node) { $script:errorText = 'node.exe를 찾을 수 없음'; Write-Log $script:errorText; Set-TrayState 'error'; return }
   $out = Join-Path $LogDir 'server.log'
   $err = Join-Path $LogDir 'server.err.log'
-  # 직전 실행의 오류 로그는 기록으로 남긴다
   if ((Test-Path $err) -and (Get-Item $err).Length -gt 0) {
     try { Add-Content -Path (Join-Path $LogDir 'server.err.history.log') -Value ("---- {0} ----`r`n{1}" -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), (Get-Content $err -Raw)) -Encoding UTF8 } catch {}
   }
   try {
     $script:proc = Start-Process -FilePath $node -ArgumentList 'server.js' -WorkingDirectory $GamesDir -WindowStyle Hidden -PassThru -RedirectStandardOutput $out -RedirectStandardError $err
-    $null = $script:proc.Handle  # 핸들을 잡아둬야 종료 코드를 읽을 수 있다
+    $null = $script:proc.Handle
     $script:startedAt = Get-Date
-    Write-Log "서버 시작 (PID $($script:proc.Id))"
+    Write-Log "교실 서버 시작 (PID $($script:proc.Id))"
     Set-TrayState 'starting'
   } catch {
     $script:errorText = "서버 실행 실패: $($_.Exception.Message)"
@@ -143,9 +187,9 @@ function Start-GameServer {
   }
 }
 
-function Stop-GameServer {
+function Stop-ClassroomServer {
   if ($script:proc -and -not $script:proc.HasExited) {
-    Write-Log "서버 중지 (PID $($script:proc.Id))"
+    Write-Log "교실 서버 중지 (PID $($script:proc.Id))"
     Stop-Process -Id $script:proc.Id -Force -ErrorAction SilentlyContinue
     try { $script:proc.WaitForExit(3000) | Out-Null } catch {}
   }
@@ -160,122 +204,115 @@ function Format-Uptime {
   return '{0}분' -f [int][math]::Floor($span.TotalMinutes)
 }
 
-# ---------- 트레이 UI ----------
+# ---------- 간소화된 교육용 트레이 UI ----------
 $notify = New-Object System.Windows.Forms.NotifyIcon
 $notify.Icon = $Icons.starting
-$notify.Text = [BillionArcadeUi.Language]::Text('억만 아케이드 서버')
+$notify.Text = 'EduVibeMaker 교실 서버'
 $notify.Visible = $true
 
 $menu = New-Object System.Windows.Forms.ContextMenuStrip
+
 $miStatus = New-Object System.Windows.Forms.ToolStripMenuItem '상태 확인 중…'
 $miStatus.Enabled = $false
 $miDetail = New-Object System.Windows.Forms.ToolStripMenuItem ''
 $miDetail.Enabled = $false
-$miOpen = New-Object System.Windows.Forms.ToolStripMenuItem '게임 사이트 열기'
-$miOpen.Font = New-Object System.Drawing.Font($miOpen.Font, [System.Drawing.FontStyle]::Bold)
-$miOpenLocal = New-Object System.Windows.Forms.ToolStripMenuItem '이 PC에서 열기 (127.0.0.1)'
-$miCopy = New-Object System.Windows.Forms.ToolStripMenuItem '사이트 주소 복사'
-$miRestart = New-Object System.Windows.Forms.ToolStripMenuItem '서버 재시작'
-$miToggle = New-Object System.Windows.Forms.ToolStripMenuItem '서버 중지'
+
+$miOpenHub = New-Object System.Windows.Forms.ToolStripMenuItem '교실 홈 열기 (학생 수업 포털)'
+$miOpenHub.Font = New-Object System.Drawing.Font($miOpenHub.Font, [System.Drawing.FontStyle]::Bold)
 $miTeacher = New-Object System.Windows.Forms.ToolStripMenuItem '교사 스튜디오 열기 (성취도 · 리포트)'
 $miCommunity = New-Object System.Windows.Forms.ToolStripMenuItem '우리 반 자랑 게시판 열기'
+$miCopyUrl = New-Object System.Windows.Forms.ToolStripMenuItem '학생 접속 주소 복사 (같은 Wi-Fi용)'
+
+$miAdminMcp = New-Object System.Windows.Forms.ToolStripMenuItem 'AI MCP 연결 · 관리자 화면 열기'
+$miSetupCode = New-Object System.Windows.Forms.ToolStripMenuItem '관리자 설정 코드 · 교사 PIN 확인'
 $miManage = New-Object System.Windows.Forms.ToolStripMenuItem '수업 활동 관리 (가져오기·숨김·삭제)…'
-$miStudio = New-Object System.Windows.Forms.ToolStripMenuItem '관리자 · AI MCP 연결'
-$miTunnel = New-Object System.Windows.Forms.ToolStripMenuItem 'SSHTunnel 외부 접속 설정 / Tunnel'
-$miTunnelState = New-Object System.Windows.Forms.ToolStripMenuItem 'SSHTunnel: 사용 안 함 / Disabled'
+
+$miRestart = New-Object System.Windows.Forms.ToolStripMenuItem '교실 서버 재시작'
+$miToggle = New-Object System.Windows.Forms.ToolStripMenuItem '교실 서버 중지'
+
+# 고급 설정 서브메뉴 (상위 메뉴 간소화)
+$miAdvanced = New-Object System.Windows.Forms.ToolStripMenuItem '고급 설정 · 폴더'
+$miTunnel = New-Object System.Windows.Forms.ToolStripMenuItem '외부 접속 터널 설정 (SSHTunnel)'
+$miTunnelState = New-Object System.Windows.Forms.ToolStripMenuItem '터널 상태: 사용 안 함'
 $miTunnelState.Enabled = $false
-$miSetupCode = New-Object System.Windows.Forms.ToolStripMenuItem '최초 관리자 설정 코드'
-$miInbox = New-Object System.Windows.Forms.ToolStripMenuItem '가져오기 폴더 열기 (zip 넣으면 자동 등록)'
-$miManual = New-Object System.Windows.Forms.ToolStripMenuItem '사용 설명서'
+$miInbox = New-Object System.Windows.Forms.ToolStripMenuItem '수업 ZIP 가져오기 폴더 열기'
+$miManual = New-Object System.Windows.Forms.ToolStripMenuItem '사용 설명서 열기'
 $miLogs = New-Object System.Windows.Forms.ToolStripMenuItem '로그 폴더 열기'
-$miFolder = New-Object System.Windows.Forms.ToolStripMenuItem '게임 폴더 열기'
+$miFolder = New-Object System.Windows.Forms.ToolStripMenuItem '설치 폴더 열기'
 $miAuto = New-Object System.Windows.Forms.ToolStripMenuItem '윈도우 시작 시 자동 실행'
 $miAuto.CheckOnClick = $false
-$miExit = New-Object System.Windows.Forms.ToolStripMenuItem '종료 (서버도 중지)'
+
+[void]$miAdvanced.DropDownItems.Add($miTunnel)
+[void]$miAdvanced.DropDownItems.Add($miTunnelState)
+[void]$miAdvanced.DropDownItems.Add((New-Object System.Windows.Forms.ToolStripSeparator))
+[void]$miAdvanced.DropDownItems.Add($miInbox)
+[void]$miAdvanced.DropDownItems.Add($miManual)
+[void]$miAdvanced.DropDownItems.Add($miLogs)
+[void]$miAdvanced.DropDownItems.Add($miFolder)
+[void]$miAdvanced.DropDownItems.Add((New-Object System.Windows.Forms.ToolStripSeparator))
+[void]$miAdvanced.DropDownItems.Add($miAuto)
+
+$miExit = New-Object System.Windows.Forms.ToolStripMenuItem '종료 (교실 서버도 중지)'
 
 [void]$menu.Items.Add($miStatus)
 [void]$menu.Items.Add($miDetail)
 [void]$menu.Items.Add((New-Object System.Windows.Forms.ToolStripSeparator))
-[void]$menu.Items.Add($miOpen)
-[void]$menu.Items.Add($miOpenLocal)
+[void]$menu.Items.Add($miOpenHub)
 [void]$menu.Items.Add($miTeacher)
 [void]$menu.Items.Add($miCommunity)
-[void]$menu.Items.Add($miCopy)
+[void]$menu.Items.Add($miCopyUrl)
 [void]$menu.Items.Add((New-Object System.Windows.Forms.ToolStripSeparator))
-[void]$menu.Items.Add($miManage)
-[void]$menu.Items.Add($miStudio)
-[void]$menu.Items.Add($miTunnel)
-[void]$menu.Items.Add($miTunnelState)
+[void]$menu.Items.Add($miAdminMcp)
 [void]$menu.Items.Add($miSetupCode)
-[void]$menu.Items.Add($miInbox)
+[void]$menu.Items.Add($miManage)
 [void]$menu.Items.Add((New-Object System.Windows.Forms.ToolStripSeparator))
 [void]$menu.Items.Add($miRestart)
 [void]$menu.Items.Add($miToggle)
-[void]$menu.Items.Add((New-Object System.Windows.Forms.ToolStripSeparator))
-[void]$menu.Items.Add($miManual)
-[void]$menu.Items.Add($miLogs)
-[void]$menu.Items.Add($miFolder)
-[void]$menu.Items.Add($miAuto)
+[void]$menu.Items.Add($miAdvanced)
 [void]$menu.Items.Add((New-Object System.Windows.Forms.ToolStripSeparator))
 [void]$menu.Items.Add($miExit)
-$languageMenu = New-Object System.Windows.Forms.ToolStripMenuItem 'Language / 언어'
-$languageMenu.Tag = 'ui-language-picker'
-$languageKo = New-Object System.Windows.Forms.ToolStripMenuItem '한국어'
-$languageEn = New-Object System.Windows.Forms.ToolStripMenuItem 'English'
-$languageKo.Tag = $languageEn.Tag = 'ui-language-picker'
-$languageKo.Add_Click({ [BillionArcadeUi.Language]::Select('ko') })
-$languageEn.Add_Click({ [BillionArcadeUi.Language]::Select('en') })
-[void]$languageMenu.DropDownItems.Add($languageKo)
-[void]$languageMenu.DropDownItems.Add($languageEn)
-$menu.Items.Insert($menu.Items.Count - 1, $languageMenu)
-[BillionArcadeUi.Language]::AttachItems($menu.Items)
-$languageKo.Checked = [BillionArcadeUi.Language]::Locale -eq 'ko'
-$languageEn.Checked = [BillionArcadeUi.Language]::Locale -eq 'en'
-[BillionArcadeUi.Language]::add_Changed({
-  $languageKo.Checked = [BillionArcadeUi.Language]::Locale -eq 'ko'
-  $languageEn.Checked = [BillionArcadeUi.Language]::Locale -eq 'en'
-  $script:state = ''; Set-TrayState $(if ($script:proc -and -not $script:proc.HasExited) { 'running' } else { 'stopped' })
-  if ($script:mgrForm -and -not $script:mgrForm.IsDisposed) { Update-GameManagerList }
-})
+
 $notify.ContextMenuStrip = $menu
 
 function Show-Balloon([string]$title, [string]$text, [string]$kind = 'Info') {
   if ($Quiet) { return }
-  $notify.BalloonTipTitle = [BillionArcadeUi.Language]::Text($title)
-  $notify.BalloonTipText = [BillionArcadeUi.Language]::Text($text)
+  $notify.BalloonTipTitle = $title
+  $notify.BalloonTipText = $text
   $notify.BalloonTipIcon = [System.Windows.Forms.ToolTipIcon]::$kind
   $notify.ShowBalloonTip(4000)
 }
 
 function Update-TunnelMenu {
   $script:PublicUrl = $DirectPublicUrl
-  $miTunnelState.Text = 'SSHTunnel: 사용 안 함 / Disabled'
+  $miTunnelState.Text = '터널 상태: 사용 안 함'
   try {
     if (-not (Test-Path -LiteralPath $TunnelStatusFile)) { return }
     $info = [IO.File]::ReadAllText($TunnelStatusFile, [Text.Encoding]::UTF8) | ConvertFrom-Json
     if (-not $info.enabled) { return }
     $age = ([DateTimeOffset]::Now - [DateTimeOffset]::Parse($info.updatedAt)).TotalSeconds
-    if ($age -gt 35 -or $age -lt -10) { $miTunnelState.Text = 'SSHTunnel: 상태 확인 필요 / Stale'; $script:PublicUrl = $LocalUrl; return }
-    $state = [string]$info.services.games.state
-    $miTunnelState.Text = 'SSHTunnel: ' + $state
-    $script:PublicUrl = $LocalUrl
-    if ($state -eq 'connected') {
+    if ($age -gt 35 -or $age -lt -10) { $miTunnelState.Text = '터널 상태: 확인 필요'; return }
+    $st = [string]$info.services.games.state
+    $miTunnelState.Text = '터널 상태: ' + $st
+    if ($st -eq 'connected') {
       $url = [Uri]([string]$info.services.games.url)
-      if ($url.Scheme -eq 'https' -and -not $url.UserInfo -and $url.IsDefaultPort) { $script:PublicUrl = $url.GetLeftPart([UriPartial]::Authority) }
+      if ($url.Scheme -eq 'https' -and -not $url.UserInfo -and $url.IsDefaultPort) {
+        $script:PublicUrl = $url.GetLeftPart([UriPartial]::Authority)
+      }
     }
-  } catch { $miTunnelState.Text = 'SSHTunnel: 상태 오류 / Error' }
+  } catch { $miTunnelState.Text = '터널 상태: 오류' }
 }
+
 function Update-MenuText {
   Update-TunnelMenu
   $label = $StateText[$script:state]
-  $miStatus.Text = "● 서버 $label · 포트 $Port"
+  $miStatus.Text = "● 교실 서버 $label · 포트 $Port"
   switch ($script:state) {
-    'running'  { $miDetail.Text = "가동 $(Format-Uptime) · 자동 재시작 $($script:restartTotal)회" }
-    'starting' { $miDetail.Text = '서버를 켜는 중이에요' }
-    'stopped'  { $miDetail.Text = '메뉴에서 서버를 시작할 수 있어요' }
-    'error'    { $miDetail.Text = $(if ($script:errorText) { $script:errorText } else { '서버가 응답하지 않아요' }) }
+    'running'  { $miDetail.Text = "가동 $(Format-Uptime) · 학생 접속: $PublicUrl" }
+    'starting' { $miDetail.Text = '교실 서버를 켜는 중입니다…' }
+    'stopped'  { $miDetail.Text = '아래 메뉴에서 교실 서버를 시작할 수 있어요' }
+    'error'    { $miDetail.Text = $(if ($script:errorText) { $script:errorText } else { '서버가 응답하지 않습니다 (로그 확인)' }) }
   }
-  $miToggle.Text = $(if ($script:wantRunning) { '서버 중지' } else { '서버 시작' })
+  $miToggle.Text = $(if ($script:wantRunning) { '교실 서버 중지' } else { '교실 서버 시작' })
   $miAuto.Checked = Test-Path $StartupLnk
 }
 
@@ -283,7 +320,7 @@ function Set-TrayState([string]$s) {
   if ($script:state -ne $s) {
     $script:state = $s
     $notify.Icon = $Icons[$s]
-    $tip = [BillionArcadeUi.Language]::Text("EduVibeMaker 교실 서버 - $($StateText[$s]) ($Port)")
+    $tip = "EduVibeMaker 교실 서버 - $($StateText[$s]) ($Port)"
     if ($tip.Length -gt 63) { $tip = $tip.Substring(0, 63) }
     $notify.Text = $tip
   }
@@ -307,84 +344,111 @@ function Set-AutoStart([bool]$on) {
   Update-MenuText
 }
 
-$miOpen.Add_Click({ Start-Process ([BillionArcadeUi.Language]::Url($PublicUrl)) })
-$miOpenLocal.Add_Click({ Start-Process ([BillionArcadeUi.Language]::Url($LocalUrl)) })
+$miOpenHub.Add_Click({ Start-Process $LocalUrl })
 $miTeacher.Add_Click({ Start-Process ($LocalUrl + '/teacher') })
 $miCommunity.Add_Click({ Start-Process ($LocalUrl + '/community') })
-$miCopy.Add_Click({ [System.Windows.Forms.Clipboard]::SetText($PublicUrl); Show-Balloon '주소 복사됨' $PublicUrl })
-$miManage.Add_Click({ Show-GameManager })
-$miInbox.Add_Click({ Start-Process explorer.exe $ImportDir })
-$miStudio.Add_Click({ Start-Process ([BillionArcadeUi.Language]::Url($LocalUrl + '/admin')) })
-$miTunnel.Add_Click({ Start-Process ("http://127.0.0.1:$AdminPortForTunnel/tunnel.html") })
-$miSetupCode.Add_Click({
-  $codeFile = Join-Path $GamesDir 'data\admin-setup.txt'
-  if (Test-Path $codeFile) { Start-Process notepad.exe -ArgumentList ('"' + $codeFile + '"') }
-  else { [void][BillionArcadeUi.Messages]::Show('최초 설정이 이미 완료되었거나 서버가 아직 시작되지 않았습니다. 관리자 화면에 로그인하세요.', '관리자 설정') }
+$miCopyUrl.Add_Click({
+  [System.Windows.Forms.Clipboard]::SetText($PublicUrl)
+  Show-Balloon '학생 접속 주소 복사됨' "같은 Wi-Fi 학생 기기에서 접속: $PublicUrl"
 })
-$miManual.Add_Click({ $m = Join-Path $GamesDir 'MANUAL.html'; if (Test-Path $m) { Start-Process ([BillionArcadeUi.Language]::Url(([Uri]$m).AbsoluteUri)) } else { Show-Balloon '사용 설명서' 'MANUAL.html을 찾을 수 없어요' 'Warning' } })
+$miAdminMcp.Add_Click({ Start-Process $AdminUrl })
+$miSetupCode.Add_Click({
+  $codeFile = Join-Path $DataDir 'admin-setup.txt'
+  $adminJson = Join-Path $DataDir 'admin.json'
+  $hasPwd = $false
+  try {
+    if (Test-Path $adminJson) {
+      $aj = [IO.File]::ReadAllText($adminJson, [Text.Encoding]::UTF8) | ConvertFrom-Json
+      if ($aj.password) { $hasPwd = $true }
+    }
+  } catch {}
+
+  if (Test-Path $codeFile) {
+    $code = ([IO.File]::ReadAllText($codeFile, [Text.Encoding]::UTF8)).Trim()
+    try { [System.Windows.Forms.Clipboard]::SetText($code) } catch {}
+    $msg = "1) AI MCP 관리자 최초 설정 코드 (클립보드에 자동 복사됨):`r`n   $code`r`n   접속: $AdminUrl`r`n`r`n2) 교사 스튜디오 기본 PIN:`r`n   1234`r`n   접속: $LocalUrl/teacher`r`n`r`n메모장으로도 파일을 열까요?"
+    $ans = [System.Windows.Forms.MessageBox]::Show($msg, 'EduVibeMaker 관리자 코드 · 교사 PIN', [System.Windows.Forms.MessageBoxButtons]::YesNo, [System.Windows.Forms.MessageBoxIcon]::Information)
+    if ($ans -eq [System.Windows.Forms.DialogResult]::Yes) {
+      Start-Process notepad.exe -ArgumentList ('"' + $codeFile + '"')
+    }
+  } elseif ($hasPwd) {
+    [void][System.Windows.Forms.MessageBox]::Show("1) AI MCP 관리자 비밀번호는 이미 설정되어 있습니다.`r`n   접속: $AdminUrl`r`n`r`n2) 교사 스튜디오 기본 PIN:`r`n   1234`r`n   접속: $LocalUrl/teacher", 'EduVibeMaker 관리자 · 교사 안내', [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Information)
+  } else {
+    $hint = if (-not $script:isWritable) { "설치 폴더($GamesDir)에 쓰기 권한이 없어 코드를 만들지 못했습니다.`r`n최신 v1.0.1 설치 파일로 다시 설치해 주세요." } else { "교실 서버가 아직 시작되지 않았습니다.`r`n서버 실행 후 잠시 뒤 다시 확인해 주세요.`r`n`r`n(교사 스튜디오 기본 PIN: 1234)" }
+    [void][System.Windows.Forms.MessageBox]::Show($hint, 'EduVibeMaker 관리자 코드', [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Warning)
+  }
+})
+$miManage.Add_Click({ if (Get-Command Show-GameManager -ErrorAction SilentlyContinue) { Show-GameManager } })
+$miTunnel.Add_Click({ Start-Process ("$AdminUrl/tunnel.html") })
+$miInbox.Add_Click({ if ($ImportDir -and (Test-Path $ImportDir)) { Start-Process explorer.exe $ImportDir } else { Start-Process explorer.exe (Join-Path $GamesDir 'import') } })
+$miManual.Add_Click({
+  $m = Join-Path $GamesDir 'MANUAL.html'
+  if (Test-Path $m) { Start-Process $m } else { Show-Balloon '사용 설명서' 'MANUAL.html 파일을 찾을 수 없습니다.' 'Warning' }
+})
 $miLogs.Add_Click({ Start-Process explorer.exe $LogDir })
 $miFolder.Add_Click({ Start-Process explorer.exe $GamesDir })
 $miAuto.Add_Click({ Set-AutoStart (-not (Test-Path $StartupLnk)) })
+
 $miRestart.Add_Click({
-  Write-Log '메뉴: 서버 재시작'
+  Write-Log '메뉴: 교실 서버 재시작'
   $script:wantRunning = $true
-  Stop-GameServer
-  Start-GameServer
+  $script:restartTimes.Clear()
+  Stop-ClassroomServer
+  Start-ClassroomServer
 })
 $miToggle.Add_Click({
   if ($script:wantRunning) {
-    Write-Log '메뉴: 서버 중지'
+    Write-Log '메뉴: 교실 서버 중지'
     $script:wantRunning = $false
-    Stop-GameServer
+    Stop-ClassroomServer
     Set-TrayState 'stopped'
   } else {
-    Write-Log '메뉴: 서버 시작'
+    Write-Log '메뉴: 교실 서버 시작'
     $script:wantRunning = $true
     $script:restartTimes.Clear()
-    Start-GameServer
+    Start-ClassroomServer
   }
 })
 $miExit.Add_Click({
   Write-Log '트레이 종료'
   $timer.Stop()
-  Stop-GameServer
+  Stop-ClassroomServer
   $notify.Visible = $false
   $notify.Dispose()
   [System.Windows.Forms.Application]::Exit()
 })
-$notify.Add_MouseDoubleClick({ Start-Process ([BillionArcadeUi.Language]::Url($PublicUrl)) })
+$notify.Add_MouseDoubleClick({ Start-Process $LocalUrl })
 $menu.Add_Opening({ Update-MenuText })
 
-# ---------- 감시 ----------
+# ---------- 서버 상태 감시 ----------
 $timer = New-Object System.Windows.Forms.Timer
 $timer.Interval = 3000
 $timer.Add_Tick({
-  try { Invoke-ImportInbox } catch { Write-Log "가져오기 감시 오류: $($_.Exception.Message)" }
+  try { if ($script:isWritable -and (Get-Command Invoke-ImportInbox -ErrorAction SilentlyContinue)) { Invoke-ImportInbox } } catch { Write-Log "가져오기 감시 오류: $($_.Exception.Message)" }
   try {
     if (-not $script:wantRunning) { if ($script:state -ne 'stopped') { Set-TrayState 'stopped' }; return }
 
     if (-not $script:proc -or $script:proc.HasExited) {
       if ($script:proc) {
         $code = $null; try { $code = $script:proc.ExitCode } catch {}
-        Write-Log "서버가 종료됨 (코드 $code)"
+        Write-Log "교실 서버가 종료됨 (코드 $code)"
         $now = Get-Date
         [void]$script:restartTimes.Add($now)
         while ($script:restartTimes.Count -gt 0 -and ($now - $script:restartTimes[0]).TotalSeconds -gt 60) { $script:restartTimes.RemoveAt(0) }
         if ($script:restartTimes.Count -ge 5) {
-          # 1분에 5번 넘게 죽으면 재시작을 멈추고 알린다
           $script:wantRunning = $false
           $script:proc = $null
-          $script:errorText = '1분 안에 5번 멈춰서 자동 재시작을 중단했어요. 로그를 확인하세요'
+          $script:errorText = '서버가 반복 종료되어 자동 재시작을 멈췄습니다 (로그 확인)'
           Write-Log $script:errorText
           Set-TrayState 'error'
-          Show-Balloon '게임 서버 오류' $script:errorText 'Error'
+          Show-Balloon 'EduVibeMaker 교실 서버 오류' $script:errorText 'Error'
           return
         }
         $script:restartTotal++
-        Show-Balloon '게임 서버 재시작' "서버가 멈춰서 다시 켰어요 (코드 $code)" 'Warning'
+        Show-Balloon '교실 서버 재시작' "서버가 중지되어 자동으로 다시 시작했습니다 (코드 $code)" 'Warning'
       }
       $script:proc = $null
-      Start-GameServer
+      Start-ClassroomServer
       return
     }
 
@@ -392,10 +456,10 @@ $timer.Add_Tick({
       if ($script:state -ne 'running') {
         $first = ($script:state -eq 'starting' -and $script:restartTotal -eq 0 -and -not $script:shownReady)
         Set-TrayState 'running'
-        if ($first) { $script:shownReady = $true; Show-Balloon '억만 아케이드 서버 실행 중' $PublicUrl }
+        if ($first) { $script:shownReady = $true; Show-Balloon 'EduVibeMaker 교실 서버 실행 중' "교실 홈: $LocalUrl (학생 접속: $PublicUrl)" }
       } else { Update-MenuText }
     } elseif (((Get-Date) - $script:startedAt).TotalSeconds -gt 15) {
-      $script:errorText = '서버 프로세스는 있는데 포트가 응답하지 않아요'
+      $script:errorText = '서버 프로세스는 실행 중이나 포트가 응답하지 않음'
       Set-TrayState 'error'
     }
   } catch {
@@ -405,7 +469,7 @@ $timer.Add_Tick({
 
 Write-Log "트레이 시작 (PID $PID)"
 Set-TrayState 'starting'
-Start-GameServer
+Start-ClassroomServer
 $timer.Start()
 
 $ctx = New-Object System.Windows.Forms.ApplicationContext

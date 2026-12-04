@@ -1,7 +1,9 @@
 ; EduVibeMaker Windows Installer Script (Inno Setup 6)
 #define MyAppName "EduVibeMaker"
 #define MyAppDisplayName "EduVibeMaker - K-12 AI 교실 스튜디오"
-#define MyAppVersion "1.0.0"
+#ifndef MyAppVersion
+#define MyAppVersion "1.0.1"
+#endif
 #define MyAppPublisher "OnTechnologyCo"
 #define MyAppURL "https://github.com/OnTechnologyCo/EduVibeMaker"
 
@@ -14,7 +16,7 @@ AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}/issues
 AppUpdatesURL={#MyAppURL}/releases
-DefaultDirName={autopf}\{#MyAppName}
+DefaultDirName={localappdata}\Programs\{#MyAppName}
 DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
 LicenseFile=..\LICENSE
@@ -26,7 +28,6 @@ Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern
 PrivilegesRequired=lowest
-PrivilegesRequiredOverridesAllowed=dialog
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 CloseApplications=yes
@@ -38,6 +39,12 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 Name: "autostart"; Description: "Windows 시작 시 EduVibeMaker 교실 서버 자동 실행"; GroupDescription: "자동 실행 옵션"; Flags: unchecked
+
+[Dirs]
+Name: "{app}\data"; Permissions: users-modify
+Name: "{app}\logs"; Permissions: users-modify
+Name: "{app}\import"; Permissions: users-modify
+Name: "{app}\titles"; Permissions: users-modify
 
 [Files]
 Source: "..\build-stage\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
