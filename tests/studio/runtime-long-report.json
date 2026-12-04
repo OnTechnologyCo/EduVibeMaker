@@ -1,0 +1,8 @@
+{
+  "at": "2026-10-04T07:43:20.681Z",
+  "elapsedMs": 610103,
+  "heartbeats": 304,
+  "checks": [
+    "Real silent CLI survives over ten minutes with continuing process checks"
+  ]
+}

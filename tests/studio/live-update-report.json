@@ -1,0 +1,12 @@
+{
+  "at": "2026-10-03T12:34:43.074Z",
+  "provider": "claude",
+  "model": "sonnet",
+  "effort": "low",
+  "analysis": "게임 이름은 '루도'(ID ludo, 보드 카테고리)이며 index.html 한 파일에 규칙 엔진(E)과 UI가 함께 들어 있습니다. 턴은 phase 값 roll → move → (이동 불가 시 생략) → endTurn 순으로 진행되고, 주사위를 굴린 뒤 움직일 수 있는 말이 하나면 자동 이동, 여러 개면 사람이 고르며 컴퓨터는 점수 계산(cpuPick)으로 고릅니다. 6이 나오거나 상대 말을 잡거나 말이 도착하면 한 번 더 던지고, 6이 세 번 연속 나오면 차례가 넘어가며, 말 4개가 모두 도착하면 phase가 over가 됩니다. localStorage 키는 ludo_wins(통산 승리, game.json progress와 연결), ludo_played(플레이 횟수), ludo_mute(소리 설정), ludo_cfg(모드·인원·색 설정), ludo_game(진행 중인 게임 저장; 종료 또는 auto 모드에서는 삭제)입니다. 저장 데이터에는 v:1 버전과 valid() 검증이 있어 깨진 저장은 무시하고 새 설정 화면으로 갑니다. 이번 요청은 분석 전용이라 파일은 수정하지 않았고 테스트도 실행하지 않았으며, CREDITS.txt와 RIGHTS_MANIFEST.json은 내용을 전달받지 못해 읽지 않았습니다.",
+  "analysisRevision": 0,
+  "modifiedRevision": 1,
+  "existingGameId": "ludo",
+  "liveFilesUnchanged": true,
+  "published": false
+}

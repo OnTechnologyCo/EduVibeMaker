@@ -1,0 +1,9 @@
+{
+  "version": "1.0.1",
+  "existingChecked": 385,
+  "unexpectedChanges": [],
+  "unitSamples": 25921,
+  "files": 14,
+  "backup": "<repo-root>\\_backup\\point-wing-before-joystick-20261002-081913",
+  "pass": true
+}

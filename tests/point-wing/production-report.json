@@ -1,0 +1,26 @@
+{
+  "existingFilesChecked": 364,
+  "existingDifferences": [],
+  "gameFiles": 14,
+  "gameDifferences": [],
+  "manifestDifferences": [],
+  "errors": [],
+  "entry": {
+    "id": "point-wing",
+    "title": "포인트 윙 · 스톰 에이스"
+  },
+  "http": 200,
+  "metadata": {
+    "app": "BillionArcade",
+    "version": "2026.10.02.0751",
+    "deployType": "source",
+    "deployedAt": "2026-10-02T07:51:56.8197585+09:00",
+    "gitCommit": "3356ab7-dirty"
+  },
+  "hubCard": {
+    "text": "NEW포인트 윙 · 스톰 에이스클릭 한 번으로 비행! 유도미사일·연쇄 폭발·거대 보스를 돌파하는 2D 슈팅.비행슈팅원터치보스전",
+    "imageLoaded": true
+  },
+  "productionPlay": true,
+  "pass": true
+}

@@ -1,0 +1,94 @@
+{
+  "comparisons": [
+    {
+      "ship": "falcon",
+      "input": "full",
+      "oldDistance": 114,
+      "newDistance": 57,
+      "ratio": 0.5
+    },
+    {
+      "ship": "falcon",
+      "input": "half",
+      "oldDistance": 57,
+      "newDistance": 28.5,
+      "ratio": 0.5
+    },
+    {
+      "ship": "falcon",
+      "input": "diagonal",
+      "oldDistance": 113.99999999999996,
+      "newDistance": 56.99999999999998,
+      "ratio": 0.5
+    },
+    {
+      "ship": "falcon",
+      "input": "keyboard",
+      "oldDistance": 114,
+      "newDistance": 57,
+      "ratio": 0.5
+    },
+    {
+      "ship": "lancer",
+      "input": "full",
+      "oldDistance": 96,
+      "newDistance": 48,
+      "ratio": 0.5
+    },
+    {
+      "ship": "lancer",
+      "input": "half",
+      "oldDistance": 48,
+      "newDistance": 24,
+      "ratio": 0.5
+    },
+    {
+      "ship": "lancer",
+      "input": "diagonal",
+      "oldDistance": 95.99999999999982,
+      "newDistance": 48.00000000000014,
+      "ratio": 0.5000000000000024
+    },
+    {
+      "ship": "lancer",
+      "input": "keyboard",
+      "oldDistance": 96,
+      "newDistance": 48,
+      "ratio": 0.5
+    },
+    {
+      "ship": "wisp",
+      "input": "full",
+      "oldDistance": 138,
+      "newDistance": 69,
+      "ratio": 0.5
+    },
+    {
+      "ship": "wisp",
+      "input": "half",
+      "oldDistance": 69,
+      "newDistance": 34.5,
+      "ratio": 0.5
+    },
+    {
+      "ship": "wisp",
+      "input": "diagonal",
+      "oldDistance": 138.00000000000017,
+      "newDistance": 69.00000000000009,
+      "ratio": 0.5
+    },
+    {
+      "ship": "wisp",
+      "input": "keyboard",
+      "oldDistance": 138,
+      "newDistance": 69,
+      "ratio": 0.5
+    }
+  ],
+  "checks": [
+    "3 ships × 4 input types exactly 50% of 1.0.1 speed",
+    "neutral/dead-zone/release stop without inertia",
+    "saved base ship speed preserved; stale absolute target discarded"
+  ],
+  "pass": true
+}

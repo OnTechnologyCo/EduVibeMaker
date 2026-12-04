@@ -1,0 +1,26 @@
+{
+  "at": "2026-10-04T08:25:47.620Z",
+  "passed": 20,
+  "checks": [
+    "Fragmented JSONL and final line without newline return only the final answer",
+    "Semantic progress never exposes thinking text",
+    "Partial Codex answer is not mistaken for completion",
+    "Claude stream and Antigravity terminal results are extracted",
+    "Provider terminal permission and login failures preserve their diagnostic category",
+    "Code containing permission words is not treated as a request; real tool denial is visible",
+    "Unsupported approval/input requests end visibly and release cwd before cleanup",
+    "Manual cancellation and explicit metadata deadlines wait for process close without EPERM",
+    "Windows cancellation reaps the descendant process tree before resolving",
+    "Failed spawn rejects and does not leave a heartbeat running",
+    "Generation process has no legacy ten-minute timer",
+    "OpenAI SSE handles split UTF-8/CRLF events and final response",
+    "Entire studio generation has no legacy deadline, including downstream stages",
+    "Mobile UI distinguishes long silence from termination and confirms live process",
+    "Provider event reaches browser without exposing raw output",
+    "Permission failure persists diagnostic history and preserves draft",
+    "Permission failure is visible after reload",
+    "Next LLM request receives the actual failure instead of guessing why it stopped",
+    "Retry and cancellation do not overwrite earlier failures",
+    "Status and diagnosis fit mobile without browser errors"
+  ]
+}

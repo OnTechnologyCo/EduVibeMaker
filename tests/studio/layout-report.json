@@ -1,0 +1,77 @@
+[
+  {
+    "id": "ludo",
+    "width": 390,
+    "height": 844,
+    "coveredButtons": []
+  },
+  {
+    "id": "ludo",
+    "width": 360,
+    "height": 640,
+    "coveredButtons": []
+  },
+  {
+    "id": "ludo",
+    "width": 1280,
+    "height": 800,
+    "coveredButtons": []
+  },
+  {
+    "id": "ludo",
+    "scriptMillisecondsPerSecond": 0,
+    "domNodes": 2186,
+    "external": [],
+    "errors": []
+  },
+  {
+    "id": "mahjong",
+    "width": 390,
+    "height": 844,
+    "coveredButtons": []
+  },
+  {
+    "id": "mahjong",
+    "width": 360,
+    "height": 640,
+    "coveredButtons": []
+  },
+  {
+    "id": "mahjong",
+    "width": 1280,
+    "height": 800,
+    "coveredButtons": []
+  },
+  {
+    "id": "mahjong",
+    "scriptMillisecondsPerSecond": 0.44499999999999995,
+    "domNodes": 1541,
+    "external": [],
+    "errors": []
+  },
+  {
+    "id": "block-puzzle",
+    "width": 390,
+    "height": 844,
+    "coveredButtons": []
+  },
+  {
+    "id": "block-puzzle",
+    "width": 360,
+    "height": 640,
+    "coveredButtons": []
+  },
+  {
+    "id": "block-puzzle",
+    "width": 1280,
+    "height": 800,
+    "coveredButtons": []
+  },
+  {
+    "id": "block-puzzle",
+    "scriptMillisecondsPerSecond": 0,
+    "domNodes": 574,
+    "external": [],
+    "errors": []
+  }
+]

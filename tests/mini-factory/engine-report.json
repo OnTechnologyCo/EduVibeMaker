@@ -1,0 +1,117 @@
+{
+  "ok": true,
+  "missions": [
+    {
+      "mission": 1,
+      "stars": 3,
+      "money": 281
+    },
+    {
+      "mission": 2,
+      "stars": 3,
+      "money": 398
+    },
+    {
+      "mission": 3,
+      "stars": 3,
+      "money": 668
+    },
+    {
+      "mission": 4,
+      "stars": 3,
+      "money": 841
+    },
+    {
+      "mission": 5,
+      "stars": 3,
+      "money": 1269
+    },
+    {
+      "mission": 6,
+      "stars": 3,
+      "money": 1462
+    },
+    {
+      "mission": 7,
+      "stars": 3,
+      "money": 1998
+    },
+    {
+      "mission": 8,
+      "stars": 3,
+      "money": 2777
+    },
+    {
+      "mission": 9,
+      "stars": 3,
+      "money": 3316
+    },
+    {
+      "mission": 10,
+      "stars": 3,
+      "money": 4291
+    },
+    {
+      "mission": 11,
+      "stars": 3,
+      "money": 5103
+    },
+    {
+      "mission": 12,
+      "stars": 3,
+      "money": 5803
+    },
+    {
+      "mission": 13,
+      "stars": 3,
+      "money": 6628
+    },
+    {
+      "mission": 14,
+      "stars": 3,
+      "money": 7768
+    },
+    {
+      "mission": 15,
+      "stars": 3,
+      "money": 9228
+    },
+    {
+      "mission": 16,
+      "stars": 3,
+      "money": 10658
+    },
+    {
+      "mission": 17,
+      "stars": 2,
+      "money": 12408
+    },
+    {
+      "mission": 18,
+      "stars": 2,
+      "money": 13953
+    },
+    {
+      "mission": 19,
+      "stars": 2,
+      "money": 16038
+    },
+    {
+      "mission": 20,
+      "stars": 2,
+      "money": 18638
+    }
+  ],
+  "randomLayouts": 1000,
+  "fullFactoryRobots": 1416,
+  "checks": [
+    "생산 4단계",
+    "20개 주문",
+    "출구 막힘·재개",
+    "제품 충돌",
+    "회수 환급",
+    "해금·확장",
+    "속도 연구",
+    "손상 상태 거부"
+  ]
+}

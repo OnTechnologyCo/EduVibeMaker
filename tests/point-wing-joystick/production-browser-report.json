@@ -1,0 +1,108 @@
+{
+  "url": "http://127.0.0.1:18188/point-wing/",
+  "checks": [
+    "four viewports: fixed touch origin, dead zone, diagonal drag, immediate stop, re-anchor, transparent hit testing",
+    "return-to-center braking; multi-touch ownership",
+    "touch cancellation, blur, pause/resume clear held input",
+    "resize/orientation clears the old stick",
+    "mouse stick, stationary click, captured release outside play area",
+    "keyboard arrows remain supported",
+    "nova button is excluded from joystick acquisition",
+    "1.0.0 save compatibility; stored absolute target does not pull plane",
+    "defeat, result, retry remain functional"
+  ],
+  "views": [
+    {
+      "size": [
+        390,
+        844
+      ],
+      "noJump": true,
+      "deadZone": true,
+      "diagonal": true,
+      "releaseStop": true,
+      "layout": {
+        "scrollWidth": 390,
+        "width": 390,
+        "scrollHeight": 844,
+        "height": 844,
+        "layers": 1
+      }
+    },
+    {
+      "size": [
+        360,
+        640
+      ],
+      "noJump": true,
+      "deadZone": true,
+      "diagonal": true,
+      "releaseStop": true,
+      "layout": {
+        "scrollWidth": 360,
+        "width": 360,
+        "scrollHeight": 640,
+        "height": 640,
+        "layers": 1
+      }
+    },
+    {
+      "size": [
+        844,
+        390
+      ],
+      "noJump": true,
+      "deadZone": true,
+      "diagonal": true,
+      "releaseStop": true,
+      "layout": {
+        "scrollWidth": 844,
+        "width": 844,
+        "scrollHeight": 390,
+        "height": 390,
+        "layers": 1
+      }
+    },
+    {
+      "size": [
+        1280,
+        800
+      ],
+      "noJump": true,
+      "deadZone": true,
+      "diagonal": true,
+      "releaseStop": true,
+      "layout": {
+        "scrollWidth": 1280,
+        "width": 1280,
+        "scrollHeight": 800,
+        "height": 800,
+        "layers": 1
+      }
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "metrics": {
+    "errorCount": 0,
+    "renderer": {
+      "frames": 238,
+      "meanMs": 0.24999999999217376,
+      "p95Ms": 0.30000000074505806,
+      "particles": 0,
+      "particleLimit": 380,
+      "explosions": 0,
+      "pool": 32,
+      "dpr": 1
+    },
+    "audio": {
+      "state": "running",
+      "voices": 0,
+      "limit": 48
+    },
+    "frames": 300,
+    "meanMs": 0.3206666666890184,
+    "p95Ms": 0.5
+  },
+  "pass": true
+}

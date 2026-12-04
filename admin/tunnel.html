@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>외부 접속 · 터널 | BillionArcade</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/tunnel.css"><script src="/tunnel.js" defer></script><link rel="stylesheet" href="/ui/i18n.css"><script src="/ui/strings.js"></script><script src="/ui/i18n.js"></script></head>
+<body><header><a href="/">← 관리자 설정</a><span>BILLIONARCADE</span></header>
+<main><div class="heading"><span class="eyebrow">SECURE CONNECTION</span><h1>외부 접속 · 터널</h1><p>SSH, Cloudflare, Tailscale, ngrok 중 접속 방식을 선택합니다.</p></div>
+<section id="authNotice" class="notice" role="status">관리자 로그인 상태를 확인하고 있습니다.</section>
+<div id="content" hidden>
+<section class="card"><h2>연결 상태</h2><p id="activeProvider" class="hint"></p><div id="globalError" role="alert" hidden></div><div class="connections">
+<article><div class="service-title"><h3>게임 사이트</h3><span id="gamesState" class="badge">사용 안 함</span></div><p id="gamesMessage"></p><a id="gamesUrl" target="_blank" rel="noopener noreferrer" hidden></a><button id="gamesCopy" type="button" disabled>게임 주소 복사</button></article>
+<article><div class="service-title"><h3>회원·상점</h3><span id="accountState" class="badge">사용 안 함</span></div><p id="accountMessage"></p><a id="accountUrl" target="_blank" rel="noopener noreferrer" hidden></a><button id="accountCopy" type="button" disabled>회원 주소 복사</button></article>
+</div>
+<div class="mcp-box" id="mcpBox"><div class="service-title"><h3>AI 채팅 MCP 주소 (Gemini · Claude · ChatGPT)</h3><span id="mcpBadge" class="badge">연결 대기</span></div><p id="mcpHint" class="hint">터널을 연결하면 Gemini · Claude · ChatGPT에 바로 붙여넣을 수 있는 MCP 주소가 표시됩니다.</p><div class="mcp-row"><code id="mcpUrlText" hidden></code><button id="mcpCopy" type="button" disabled>MCP 주소 복사</button></div></div>
+<div class="actions"><button id="reconnect" type="button">다시 연결</button><button id="verify" type="button" disabled>외부 접속 · MCP 진단</button><button id="refresh" type="button">상태 새로고침</button><span id="lastUpdate"></span></div>
+<div id="verifyResults" class="verify-box" hidden></div></section>
+<section class="card"><h2>접속 방식 설정</h2><p class="hint">설정 변경은 서버 PC에서 관리자 로그인 후 가능합니다. 서비스별 계정과 연결 프로그램을 준비하세요.</p>
+<form id="tunnelForm" autocomplete="off">
+<label class="check"><input id="enabled" type="checkbox"><span>터널 사용 · 아케이드 실행 시 자동 연결</span></label>
+<label for="provider">터널 서비스<select id="provider"><option value="ssh">SSHTunnel</option><option value="cloudflare-fixed">Cloudflare 고정</option><option value="cloudflare-quick">Cloudflare Quick</option><option value="tailscale-funnel">Tailscale Funnel · 인터넷 공개</option><option value="tailscale-private">Tailscale 사설 HTTPS · 내 네트워크</option><option value="ngrok">ngrok</option></select></label>
+<div class="provider-help"><p id="providerHelp"></p><p id="toolStatus" role="status"></p><p id="toolInstallCmd" class="hint" hidden></p><a id="toolDownload" target="_blank" rel="noopener noreferrer" hidden>공식 설치 안내 열기</a></div>
+<div data-provider="ssh">
+<div class="grid"><label for="server">SSH 중계 주소<input id="server" maxlength="260" placeholder="relay.example.com:2222" spellcheck="false" autocapitalize="none"></label>
+<label for="user">터널 계정<input id="user" maxlength="64" placeholder="발급된 계정 이름" spellcheck="false" autocapitalize="none"></label></div>
+<label for="fingerprint">SSH 호스트 지문<input id="fingerprint" maxlength="80" placeholder="SHA256:…" spellcheck="false" autocapitalize="none"><small>중계 서버 관리 화면의 지문과 대조하세요. 다른 지문은 연결을 차단합니다.</small></label>
+<label for="accessKey">접속 인증키<input id="accessKey" type="password" maxlength="64" autocomplete="new-password" placeholder="발급된 64자리 인증키" spellcheck="false" autocapitalize="none"><small id="keyStatus">저장된 키 없음</small></label>
+<label class="check warning"><input id="clearKey" type="checkbox"><span>저장된 SSH 인증키 삭제</span></label>
+</div>
+<div data-provider="cloudflare-fixed" hidden>
+<label for="cloudflareToken">Cloudflare 터널 토큰<input id="cloudflareToken" type="password" maxlength="8192" autocomplete="new-password" spellcheck="false"><small id="cloudflareKeyStatus"></small></label>
+<div class="grid"><label for="cloudflareGamesUrl">게임 공개 주소<input id="cloudflareGamesUrl" type="url" maxlength="512" placeholder="https://games.example.com"></label><label for="cloudflareAccountUrl">회원·MCP 로그인 주소<input id="cloudflareAccountUrl" type="url" maxlength="512" placeholder="https://account.example.com"></label></div>
+<p class="hint">Cloudflare 대시보드에서 위 두 도메인을 아래 로컬 서비스로 각각 연결하세요. HTTP Host Header는 변경하지 마세요.</p><p id="cloudflareRoutes" class="hint"></p>
+<label class="check warning"><input id="clearCloudflareToken" type="checkbox"><span>저장된 Cloudflare 토큰 삭제</span></label>
+</div>
+<div data-provider="tailscale-funnel tailscale-private" hidden>
+<div class="grid"><label for="tailscaleGamesPort">게임 HTTPS 포트<select id="tailscaleGamesPort"><option>443</option><option>8443</option><option>10000</option></select></label><label for="tailscaleAccountPort">회원·MCP 로그인 HTTPS 포트<select id="tailscaleAccountPort"><option>8443</option><option>443</option><option>10000</option></select></label></div>
+<p class="hint">이 PC의 Tailscale 앱에서 로그인하고 HTTPS 인증서를 허용하세요. Funnel은 별도의 공개 권한도 필요합니다. 다른 서비스가 사용 중인 포트는 덮어쓰지 않습니다.</p>
+</div>
+<div data-provider="ngrok" hidden>
+<label for="ngrokToken">ngrok Authtoken<input id="ngrokToken" type="password" maxlength="8192" autocomplete="new-password" spellcheck="false"><small id="ngrokKeyStatus"></small></label>
+<div class="grid"><label for="ngrokGamesUrl">게임 공개 주소<input id="ngrokGamesUrl" type="url" maxlength="512" placeholder="https://games.ngrok.app"><small>게임만 연결할 때 비워 두면 계정의 기본 도메인을 사용합니다.</small></label><label for="ngrokAccountUrl">회원·MCP 로그인 주소<input id="ngrokAccountUrl" type="url" maxlength="512" placeholder="https://account.ngrok.app"></label></div>
+<p class="hint">회원 연결에는 서로 다른 도메인 두 개가 필요합니다. 사용 가능한 도메인·동시 연결 수·브라우저 안내 페이지는 ngrok 계정 요금제에 따릅니다.</p>
+<label class="check warning"><input id="clearNgrokToken" type="checkbox"><span>저장된 ngrok 토큰 삭제</span></label>
+</div>
+<label class="check"><input id="publishAccount" type="checkbox" checked><span>MCP OAuth 로그인 · 회원용 분리 HTTPS 주소 연결 (웹 MCP 필수 · 기본 켜짐)</span></label>
+<p class="hint">회원 주소는 게임과 분리됩니다. 회원 서비스 공개 여부와 가입 정책은 기존 ‘사이트 운영’ 설정을 따릅니다. MCP 로그인 승인에 이 회원용 주소가 필요합니다. 관리자 설정 화면은 이 터널로 공개하지 않습니다.</p>
+
+<div class="actions"><button id="save" class="primary" type="submit">설정 저장 및 적용</button><span id="formMessage" role="status" aria-live="polite"></span></div>
+</form></section>
+<section class="card notes"><h2>주소와 데이터 보존</h2><p>SSHTunnel은 동일 계정·호스트 지문·서비스 식별키로 재연결하면 중계 서버 1.5.0 이상의 주소 예약을 재사용합니다. 연결이 끊기면 자동으로 재시도합니다.</p><p>SSH 인증키와 Cloudflare·ngrok 토큰은 Windows 계정별 암호화로 저장하고 브라우저에 다시 반환하지 않습니다. 터널 식별키가 손상되면 임의로 새 키를 만들지 않고 오류를 표시합니다.</p><p>설치 폴더의 <code>data/tunnel/</code>은 업데이트 시 유지합니다. 다른 PC에 이 폴더를 복사하면 주소 충돌이 발생할 수 있습니다. 주소가 바뀌면 브라우저의 기존 게임 저장은 이전 주소에 남아 있습니다.</p><p>Cloudflare Quick 주소는 재연결할 때 바뀝니다. Tailscale 사설 HTTPS는 같은 tailnet에서만 접속하며 인터넷의 Gemini · Claude · ChatGPT 웹 MCP 연결에는 사용할 수 없습니다. 아케이드 PC의 공유기 포트포워딩은 추가하지 않습니다.</p></section>
+</div></main><footer>관리자 인증과 회원 출처 분리 유지 · 기존 직접 접속 설정 보존</footer></body></html>

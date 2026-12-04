@@ -1,0 +1,26 @@
+{
+  "title": "분수 피자 팩토리",
+  "description": "손님의 분수 주문에 맞춰 피자를 똑같이 자르고 토핑을 올려 서빙하는 초등 수학 분수·크기가 같은 분수 실습 활동입니다.",
+  "category": "수학",
+  "subject": "수학",
+  "gradeLevel": "elementary",
+  "gradeLabel": "초등 3~5학년",
+  "learningObjective": "단위분수·진분수와 크기가 같은 분수(약분/통분 기초)를 시각적으로 이해한다.",
+  "estimatedMinutes": 8,
+  "tags": ["초등 수학", "분수", "시각화 실습"],
+  "color": "#ea580c",
+  "added": "2026-12-04",
+  "order": 10,
+  "progress": {
+    "key": "ev_fraction_best",
+    "label": "최고 {v}점"
+  },
+  "hidden": false,
+  "i18n": {
+    "en": {
+      "title": "Fraction Pizza Factory",
+      "description": "Slice pizzas into equal parts and serve exact fractions including equivalent fractions.",
+      "tags": ["Elementary Math", "Fractions", "Visual Lab"]
+    }
+  }
+}

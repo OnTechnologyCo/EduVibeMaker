@@ -1,0 +1,81 @@
+{
+  "checks": [
+    "corrupt profile/run backed up and recovered",
+    "all five options persisted across reload",
+    "hangar purchase cost and permanent upgrade persisted",
+    "manual SPACE nova and blur auto-pause",
+    "storage-denied start, gameplay, defeat, rewards without crash",
+    "final-sector campaign victory screen",
+    "normal entry does not expose test hook"
+  ],
+  "layouts": [
+    {
+      "size": "360x640",
+      "dialog": "settings",
+      "bad": []
+    },
+    {
+      "size": "360x640",
+      "dialog": "help",
+      "bad": []
+    },
+    {
+      "size": "360x640",
+      "dialog": "hangar",
+      "bad": []
+    }
+  ],
+  "performance": [
+    {
+      "quality": "high",
+      "errorCount": 0,
+      "renderer": {
+        "frames": 181,
+        "meanMs": 1.6613259668467124,
+        "p95Ms": 2.5,
+        "particles": 106,
+        "particleLimit": 380,
+        "explosions": 6,
+        "pool": 166,
+        "dpr": 2
+      },
+      "audio": {
+        "state": "running",
+        "voices": 9,
+        "limit": 48
+      },
+      "frames": 300,
+      "meanMs": 1.9303333333755532,
+      "p95Ms": 3,
+      "maxParticles": 268,
+      "maxBullets": 154
+    },
+    {
+      "quality": "low",
+      "errorCount": 0,
+      "renderer": {
+        "frames": 181,
+        "meanMs": 1.3182320442174185,
+        "p95Ms": 1.900000000372529,
+        "particles": 39,
+        "particleLimit": 100,
+        "explosions": 7,
+        "pool": 233,
+        "dpr": 2
+      },
+      "audio": {
+        "state": "running",
+        "voices": 5,
+        "limit": 48
+      },
+      "frames": 300,
+      "meanMs": 1.7640000000596046,
+      "p95Ms": 2.900000000372529,
+      "maxParticles": 100,
+      "maxBullets": 200
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "pass": true
+}

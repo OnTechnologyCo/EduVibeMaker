@@ -1,0 +1,37 @@
+{
+  "seeds": 400,
+  "steps": 1078673,
+  "restores": 9189,
+  "fixtures": [
+    "pause, invalid dt, bounded point target",
+    "shield, hull, invulnerability",
+    "single-count bullet grazing",
+    "nova threshold, bullet removal, overdrive",
+    "continuous projectile collision",
+    "corrupt-save validation"
+  ],
+  "campaigns": [
+    {
+      "ship": "falcon",
+      "bosses": 5,
+      "won": true,
+      "method": "controlled boss-HP fixtures; attack patterns simulated, not a player-skill benchmark"
+    },
+    {
+      "ship": "lancer",
+      "bosses": 5,
+      "won": true,
+      "method": "controlled boss-HP fixtures; attack patterns simulated, not a player-skill benchmark"
+    },
+    {
+      "ship": "wisp",
+      "bosses": 5,
+      "won": true,
+      "method": "controlled boss-HP fixtures; attack patterns simulated, not a player-skill benchmark"
+    }
+  ],
+  "maxEnemies": 11,
+  "maxBullets": 22,
+  "maxShots": 49,
+  "pass": true
+}

@@ -1,0 +1,45 @@
+{
+  "at": "2026-10-04T07:41:55.199Z",
+  "providers": [
+    {
+      "provider": "codex",
+      "effort": "low",
+      "elapsedMs": 9179,
+      "activities": [
+        "started",
+        "responding",
+        "completed"
+      ],
+      "responseBytes": 59,
+      "processClosed": true
+    },
+    {
+      "provider": "claude",
+      "effort": "low",
+      "elapsedMs": 3950,
+      "activities": [
+        "started",
+        "working",
+        "responding",
+        "completed"
+      ],
+      "responseBytes": 59,
+      "processClosed": true
+    },
+    {
+      "provider": "antigravity",
+      "effort": "low",
+      "elapsedMs": 8281,
+      "activities": [
+        "started",
+        "diagnostic",
+        "working",
+        "responding",
+        "completed"
+      ],
+      "responseBytes": 60,
+      "processClosed": true
+    }
+  ],
+  "openai": "SSE tested with mock; no live API key supplied."
+}

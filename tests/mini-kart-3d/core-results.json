@@ -1,0 +1,160 @@
+{
+  "date": "2026-10-01T07:59:03.503Z",
+  "checks": [
+    "트랙 폐곡선 / 거리 보간 / 유한 좌표",
+    "3코스 × 3차량 × 2모드 실제 물리 완주 (18회)",
+    "일시정지: 경과 시간과 차량 좌표 고정",
+    "부스터 자원 소모 / 드리프트 충전 / 중복 발동 방지",
+    "역주행으로 랩/보상 증가 금지",
+    "순방향 체크포인트 건너뛰기 / 코스 복귀 악용 방지",
+    "무작위 입력 36,000스텝 / 프레임 간격 / NaN 방어",
+    "저장 버전 / 코인 / 차량 / 기록 스키마 검증"
+  ],
+  "races": [
+    {
+      "course": "garden",
+      "car": "breeze",
+      "mode": "race",
+      "time": 54.633333333331514,
+      "rank": 1,
+      "recoveries": 0
+    },
+    {
+      "course": "garden",
+      "car": "breeze",
+      "mode": "time",
+      "time": 54.91666666666483,
+      "rank": 1,
+      "recoveries": 0
+    },
+    {
+      "course": "garden",
+      "car": "flare",
+      "mode": "race",
+      "time": 50.94999999999839,
+      "rank": 1,
+      "recoveries": 0
+    },
+    {
+      "course": "garden",
+      "car": "flare",
+      "mode": "time",
+      "time": 50.91666666666506,
+      "rank": 1,
+      "recoveries": 0
+    },
+    {
+      "course": "garden",
+      "car": "comet",
+      "mode": "race",
+      "time": 56.0499999999981,
+      "rank": 1,
+      "recoveries": 0
+    },
+    {
+      "course": "garden",
+      "car": "comet",
+      "mode": "time",
+      "time": 56.08333333333143,
+      "rank": 1,
+      "recoveries": 0
+    },
+    {
+      "course": "dunes",
+      "car": "breeze",
+      "mode": "race",
+      "time": 60.28333333333119,
+      "rank": 1,
+      "recoveries": 0
+    },
+    {
+      "course": "dunes",
+      "car": "breeze",
+      "mode": "time",
+      "time": 60.21666666666453,
+      "rank": 1,
+      "recoveries": 0
+    },
+    {
+      "course": "dunes",
+      "car": "flare",
+      "mode": "race",
+      "time": 57.24999999999803,
+      "rank": 1,
+      "recoveries": 0
+    },
+    {
+      "course": "dunes",
+      "car": "flare",
+      "mode": "time",
+      "time": 57.18333333333137,
+      "rank": 1,
+      "recoveries": 0
+    },
+    {
+      "course": "dunes",
+      "car": "comet",
+      "mode": "race",
+      "time": 62.01666666666443,
+      "rank": 1,
+      "recoveries": 0
+    },
+    {
+      "course": "dunes",
+      "car": "comet",
+      "mode": "time",
+      "time": 62.08333333333109,
+      "rank": 1,
+      "recoveries": 0
+    },
+    {
+      "course": "harbor",
+      "car": "breeze",
+      "mode": "race",
+      "time": 56.34999999999808,
+      "rank": 1,
+      "recoveries": 0
+    },
+    {
+      "course": "harbor",
+      "car": "breeze",
+      "mode": "time",
+      "time": 56.43333333333141,
+      "rank": 1,
+      "recoveries": 0
+    },
+    {
+      "course": "harbor",
+      "car": "flare",
+      "mode": "race",
+      "time": 52.916666666664945,
+      "rank": 1,
+      "recoveries": 0
+    },
+    {
+      "course": "harbor",
+      "car": "flare",
+      "mode": "time",
+      "time": 52.86666666666495,
+      "rank": 1,
+      "recoveries": 0
+    },
+    {
+      "course": "harbor",
+      "car": "comet",
+      "mode": "race",
+      "time": 58.11666666666465,
+      "rank": 1,
+      "recoveries": 0
+    },
+    {
+      "course": "harbor",
+      "car": "comet",
+      "mode": "time",
+      "time": 57.86666666666466,
+      "rank": 1,
+      "recoveries": 0
+    }
+  ],
+  "passed": 8
+}

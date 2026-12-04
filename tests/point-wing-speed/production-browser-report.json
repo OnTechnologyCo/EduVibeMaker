@@ -1,0 +1,107 @@
+{
+  "url": "http://127.0.0.1:18188/point-wing/",
+  "measurements": [
+    {
+      "size": [
+        390,
+        844
+      ],
+      "deflection": 24,
+      "speed": 142.49999999999997,
+      "expected": 142.5
+    },
+    {
+      "size": [
+        390,
+        844
+      ],
+      "deflection": 42,
+      "speed": 285.0000000000001,
+      "expected": 285
+    },
+    {
+      "size": [
+        360,
+        640
+      ],
+      "deflection": 24,
+      "speed": 142.50000000000003,
+      "expected": 142.5
+    },
+    {
+      "size": [
+        360,
+        640
+      ],
+      "deflection": 42,
+      "speed": 284.9999999999998,
+      "expected": 285
+    },
+    {
+      "size": [
+        844,
+        390
+      ],
+      "deflection": 24,
+      "speed": 142.50000000000003,
+      "expected": 142.5
+    },
+    {
+      "size": [
+        844,
+        390
+      ],
+      "deflection": 42,
+      "speed": 285.0000000000002,
+      "expected": 285
+    },
+    {
+      "size": [
+        1280,
+        800
+      ],
+      "deflection": 24,
+      "speed": 142.49999999999997,
+      "expected": 142.5
+    },
+    {
+      "size": [
+        1280,
+        800
+      ],
+      "deflection": 42,
+      "speed": 285.00000000000006,
+      "expected": 285
+    }
+  ],
+  "checks": [
+    "real touch at four viewports: half/full joystick deflection = 25%/50% of old maximum; first touch stationary; immediate release stop",
+    "keyboard speed reduced by 50%, no drift on keyup",
+    "saved sortie and pause/settings/resume maintain aircraft position",
+    "defeat/reward/retry/menu"
+  ],
+  "errors": [],
+  "external": [],
+  "metrics": {
+    "errorCount": 0,
+    "renderer": {
+      "frames": 276,
+      "meanMs": 0.3481884057957517,
+      "p95Ms": 0.5,
+      "particles": 0,
+      "particleLimit": 380,
+      "explosions": 0,
+      "pool": 32,
+      "dpr": 1
+    },
+    "audio": {
+      "state": "running",
+      "voices": 0,
+      "limit": 48
+    },
+    "frames": 300,
+    "meanMs": 0.36533333331967394,
+    "p95Ms": 0.599999999627471
+  },
+  "pass": true
+}

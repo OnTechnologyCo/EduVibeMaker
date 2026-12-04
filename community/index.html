@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우리 반 자랑 · 소통 게시판 · EduVibeMaker</title>
+<script src="/ui/eduvibe-sdk.js"></script>
+<style>
+:root{--bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--brand:#0284c7;--gold:#f59e0b;--green:#10b981}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,#fefce8,#f8fafc 30%);color:var(--ink);font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:22px 16px 56px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+h1{margin:0;font-size:24px;font-weight:800}
+.sub{margin:4px 0 0;color:var(--muted);font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;font:700 13.5px inherit;cursor:pointer}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:18px}
+.toolbar select{padding:8px 11px;border-radius:9px;border:1px solid #cbd5e1;font:inherit;font-size:13.5px}
+
+.composer{background:#fff;border:2px solid #fde047;border-radius:18px;padding:18px;margin-bottom:20px;box-shadow:0 8px 24px rgba(245,158,11,.08)}
+.composer h2{margin:0 0 10px;font-size:16.5px}
+.composer select,.composer textarea{width:100%;padding:10px;border-radius:10px;border:1px solid #cbd5e1;font:14px inherit;margin-bottom:10px}
+.composer-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+
+.feed{display:flex;flex-direction:column;gap:16px}
+.post{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 6px 18px rgba(15,23,42,.04)}
+.post-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.author{display:flex;align-items:center;gap:10px}
+.av{width:40px;height:40px;border-radius:50%;background:#e0f2fe;display:grid;place-items:center;font-size:20px}
+.author strong{display:block;font-size:15px}
+.author span{font-size:12.5px;color:var(--muted)}
+.badge{padding:5px 11px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:12.5px;font-weight:800}
+
+.ach-strip{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;border-radius:12px;background:#f0f9ff;border:1px solid #bae6fd;margin-bottom:10px;font-size:13px;font-weight:700;color:#0369a1}
+.msg{margin:0 0 12px;font-size:15px;line-height:1.55;white-space:pre-wrap}
+.post-actions{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #f1f5f9}
+.like-btn{padding:6px 13px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;font:700 13px inherit;cursor:pointer}
+.like-btn.liked{background:#fee2e2;border-color:#fca5a5;color:#b91c1c}
+.del-btn{margin-left:auto;border:0;background:none;color:#ef4444;font-size:12.5px;font-weight:700;cursor:pointer}
+
+.comments{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.cmt{padding:9px 12px;border-radius:12px;background:#f8fafc;font-size:13.5px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.cmt.teacher-cmt{background:#eff6ff;border:1px solid #93c5fd}
+.t-tag{display:inline-block;padding:1px 7px;border-radius:999px;background:#2563eb;color:#fff;font-size:11px;font-weight:800;margin-right:4px}
+.cmt-form{display:flex;gap:8px;margin-top:10px}
+.cmt-form input{flex:1;padding:9px 12px;border-radius:10px;border:1px solid #cbd5e1;font:13.5px inherit}
+.cmt-form button{padding:9px 14px;border-radius:10px;border:0;background:var(--brand);color:#fff;font:700 13px inherit;cursor:pointer}
+.empty{text-align:center;color:var(--muted);padding:42px;background:#fff;border-radius:18px;border:1px dashed #cbd5e1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🏆 우리 반 자랑 · 소통 게시판</h1>
+      <p class="sub">완료한 수업 활동 성과를 친구들에게 자랑하고, 응원과 댓글로 함께 성장해요!</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn" href="/">← 교실 홈</a>
+      <a class="btn" href="/teacher">교사 대시보드</a>
+    </div>
+  </header>
+
+  <section class="toolbar">
+    <select id="classFilter"><option value="">전체 학급 보기</option></select>
+    <span id="whoami" style="margin-left:auto;font-size:13.5px;font-weight:700;color:#0369a1"></span>
+  </section>
+
+  <section class="composer" id="composer">
+    <h2>✨ 내 활동 완료 성과 자랑하기</h2>
+    <div id="composerBody"></div>
+  </section>
+
+  <main class="feed" id="feed"></main>
+</div>
+
+<script>
+let studentMe = { loggedIn: false, student: null, stats: null };
+let teacherMe = { loggedIn: false };
+let classes = [];
+
+function fmtTime(iso) {
+  try { return new Date(iso).toLocaleString('ko-KR', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }); }
+  catch { return iso; }
+}
+
+function renderComposer() {
+  const body = document.getElementById('composerBody');
+  const who = document.getElementById('whoami');
+  if (studentMe.loggedIn) {
+    who.textContent = `${studentMe.student.avatar} ${studentMe.student.classCode} · ${studentMe.student.displayName} 로그인 중`;
+    const recent = studentMe.stats?.recentResults || [];
+    body.innerHTML = '';
+    const sel = document.createElement('select');
+    if (recent.length) {
+      recent.forEach((r, i) => {
+        const opt = document.createElement('option');
+        opt.value = String(i);
+        opt.textContent = `${r.lessonTitle} — ${r.score}점 (${r.accuracy}%, ${r.durationSec}초)`;
+        sel.appendChild(opt);
+      });
+    } else {
+      const opt = document.createElement('option');
+      opt.value = 'free';
+      opt.textContent = '자유 학습 소감 / 응원 글 올리기';
+      sel.appendChild(opt);
+    }
+    const ta = document.createElement('textarea');
+    ta.rows = 2; ta.maxLength = 300;
+    ta.placeholder = '활동을 마친 소감, 꿀팁, 친구들에게 하고 싶은 말을 적어주세요!';
+    const row = document.createElement('div');
+    row.className = 'composer-row';
+    const err = document.createElement('span');
+    err.style.cssText = 'color:#dc2626;font-size:13px;font-weight:700';
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'btn primary'; btn.textContent = '자랑 게시물 올리기 🏆';
+    btn.onclick = async () => {
+      err.textContent = '';
+      const picked = sel.value !== 'free' ? recent[Number(sel.value)] : null;
+      const payload = picked
+        ? { lessonId: picked.lessonId, lessonTitle: picked.lessonTitle, resultId: picked.id, score: picked.score, maxScore: picked.maxScore, accuracy: picked.accuracy, durationSec: picked.durationSec, message: ta.value }
+        : { lessonId: 'general', lessonTitle: '우리 반 학습 이야기', score: 0, maxScore: 100, accuracy: 100, durationSec: 0, message: ta.value };
+      const out = await EduVibe.shareToCommunity(payload);
+      if (!out.ok) { err.textContent = out.error || '등록 실패'; return; }
+      ta.value = '';
+      loadPosts();
+    };
+    row.append(err, btn);
+    body.append(sel, ta, row);
+  } else if (teacherMe.loggedIn) {
+    who.textContent = `👩‍🏫 ${teacherMe.teacherName} (교사 관리 모드)`;
+    body.innerHTML = '<p style="margin:0;font-size:14px;color:#334155">교사 모드에서는 학생들의 자랑 글에 공식 <strong>[선생님]</strong> 배지 댓글로 격려하거나 부적절한 글·댓글을 즉시 관리할 수 있습니다.</p>';
+  } else {
+    who.innerHTML = '<a href="/?auth=login" style="color:#0284c7;text-decoration:none">학생 로그인 / 회원가입 →</a>';
+    body.innerHTML = '<p style="margin:0 0 10px;font-size:14px;color:#475569">자랑 게시물 작성과 응원 댓글은 학생 로그인 후 이용할 수 있습니다.</p><a class="btn primary" href="/?auth=login">학생 로그인 · 회원가입</a>';
+  }
+}
+
+async function loadPosts() {
+  const cc = document.getElementById('classFilter').value;
+  const q = cc ? '?classCode=' + encodeURIComponent(cc) : '';
+  const { posts } = await (await fetch('/api/community/posts' + q, { cache: 'no-store' })).json();
+  const feed = document.getElementById('feed');
+  feed.innerHTML = '';
+  if (!posts.length) {
+    feed.innerHTML = '<div class="empty">아직 올라온 자랑 글이 없어요. 첫 번째로 수업 활동을 완료하고 자랑해 보세요! 🏆</div>';
+    return;
+  }
+
+  const actorId = studentMe.loggedIn ? studentMe.student.id : (teacherMe.loggedIn ? 'teacher' : '');
+
+  posts.forEach(p => {
+    const art = document.createElement('article');
+    art.className = 'post';
+
+    const head = document.createElement('div');
+    head.className = 'post-head';
+    const auth = document.createElement('div');
+    auth.className = 'author';
+    const av = document.createElement('div'); av.className = 'av'; av.textContent = p.avatar || '🎓';
+    const meta = document.createElement('div');
+    const nm = document.createElement('strong'); nm.textContent = p.authorName;
+    const sub = document.createElement('span'); sub.textContent = `${p.classCode} · ${fmtTime(p.createdAt)}`;
+    meta.append(nm, sub);
+    auth.append(av, meta);
+    const badge = document.createElement('span'); badge.className = 'badge'; badge.textContent = p.badge || '🌱 완료';
+    head.append(auth, badge);
+
+    const strip = document.createElement('div');
+    strip.className = 'ach-strip';
+    strip.textContent = `🎯 ${p.lessonTitle}  |  점수 ${p.score}/${p.maxScore}  |  정답률 ${p.accuracy}%` + (p.durationSec ? `  |  ${p.durationSec}초` : '');
+
+    const msg = document.createElement('p');
+    msg.className = 'msg';
+    msg.textContent = p.message;
+
+    const acts = document.createElement('div');
+    acts.className = 'post-actions';
+    const likeBtn = document.createElement('button');
+    likeBtn.type = 'button';
+    const liked = actorId && (p.likes || []).includes(actorId);
+    likeBtn.className = 'like-btn' + (liked ? ' liked' : '');
+    likeBtn.textContent = `👏 응원 ${(p.likes || []).length}`;
+    likeBtn.onclick = async () => {
+      const r = await fetch(`/api/community/posts/${p.id}/like`, { method: 'POST' });
+      const j = await r.json();
+      if (!r.ok) { alert(j.error || '로그인 후 응원할 수 있습니다.'); return; }
+      loadPosts();
+    };
+    const cmtCount = document.createElement('span');
+    cmtCount.style.cssText = 'font-size:13px;color:#64748b;font-weight:700';
+    cmtCount.textContent = `💬 댓글 ${(p.comments || []).length}`;
+    acts.append(likeBtn, cmtCount);
+
+    if (teacherMe.loggedIn || (studentMe.loggedIn && p.authorId === studentMe.student.id)) {
+      const del = document.createElement('button');
+      del.type = 'button'; del.className = 'del-btn'; del.textContent = '게시물 삭제';
+      del.onclick = async () => {
+        if (!confirm('이 자랑 게시물을 삭제할까요?')) return;
+        await fetch(`/api/community/posts/${p.id}`, { method: 'DELETE' });
+        loadPosts();
+      };
+      acts.appendChild(del);
+    }
+
+    const cmts = document.createElement('div');
+    cmts.className = 'comments';
+    (p.comments || []).forEach(c => {
+      const row = document.createElement('div');
+      row.className = 'cmt' + (c.authorRole === 'teacher' ? ' teacher-cmt' : '');
+      const left = document.createElement('div');
+      if (c.authorRole === 'teacher') {
+        const tag = document.createElement('span'); tag.className = 't-tag'; tag.textContent = '선생님';
+        left.appendChild(tag);
+      }
+      const whoSpan = document.createElement('strong');
+      whoSpan.textContent = `${c.avatar || ''} ${c.authorName}: `;
+      const txtSpan = document.createElement('span');
+      txtSpan.textContent = c.text;
+      left.append(whoSpan, txtSpan);
+      row.appendChild(left);
+
+      if (teacherMe.loggedIn || (studentMe.loggedIn && c.authorId === studentMe.student.id)) {
+        const d = document.createElement('button');
+        d.type = 'button'; d.className = 'del-btn'; d.textContent = '삭제';
+        d.onclick = async () => {
+          await fetch(`/api/community/posts/${p.id}/comments/${c.id}`, { method: 'DELETE' });
+          loadPosts();
+        };
+        row.appendChild(d);
+      }
+      cmts.appendChild(row);
+    });
+
+    art.append(head, strip, msg, acts, cmts);
+
+    if (studentMe.loggedIn || teacherMe.loggedIn) {
+      const form = document.createElement('form');
+      form.className = 'cmt-form';
+      const inp = document.createElement('input');
+      inp.placeholder = teacherMe.loggedIn && !studentMe.loggedIn ? '선생님 격려 댓글 남기기...' : '친구에게 응원 댓글 남기기...';
+      inp.maxLength = 250;
+      const btn = document.createElement('button');
+      btn.type = 'submit'; btn.textContent = '댓글 등록';
+      form.append(inp, btn);
+      form.onsubmit = async e => {
+        e.preventDefault();
+        if (!inp.value.trim()) return;
+        const r = await fetch(`/api/community/posts/${p.id}/comments`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: inp.value, asTeacher: teacherMe.loggedIn && !studentMe.loggedIn }),
+        });
+        const j = await r.json();
+        if (!r.ok) { alert(j.error || '댓글 등록 실패'); return; }
+        loadPosts();
+      };
+      art.appendChild(form);
+    }
+
+    feed.appendChild(art);
+  });
+}
+
+async function init() {
+  const [st, tc, cl] = await Promise.all([
+    EduVibe.fetchMe(),
+    fetch('/api/teacher/me', { cache: 'no-store' }).then(r => r.json()),
+    fetch('/api/classes', { cache: 'no-store' }).then(r => r.json()),
+  ]);
+  studentMe = st; teacherMe = tc; classes = cl.classes || [];
+  const cf = document.getElementById('classFilter');
+  classes.forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c.code; opt.textContent = `${c.code} (${c.name})`;
+    cf.appendChild(opt);
+  });
+  cf.onchange = loadPosts;
+  renderComposer();
+  loadPosts();
+}
+init();
+</script>
+</body>
+</html>

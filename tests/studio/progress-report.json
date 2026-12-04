@@ -1,0 +1,24 @@
+{
+  "at": "2026-10-04T08:34:18.472Z",
+  "passed": 18,
+  "checks": [
+    "Only requested three CLIs and OpenAI API are exposed",
+    "New Gemini CLI conversations are rejected",
+    "Submission immediately reports preparing with server check time",
+    "Quiet CLI remains working without invented response activity",
+    "Login/reload resumes active project and shows sidebar working status",
+    "Elapsed display ticks even when LLM emits nothing",
+    "Long silence is visible and never presented as invented percentage",
+    "Network failure is distinguished from confirmed stopped or running state",
+    "Status polling automatically reconnects after temporary network failure",
+    "CLI diagnostics count as activity without claiming response text",
+    "Response bytes and last output time update visibly",
+    "Completion persists timing and removes working animation",
+    "User cancellation is explicitly displayed",
+    "Provider failure is explicitly displayed with reason",
+    "Old Gemini conversation is preserved and selects Antigravity for continuation",
+    "Legacy conversation continues through Antigravity rather than removed CLI",
+    "Progress display has no browser errors or mobile overflow",
+    "Real child process reports spawn/stdout/stderr activity separately"
+  ]
+}

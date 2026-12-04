@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우리 반 퀴즈 배틀 빌더 · EduVibeMaker</title>
+<script src="/ui/eduvibe-sdk.js"></script>
+<style>
+:root{--bg:#ecfdf5;--card:#ffffff;--ink:#0f172a;--muted:#475569;--brand:#059669;--line:#a7f3d0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,#d1fae5,#f8fafc 45%);color:var(--ink);font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif}
+.app{max-width:860px;margin:0 auto;padding:18px 16px 52px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 12px 30px rgba(5,150,105,.08);margin-bottom:18px}
+h2{margin:0 0 8px;font-size:22px;font-weight:800}
+.sub{margin:0 0 16px;color:var(--muted);font-size:14px;line-height:1.5}
+
+.decks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:18px}
+.deck{border:2px solid #cbd5e1;border-radius:16px;padding:16px;background:#f8fafc;cursor:pointer;text-align:left;transition:all .15s}
+.deck:hover{border-color:var(--brand);background:#ecfdf5;transform:translateY(-2px)}
+.deck strong{display:block;font-size:16px;margin-bottom:4px;color:#065f46}
+.deck span{font-size:13px;color:var(--muted)}
+
+textarea{width:100%;min-height:130px;padding:12px;border-radius:12px;border:1px solid #cbd5e1;font:13.5px ui-monospace,Consolas,monospace;line-height:1.5}
+.btn{padding:11px 16px;border-radius:12px;border:0;background:var(--brand);color:#fff;font:800 14.5px inherit;cursor:pointer}
+.btn.sec{background:#e2e8f0;color:#1e293b}
+.hud{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:16px;font-weight:800}
+.hud span{color:var(--brand)}
+.q-text{font-size:22px;font-weight:800;line-height:1.5;margin:0 0 18px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{padding:16px;border-radius:14px;border:2px solid #cbd5e1;background:#fff;font:700 16px inherit;text-align:left;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--brand);background:#ecfdf5}
+.opt.ok{background:#dcfce7;border-color:#16a34a}
+.opt.no{background:#fee2e2;border-color:#dc2626}
+.exp{margin-top:14px;padding:12px 14px;border-radius:12px;background:#eff6ff;color:#1e3a8a;font-size:14px;font-weight:600;display:none}
+.exp.show{display:block}
+</style>
+</head>
+<body>
+<div class="app">
+  <section id="lobby">
+    <div class="card">
+      <h2>수업 퀴즈 덱 선택</h2>
+      <p class="sub">기본 제공되는 교과 덱으로 바로 시작하거나, 아래 교사 커스텀 빌더에 우리 반 문제를 붙여넣어 실행하세요.</p>
+      <div class="decks" id="deckList"></div>
+    </div>
+
+    <div class="card">
+      <h2>선생님 문제 직접 만들기 (CSV 한 줄 = 1문항)</h2>
+      <p class="sub">형식: <code>문제 | 보기1 | 보기2 | 보기3 | 보기4 | 정답번호(1~4) | 해설</code></p>
+      <textarea id="customInput">태양계에서 가장 큰 행성은? | 지구 | 화성 | 목성 | 토성 | 3 | 목성은 태양계에서 질량과 부피가 가장 큰 가스 행성입니다.
+식물이 빛에너지를 이용해 양분을 만드는 작용은? | 호흡 | 광합성 | 증산 | 발효 | 2 | 엽록체에서 물과 이산화탄소로 포도당과 산소를 만드는 과정이 광합성입니다.
+삼각형의 세 내각의 합은 몇 도인가요? | 90도 | 180도 | 270도 | 360도 | 2 | 유클리드 평면에서 모든 삼각형의 세 내각의 합은 항상 180도입니다.</textarea>
+      <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn" id="startCustomBtn">입력한 문제로 퀴즈 시작 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="playArea" hidden>
+    <div class="hud">
+      <div>덱: <span id="deckName"></span></div>
+      <div>문항 <span id="qIdx">1 / 5</span></div>
+      <div>점수 <span id="qSc">0</span>점</div>
+      <div>콤보 <span id="qStr">0</span>🔥</div>
+    </div>
+    <div class="card">
+      <p class="q-text" id="qText"></p>
+      <div class="opts" id="optBox"></div>
+      <div class="exp" id="expBox"></div>
+      <div style="margin-top:16px;text-align:right">
+        <button type="button" class="btn" id="nextBtn" hidden>다음 문제 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="doneArea" class="card" hidden style="text-align:center"></section>
+</div>
+
+<script>
+EduVibe.mountTopBar(null, '우리 반 퀴즈 배틀 빌더 (전 학년)');
+
+const DECKS = [
+  {
+    id: 'elem-science',
+    name: '초등 과학 · 자연 탐구 (5문항)',
+    desc: '초등 4~6학년 물의 상태 변화·광합성·지구와 달',
+    gradeLevel: 'elementary',
+    subject: '과학',
+    questions: [
+      { q: '물이 얼어서 고체(얼음)가 될 때 부피는 어떻게 변하나요?', opts: ['줄어든다', '늘어난다', '변하지 않는다', '사라진다'], ans: 2, exp: '물은 얼면서 육각형 결정 구조를 만들어 부피가 약 9% 늘어납니다.' },
+      { q: '식물의 잎에서 빛에너지를 이용해 스스로 양분을 만드는 작용은?', opts: ['증산 작용', '광합성', '삼투압', '소화 작용'], ans: 2, exp: '식물은 빛, 물, 이산화탄소로 광합성을 해 녹말(양분)과 산소를 만듭니다.' },
+      { q: '낮과 밤이 매일 번갈아 생기는 가장 직접적인 원인은?', opts: ['지구의 자전', '지구의 공전', '달의 공전', '태양의 이동'], ans: 1, exp: '지구가 하루에 한 바퀴씩 스스로 도는 자전 때문에 낮과 밤이 생깁니다.' },
+      { q: '자석의 N극과 S극을 가까이 대면 어떤 힘이 작용하나요?', opts: ['서로 밀어낸다', '서로 끌어당긴다', '힘이 없다', '회전만 한다'], ans: 2, exp: '자석은 다른 극끼리 끌어당기고, 같은 극끼리는 밀어냅니다.' },
+      { q: '소리가 전달될 수 없는 공간은 어디인가요?', opts: ['공기 중', '물속', '철 막대기', '진공(우주 공간)'], ans: 4, exp: '소리는 매질의 진동으로 전달되므로 매질이 없는 진공에서는 전달되지 않습니다.' },
+    ],
+  },
+  {
+    id: 'mid-history',
+    name: '중등 한국사 · 핵심 사건 (5문항)',
+    desc: '삼국~조선~근현대 핵심 키워드 형성평가',
+    gradeLevel: 'middle',
+    subject: '사회',
+    questions: [
+      { q: '훈민정음을 창제하고 백성이 쉽게 글을 읽고 쓰도록 반포한 왕은?', opts: ['태조', '세종', '정조', '고종'], ans: 2, exp: '세종대왕은 1443년 훈민정음을 창제하고 1446년 반포했습니다.' },
+      { q: '고려 시대 몽골의 침입을 부처의 힘으로 물리치기 위해 제작한 목판은?', opts: ['팔만대장경', '직지심체요절', '삼국사기', '동의보감'], ans: 1, exp: '강화도 천도 시기에 조판된 팔만대장경은 현재 해인사에 보관되어 있습니다.' },
+      { q: '임진왜란 당시 거북선을 활용해 한산도 대첩에서 크게 승리한 장군은?', opts: ['강감찬', '최영', '이순신', '을지문덕'], ans: 3, exp: '이순신 장군은 학익진 전술로 한산도 대첩을 승리로 이끌었습니다.' },
+      { q: '1919년 3월 1일 독립선언서를 낭독하며 전국으로 확산된 민족 운동은?', opts: ['동학 농민 운동', '3·1 운동', '6·10 만세 운동', '광주 학생 항일 운동'], ans: 2, exp: '3·1 운동은 대한민국 임시정부 수립의 직접적인 계기가 되었습니다.' },
+      { q: '조선 후기 정조가 개혁 정치를 펼치기 위해 축조한 계획 도시는?', opts: ['개성', '평양', '수원 화성', '경주'], ans: 3, exp: '정조는 정약용의 거중기를 활용해 과학적으로 수원 화성을 건설했습니다.' },
+    ],
+  },
+  {
+    id: 'ai-literacy',
+    name: '정보 · AI 리터러시 & 바이브코딩 (5문항)',
+    desc: '중·고등 정보 교과 및 AI 윤리·알고리즘 기초',
+    gradeLevel: 'all',
+    subject: '정보·코딩',
+    questions: [
+      { q: '생성형 AI가 사실이 아닌 내용을 그럴듯하게 지어내는 현상을 무엇이라 하나요?', opts: ['오버피팅', '할루시네이션(환각)', '컴파일 오류', '디버깅'], ans: 2, exp: '할루시네이션(Hallucination)은 AI가 근거 없는 정보를 사실처럼 생성하는 현상입니다.' },
+      { q: '정렬된 배열에서 매번 절반씩 범위를 줄이며 값을 찾는 효율적인 탐색 알고리즘은?', opts: ['선형 탐색', '이진 탐색', '버블 정렬', '무작위 탐색'], ans: 2, exp: '이진 탐색(Binary Search)은 O(log N) 시간 복잡도로 빠르게 값을 찾습니다.' },
+      { q: 'AI에게 더 정확한 결과를 얻기 위해 역할·조건·출력 형식을 구조화해 지시하는 기법은?', opts: ['프롬프트 엔지니어링', '암호화', '압축', '라우팅'], ans: 1, exp: '명확한 목표와 예시를 제공하는 프롬프트 엔지니어링이 AI 품질을 크게 높입니다.' },
+      { q: '웹 브라우저에서 웹페이지의 뼈대(구조)를 정의하는 표준 마크업 언어는?', opts: ['SQL', 'HTML', 'C++', 'Assembly'], ans: 2, exp: 'HTML은 구조, CSS는 디자인, JavaScript는 동작을 담당합니다.' },
+      { q: 'AI로 만든 결과물을 수업·과제에 활용할 때 가장 올바른 태도는?', opts: ['출처를 숨기고 그대로 제출한다', '사실 여부와 저작권을 직접 검증하고 활용 사실을 밝힌다', '무조건 정답이라고 믿는다', '개인정보를 그대로 입력한다'], ans: 2, exp: 'AI 결과물은 반드시 사실 확인(검증)과 개인정보 보호, 투명한 활용 원칙을 지켜야 합니다.' },
+    ],
+  },
+];
+
+let activeDeck = null, idx = 0, score = 0, streak = 0, correctCnt = 0, locked = false, startMs = 0;
+let wrongItems = [];
+
+const $deckList = document.getElementById('deckList');
+DECKS.forEach(d => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'deck';
+  b.innerHTML = `<strong>${d.name}</strong><span>${d.desc}</span>`;
+  b.onclick = () => startDeck(d);
+  $deckList.appendChild(b);
+});
+
+document.getElementById('startCustomBtn').onclick = () => {
+  const lines = document.getElementById('customInput').value.split('\n').map(s => s.trim()).filter(Boolean);
+  const questions = [];
+  for (const line of lines) {
+    const parts = line.split('|').map(x => x.trim());
+    if (parts.length >= 6) {
+      const ans = Math.max(1, Math.min(4, parseInt(parts[5], 10) || 1));
+      questions.push({ q: parts[0], opts: parts.slice(1, 5), ans, exp: parts[6] || '정답을 확인해 보세요!' });
+    }
+  }
+  if (!questions.length) {
+    alert('형식에 맞는 문제가 없습니다. "문제 | 보기1 | 보기2 | 보기3 | 보기4 | 정답번호 | 해설" 형식으로 입력해 주세요.');
+    return;
+  }
+  startDeck({ id: 'custom-quiz', name: `교사 커스텀 퀴즈 (${questions.length}문항)`, gradeLevel: 'all', subject: '퀴즈·협동', questions });
+};
+
+function startDeck(deck) {
+  activeDeck = deck;
+  idx = 0; score = 0; streak = 0; correctCnt = 0; wrongItems = []; startMs = Date.now();
+  document.getElementById('lobby').hidden = true;
+  document.getElementById('doneArea').hidden = true;
+  document.getElementById('playArea').hidden = false;
+  document.getElementById('deckName').textContent = deck.name;
+  renderQ();
+}
+
+function renderQ() {
+  locked = false;
+  const q = activeDeck.questions[idx];
+  document.getElementById('qIdx').textContent = `${idx + 1} / ${activeDeck.questions.length}`;
+  document.getElementById('qSc').textContent = score;
+  document.getElementById('qStr').textContent = streak;
+  document.getElementById('qText').textContent = `Q${idx + 1}. ${q.q}`;
+  document.getElementById('expBox').className = 'exp';
+  document.getElementById('nextBtn').hidden = true;
+
+  const box = document.getElementById('optBox');
+  box.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'opt';
+    btn.textContent = `${i + 1}. ${opt}`;
+    btn.onclick = () => choose(i + 1, btn);
+    box.appendChild(btn);
+  });
+}
+
+function choose(num, btn) {
+  if (locked) return;
+  locked = true;
+  const q = activeDeck.questions[idx];
+  document.querySelectorAll('.opt').forEach((b, i) => {
+    b.disabled = true;
+    if (i + 1 === q.ans) b.classList.add('ok');
+  });
+  if (num === q.ans) {
+    EduVibe.sfxCorrect();
+    streak += 1; correctCnt += 1;
+    score += 100 + Math.min(streak - 1, 5) * 15;
+  } else {
+    EduVibe.sfxWrong();
+    btn.classList.add('no');
+    streak = 0;
+    wrongItems.push(q.q.slice(0, 36));
+  }
+  document.getElementById('qSc').textContent = score;
+  document.getElementById('qStr').textContent = streak;
+  const exp = document.getElementById('expBox');
+  exp.className = 'exp show';
+  exp.textContent = (num === q.ans ? '정답! ' : `오답 (정답: ${q.ans}번) · `) + q.exp;
+  const nb = document.getElementById('nextBtn');
+  nb.hidden = false;
+  nb.textContent = idx + 1 < activeDeck.questions.length ? '다음 문제 →' : '결과 확인 →';
+}
+
+document.getElementById('nextBtn').onclick = () => {
+  idx += 1;
+  if (idx < activeDeck.questions.length) renderQ();
+  else finish();
+};
+
+async function finish() {
+  EduVibe.sfxWin();
+  const durationSec = Math.max(1, Math.round((Date.now() - startMs) / 1000));
+  const accuracy = Math.round((correctCnt / activeDeck.questions.length) * 100);
+  const maxScore = activeDeck.questions.reduce((sum, _, i) => sum + 100 + Math.min(i, 5) * 15, 0);
+  const rep = await EduVibe.reportResult({
+    lessonId: 'class-quiz-battle',
+    lessonTitle: `우리 반 퀴즈 (${activeDeck.name})`,
+    gradeLevel: activeDeck.gradeLevel || 'all',
+    subject: activeDeck.subject || '퀴즈·협동',
+    score,
+    maxScore,
+    accuracy,
+    durationSec,
+    wrongItems,
+    bestKey: 'ev_quiz_best',
+  });
+  document.getElementById('playArea').hidden = true;
+  const done = document.getElementById('doneArea');
+  done.hidden = false;
+  done.innerHTML =
+    `<h2 style="color:#065f46">퀴즈 배틀 완료!</h2>` +
+    `<p style="font-size:18px;font-weight:800">총점 ${score}점 · 정답률 ${accuracy}% (${correctCnt}/${activeDeck.questions.length}) · ${durationSec}초</p>` +
+    `<p style="font-size:14px;font-weight:700;color:${rep.ok ? '#15803d' : '#b45309'}">${rep.ok ? '✓ 교사 대시보드에 결과가 자동 기록되었습니다!' : '결과 저장 완료'}</p>` +
+    `<div id="shareSlot"></div>` +
+    `<div style="margin-top:18px;display:flex;gap:10px;justify-content:center">` +
+    `<button type="button" class="btn" onclick="location.reload()">다른 덱 / 새 문제 풀기</button>` +
+    `<button type="button" class="btn sec" onclick="location.href='/'">교실 홈으로</button>` +
+    `</div>`;
+  EduVibe.renderShareWidget(document.getElementById('shareSlot'), {
+    lessonId: 'class-quiz-battle', lessonTitle: `우리 반 퀴즈 (${activeDeck.name})`, resultId: rep.record?.id, score, maxScore, accuracy, durationSec
+  });
+}
+</script>
+</body>
+</html>

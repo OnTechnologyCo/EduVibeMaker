@@ -1,0 +1,36 @@
+{
+  "source": "User-owned SSHTunnel project, SDK 1.5.0",
+  "acquiredAt": "2026-10-23T06:26:48.580Z",
+  "modifications": "2026-10-31: sdk/go.mod minimum Go toolchain raised to 1.27.3; SDK implementation unchanged.",
+  "license": "Project-owner terms; no new open-source license granted",
+  "files": [
+    {
+      "path": "sdk/go.mod",
+      "sha256": "563001ccddb0a06db4685bc7801c76df2477bc2560a0f59fab768a3e3c41e86c"
+    },
+    {
+      "path": "sdk/go.sum",
+      "sha256": "241c1d778b0319dae2c6f954d04a41f3e17c2d5de0531336ef1cd7de9547b14c"
+    },
+    {
+      "path": "sdk/pkg/tunnel/tunnel.go",
+      "sha256": "826a531b0623e769742938a40adcc631d96ec99b74fc9d32cef09dc810876012"
+    },
+    {
+      "path": "sdk/pkg/tunnel/identity.go",
+      "sha256": "13ab461427caf142dc04050214969b8c461db059b405d2eeba122221fa9fed97"
+    },
+    {
+      "path": "sdk/pkg/tunnel/identity_test.go",
+      "sha256": "5d6b02134cffe0c2c5c49e7c748f7f904a875b7b7f8d85455546ecd698fec2f9"
+    },
+    {
+      "path": "sdk/internal/securefile/files_windows.go",
+      "sha256": "e61b3f824a1e9441bd54c7c78ee1acf86b6c9ea874fecb0644b788aa82041997"
+    },
+    {
+      "path": "sdk/internal/securefile/files_unix.go",
+      "sha256": "7aa26eeb465ad54043a53d3a37768a6288999823bac5f49d465997bb4a1b7468"
+    }
+  ]
+}

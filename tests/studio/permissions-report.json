@@ -1,0 +1,29 @@
+{
+  "at": "2026-10-04T08:34:02.874Z",
+  "passed": 23,
+  "checks": [
+    "Only supported CLI permission values are accepted; older configurations stay restricted",
+    "claude: restricted reaches the correct CLI flags without shell interpolation",
+    "claude: bypass reaches the correct CLI flags without shell interpolation",
+    "codex: restricted reaches the correct CLI flags without shell interpolation",
+    "codex: bypass reaches the correct CLI flags without shell interpolation",
+    "antigravity: restricted reaches the correct CLI flags without shell interpolation",
+    "antigravity: bypass reaches the correct CLI flags without shell interpolation",
+    "Permission changes require administrator authentication",
+    "All three CLIs expose saved modes while OpenAI API has no unrelated control",
+    "Cross-origin permission changes are blocked",
+    "Invalid permission request cannot partially save another provider",
+    "Older settings clients do not reset an omitted permission field",
+    "Authenticated external administrator can configure the requested permission setting",
+    "Permission selection survives server restart",
+    "Generation receives permission snapshot plus the explicit no-selection-dialog instruction",
+    "Saving settings does not change an already running request",
+    "Current request displays its actual permission mode",
+    "UI renders separate persisted selections for exactly the three CLIs",
+    "Refreshing model list preserves the unsaved permission selection",
+    "Bypass explanation makes the Codex sandbox change visible",
+    "Save/reopen retains each independently selected permission mode",
+    "Permission UI fits mobile without JavaScript errors",
+    "Next request uses the newly saved permission mode"
+  ]
+}

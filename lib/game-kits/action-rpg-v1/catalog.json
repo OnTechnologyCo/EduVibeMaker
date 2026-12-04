@@ -1,0 +1,533 @@
+{
+  "id": "action-rpg-v1",
+  "version": "1.0.0",
+  "engine": "three.js r170",
+  "engine_license": "MIT",
+  "decoder": "meshoptimizer 0.18; local WebP/PNG/JPEG browser decoding",
+  "model": "Reviewed runner derivative with added authored attack",
+  "model_source_sha256": "7867fc7b87c3d9bd72aab484db6b4bea1e17868d9cd771a04cb376f587d597f2",
+  "thumbnail": {
+    "path": "assets/kit-preview-v1.png",
+    "sha256": "2971f028411e5eb8c5fcb80e7f8f34dac74f6fc6dc342c8c6444f1b6ddb8fc7d",
+    "mime_type": "image/png"
+  },
+  "rights_scope": "Internal project reuse only for owner modifications; source CC0 and component MIT notices remain separate. Not worldwide clearance.",
+  "status": "Reference starter; does not convert or migrate Cloud Mender",
+  "required_clips": {
+    "idle": "idle",
+    "run": "run",
+    "attack": "attack",
+    "hit": "hit",
+    "dodge": "roll",
+    "death": "death"
+  },
+  "files": [
+    {
+      "path": "ASSET_NOTICES/CC0.txt",
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "mime_type": "text/plain",
+      "starter": false,
+      "rights": {
+        "method": "Preserved original component license/notice text",
+        "author": "Respective original rights holders",
+        "source_url": "Local component notice; originating URLs are preserved in text",
+        "version": "1",
+        "acquired_at": "2026-11-02",
+        "license": "Original notice retained",
+        "license_files": [
+          "ASSET_NOTICES/owner.txt"
+        ],
+        "commercial_use": true,
+        "modification": true,
+        "redistribution": true,
+        "changes": "No intentional changes",
+        "credits": "Original license/notice text preserved; see named file.",
+        "review_status": "Individually reviewed for this internal kit; no blanket clearance of installed games"
+      }
+    },
+    {
+      "path": "ASSET_NOTICES/meshopt.txt",
+      "bytes": 1079,
+      "sha256": "063805e3b8e24ceab4c5dea358b03245ee41c31be87cf65c61d836636cb494bb",
+      "mime_type": "text/plain",
+      "starter": false,
+      "rights": {
+        "method": "meshoptimizer 0.18 decoder preserved",
+        "author": "Arseny Kapoulkine",
+        "source_url": "https://github.com/zeux/meshoptimizer/tree/v0.18",
+        "version": "0.18",
+        "acquired_at": "2026-11-02",
+        "license": "MIT",
+        "license_files": [
+          "ASSET_NOTICES/meshopt.txt"
+        ],
+        "commercial_use": true,
+        "modification": true,
+        "redistribution": true,
+        "changes": "No intentional changes",
+        "credits": "meshoptimizer 0.18 / Arseny Kapoulkine / MIT; full notice retained.",
+        "review_status": "Individually reviewed for this internal kit; no blanket clearance of installed games"
+      }
+    },
+    {
+      "path": "ASSET_NOTICES/owner.txt",
+      "bytes": 877,
+      "sha256": "10e53ab3ab35984424c3fea1807cbabba2b832a86f1ad44b3464812b4b74ac73",
+      "mime_type": "text/plain",
+      "starter": false,
+      "rights": {
+        "method": "Preserved original component license/notice text",
+        "author": "Respective original rights holders",
+        "source_url": "Local component notice; originating URLs are preserved in text",
+        "version": "1",
+        "acquired_at": "2026-11-02",
+        "license": "Original notice retained",
+        "license_files": [
+          "ASSET_NOTICES/owner.txt"
+        ],
+        "commercial_use": true,
+        "modification": true,
+        "redistribution": true,
+        "changes": "No intentional changes",
+        "credits": "Original license/notice text preserved; see named file.",
+        "review_status": "Individually reviewed for this internal kit; no blanket clearance of installed games"
+      }
+    },
+    {
+      "path": "ASSET_NOTICES/runner-original.txt",
+      "bytes": 2878,
+      "sha256": "3d945ca99c9bf9b8ab2ce0688f9a2717ee07bf080e44d0808dcbc9ec43531808",
+      "mime_type": "text/plain",
+      "starter": false,
+      "rights": {
+        "method": "Preserved original component license/notice text",
+        "author": "Respective original rights holders",
+        "source_url": "Local component notice; originating URLs are preserved in text",
+        "version": "1",
+        "acquired_at": "2026-11-02",
+        "license": "Original notice retained",
+        "license_files": [
+          "ASSET_NOTICES/owner.txt"
+        ],
+        "commercial_use": true,
+        "modification": true,
+        "redistribution": true,
+        "changes": "No intentional changes",
+        "credits": "Original license/notice text preserved; see named file.",
+        "review_status": "Individually reviewed for this internal kit; no blanket clearance of installed games"
+      }
+    },
+    {
+      "path": "ASSET_NOTICES/three.txt",
+      "bytes": 1081,
+      "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454",
+      "mime_type": "text/plain",
+      "starter": false,
+      "rights": {
+        "method": "Preserved original component license/notice text",
+        "author": "Respective original rights holders",
+        "source_url": "Local component notice; originating URLs are preserved in text",
+        "version": "1",
+        "acquired_at": "2026-11-02",
+        "license": "Original notice retained",
+        "license_files": [
+          "ASSET_NOTICES/owner.txt"
+        ],
+        "commercial_use": true,
+        "modification": true,
+        "redistribution": true,
+        "changes": "No intentional changes",
+        "credits": "Original license/notice text preserved; see named file.",
+        "review_status": "Individually reviewed for this internal kit; no blanket clearance of installed games"
+      }
+    },
+    {
+      "path": "assets/hero.glb",
+      "bytes": 769476,
+      "sha256": "48c0618db9b11187c9e719bc7888dd8fca24be04ce518a114cac677137ce0460",
+      "mime_type": "model/gltf-binary",
+      "starter": false,
+      "rights": {
+        "method": "Reviewed installed runner derivative, original meshes/clips unchanged; independent AI-assisted attack clip added by tools/models/build-starter-hero.mjs",
+        "author": "Quaternius (source meshes/animations); project owner (outfit and starter attack)",
+        "source_url": "https://quaternius.com/packs/universalbasecharacters.html",
+        "version": "runner derivative 2026-11-02",
+        "acquired_at": "2026-11-02",
+        "license": "CC0 source meshes/animations; project modifications retain owner rights",
+        "license_files": [
+          "ASSET_NOTICES/runner-original.txt",
+          "ASSET_NOTICES/CC0.txt"
+        ],
+        "commercial_use": true,
+        "modification": true,
+        "redistribution": true,
+        "changes": "Original compressed mesh bytes and ten animation clips retained; authored attack animation added. No third-party attack clip claimed.",
+        "credits": "Source meshes and ten clips by Quaternius (CC0); existing project-owned outfit retained. New attack animation independently authored with AI assistance. Internal reuse does not publicly relicense owner modifications.",
+        "review_status": "Individually reviewed for this internal kit; no blanket clearance of installed games"
+      },
+      "model_info": {
+        "kind": "model",
+        "format": "glb",
+        "validator": "Khronos gltf-validator 2.0.0-dev.3.10 + bounded meshopt/image decoding",
+        "nodes": 75,
+        "meshes": 8,
+        "primitives": 8,
+        "skins": 8,
+        "joints": [
+          65,
+          65,
+          65,
+          65,
+          65,
+          65,
+          65,
+          65
+        ],
+        "animations": [
+          {
+            "name": "idle",
+            "channels": 66
+          },
+          {
+            "name": "run",
+            "channels": 66
+          },
+          {
+            "name": "jumpStart",
+            "channels": 66
+          },
+          {
+            "name": "jumpLoop",
+            "channels": 66
+          },
+          {
+            "name": "jumpLand",
+            "channels": 66
+          },
+          {
+            "name": "roll",
+            "channels": 66
+          },
+          {
+            "name": "hit",
+            "channels": 66
+          },
+          {
+            "name": "knock",
+            "channels": 66
+          },
+          {
+            "name": "death",
+            "channels": 66
+          },
+          {
+            "name": "slide",
+            "channels": 66
+          },
+          {
+            "name": "attack",
+            "channels": 66
+          }
+        ],
+        "vertices": 10607,
+        "triangles": 17773,
+        "extensions": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "textures": [
+          {
+            "width": 512,
+            "height": 512,
+            "alpha": false
+          },
+          {
+            "width": 512,
+            "height": 512,
+            "alpha": false
+          },
+          {
+            "width": 128,
+            "height": 128,
+            "alpha": false
+          },
+          {
+            "width": 1024,
+            "height": 1024,
+            "alpha": false
+          },
+          {
+            "width": 1024,
+            "height": 1024,
+            "alpha": false
+          },
+          {
+            "width": 1024,
+            "height": 1024,
+            "alpha": true
+          }
+        ],
+        "estimated_decoded_bytes": 20470896,
+        "warnings": [
+          "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+          "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+          "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ],
+        "browser_play_verified": false
+      }
+    },
+    {
+      "path": "assets/kit-preview-v1.png",
+      "bytes": 76492,
+      "sha256": "2971f028411e5eb8c5fcb80e7f8f34dac74f6fc6dc342c8c6444f1b6ddb8fc7d",
+      "mime_type": "image/png",
+      "starter": false,
+      "rights": {
+        "method": "Actual Chrome screenshot of the reviewed starter; no generated artwork or external runtime asset",
+        "author": "Project owner capture; Quaternius source model and animation authors retain their original notices",
+        "source_url": "Local tests/mcp/models-browser.cjs capture, Chrome 156 SwiftShader, 2026-11-02",
+        "version": "1",
+        "acquired_at": "2026-11-02",
+        "license": "Project capture rights retained; source CC0 and MIT notices preserved",
+        "license_files": [
+          "ASSET_NOTICES/owner.txt",
+          "ASSET_NOTICES/CC0.txt",
+          "ASSET_NOTICES/runner-original.txt",
+          "ASSET_NOTICES/three.txt"
+        ],
+        "commercial_use": true,
+        "modification": true,
+        "redistribution": true,
+        "changes": "No intentional changes",
+        "credits": "Actual starter browser capture. Quaternius source characters/animations (CC0), project modifications retained, Three.js MIT.",
+        "review_status": "Individually reviewed for this internal kit; no blanket clearance of installed games"
+      }
+    },
+    {
+      "path": "core.mjs",
+      "bytes": 2954,
+      "sha256": "fa6fa6d972b5d6c9881edff530b34db5300bccb925580955f0292bbfb171fafb",
+      "mime_type": "text/javascript",
+      "starter": true,
+      "rights": {
+        "method": "Independently authored AI-assisted reference starter code",
+        "author": "Project owner; AI-assisted development",
+        "source_url": "Project source: tools/models and lib/game-kits/action-rpg-v1",
+        "version": "1",
+        "acquired_at": "2026-11-02",
+        "license": "Project owner rights retained; no new public license",
+        "license_files": [
+          "ASSET_NOTICES/owner.txt"
+        ],
+        "commercial_use": true,
+        "modification": true,
+        "redistribution": true,
+        "changes": "New reference implementation",
+        "credits": "Reference starter code authored with AI assistance. Project owner rights retained.",
+        "review_status": "Individually reviewed for this internal kit; no blanket clearance of installed games"
+      }
+    },
+    {
+      "path": "index.html",
+      "bytes": 4201,
+      "sha256": "9b43fab5ec7780f34e65a0e980a1c94302a4624c484b4357d72678ea49a46f13",
+      "mime_type": "text/html",
+      "starter": true,
+      "rights": {
+        "method": "Independently authored AI-assisted reference starter code",
+        "author": "Project owner; AI-assisted development",
+        "source_url": "Project source: tools/models and lib/game-kits/action-rpg-v1",
+        "version": "1",
+        "acquired_at": "2026-11-02",
+        "license": "Project owner rights retained; no new public license",
+        "license_files": [
+          "ASSET_NOTICES/owner.txt"
+        ],
+        "commercial_use": true,
+        "modification": true,
+        "redistribution": true,
+        "changes": "New reference implementation",
+        "credits": "Reference starter code authored with AI assistance. Project owner rights retained.",
+        "review_status": "Individually reviewed for this internal kit; no blanket clearance of installed games"
+      }
+    },
+    {
+      "path": "lib/addons/libs/meshopt_decoder.module.js",
+      "bytes": 24850,
+      "sha256": "01f48524f4bac6141eaba07e94cc36e7ee56f311796fa6117c159842941b0468",
+      "mime_type": "text/javascript",
+      "starter": false,
+      "rights": {
+        "method": "meshoptimizer 0.18 decoder preserved",
+        "author": "Arseny Kapoulkine",
+        "source_url": "https://github.com/zeux/meshoptimizer/tree/v0.18",
+        "version": "0.18",
+        "acquired_at": "2026-11-02",
+        "license": "MIT",
+        "license_files": [
+          "ASSET_NOTICES/meshopt.txt"
+        ],
+        "commercial_use": true,
+        "modification": true,
+        "redistribution": true,
+        "changes": "No intentional changes",
+        "credits": "meshoptimizer 0.18 / Arseny Kapoulkine / MIT; full notice retained.",
+        "review_status": "Individually reviewed for this internal kit; no blanket clearance of installed games"
+      }
+    },
+    {
+      "path": "lib/addons/loaders/GLTFLoader.js",
+      "bytes": 110293,
+      "sha256": "47a90ccd683aa4c66946ff6d179778d04b14d6b9661891210afa2b558bb90256",
+      "mime_type": "text/javascript",
+      "starter": false,
+      "rights": {
+        "method": "Three.js r170 upstream file preserved; existing local relative imports retained",
+        "author": "Three.js Authors",
+        "source_url": "https://github.com/mrdoob/three.js/tree/r170",
+        "version": "r170",
+        "acquired_at": "2026-11-02",
+        "license": "MIT",
+        "license_files": [
+          "ASSET_NOTICES/three.txt"
+        ],
+        "commercial_use": true,
+        "modification": true,
+        "redistribution": true,
+        "changes": "Existing relative module imports retained",
+        "credits": "Three.js r170 / Three.js Authors / MIT; full notice retained.",
+        "review_status": "Individually reviewed for this internal kit; no blanket clearance of installed games"
+      }
+    },
+    {
+      "path": "lib/addons/utils/BufferGeometryUtils.js",
+      "bytes": 31788,
+      "sha256": "669381049ccaa95417ff3b5a3b86d9aec517bd18ef7a615c6cf8a4cd1f502f76",
+      "mime_type": "text/javascript",
+      "starter": false,
+      "rights": {
+        "method": "Three.js r170 upstream file preserved; existing local relative imports retained",
+        "author": "Three.js Authors",
+        "source_url": "https://github.com/mrdoob/three.js/tree/r170",
+        "version": "r170",
+        "acquired_at": "2026-11-02",
+        "license": "MIT",
+        "license_files": [
+          "ASSET_NOTICES/three.txt"
+        ],
+        "commercial_use": true,
+        "modification": true,
+        "redistribution": true,
+        "changes": "Existing relative module imports retained",
+        "credits": "Three.js r170 / Three.js Authors / MIT; full notice retained.",
+        "review_status": "Individually reviewed for this internal kit; no blanket clearance of installed games"
+      }
+    },
+    {
+      "path": "lib/three.module.min.js",
+      "bytes": 691648,
+      "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "mime_type": "text/javascript",
+      "starter": false,
+      "rights": {
+        "method": "Three.js r170 upstream file preserved; existing local relative imports retained",
+        "author": "Three.js Authors",
+        "source_url": "https://github.com/mrdoob/three.js/tree/r170",
+        "version": "r170",
+        "acquired_at": "2026-11-02",
+        "license": "MIT",
+        "license_files": [
+          "ASSET_NOTICES/three.txt"
+        ],
+        "commercial_use": true,
+        "modification": true,
+        "redistribution": true,
+        "changes": "Existing relative module imports retained",
+        "credits": "Three.js r170 / Three.js Authors / MIT; full notice retained.",
+        "review_status": "Individually reviewed for this internal kit; no blanket clearance of installed games"
+      }
+    },
+    {
+      "path": "main.mjs",
+      "bytes": 24601,
+      "sha256": "f63bfd2cbd7daee851b7e77a440c85a0e8de946120ad529a9e1a1e8e18f069ee",
+      "mime_type": "text/javascript",
+      "starter": true,
+      "rights": {
+        "method": "Independently authored AI-assisted reference starter code",
+        "author": "Project owner; AI-assisted development",
+        "source_url": "Project source: tools/models and lib/game-kits/action-rpg-v1",
+        "version": "1",
+        "acquired_at": "2026-11-02",
+        "license": "Project owner rights retained; no new public license",
+        "license_files": [
+          "ASSET_NOTICES/owner.txt"
+        ],
+        "commercial_use": true,
+        "modification": true,
+        "redistribution": true,
+        "changes": "New reference implementation",
+        "credits": "Reference starter code authored with AI assistance. Project owner rights retained.",
+        "review_status": "Individually reviewed for this internal kit; no blanket clearance of installed games"
+      }
+    },
+    {
+      "path": "store.mjs",
+      "bytes": 1788,
+      "sha256": "e13997aaab9a7e7479d606a34c478fd02253f515513492bce14205a0be5dd58a",
+      "mime_type": "text/javascript",
+      "starter": true,
+      "rights": {
+        "method": "Independently authored AI-assisted reference starter code",
+        "author": "Project owner; AI-assisted development",
+        "source_url": "Project source: tools/models and lib/game-kits/action-rpg-v1",
+        "version": "1",
+        "acquired_at": "2026-11-02",
+        "license": "Project owner rights retained; no new public license",
+        "license_files": [
+          "ASSET_NOTICES/owner.txt"
+        ],
+        "commercial_use": true,
+        "modification": true,
+        "redistribution": true,
+        "changes": "New reference implementation",
+        "credits": "Reference starter code authored with AI assistance. Project owner rights retained.",
+        "review_status": "Individually reviewed for this internal kit; no blanket clearance of installed games"
+      }
+    },
+    {
+      "path": "style.css",
+      "bytes": 5340,
+      "sha256": "35c4c2fecaa1eafe8495847691adc43f5cc92b8f12cb643cc8b1141ee0a3d283",
+      "mime_type": "text/css",
+      "starter": true,
+      "rights": {
+        "method": "Independently authored AI-assisted reference starter code",
+        "author": "Project owner; AI-assisted development",
+        "source_url": "Project source: tools/models and lib/game-kits/action-rpg-v1",
+        "version": "1",
+        "acquired_at": "2026-11-02",
+        "license": "Project owner rights retained; no new public license",
+        "license_files": [
+          "ASSET_NOTICES/owner.txt"
+        ],
+        "commercial_use": true,
+        "modification": true,
+        "redistribution": true,
+        "changes": "New reference implementation",
+        "credits": "Reference starter code authored with AI assistance. Project owner rights retained.",
+        "review_status": "Individually reviewed for this internal kit; no blanket clearance of installed games"
+      }
+    }
+  ]
+}

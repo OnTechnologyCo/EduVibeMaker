@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>EduVibeMaker · 초·중·고 AI 바이브코딩 교실 스튜디오</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%230284c7'/%3E%3Cpath d='M16 7l10 5-10 5-10-5 10-5z' fill='%23fff'/%3E%3Cpath d='M9 15.5v5.5c0 2 3.1 3.5 7 3.5s7-1.5 7-3.5v-5.5' stroke='%23fde047' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="/ui/eduvibe-sdk.js"></script>
+<style>
+:root{--bg:#f0f6ff;--surface:#ffffff;--ink:#0f172a;--muted:#475569;--faint:#64748b;--line:#dbe6f5;--brand:#0284c7;--green:#10b981;--amber:#f59e0b;--shadow:0 8px 24px rgba(15,23,42,.06)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,#e0f2fe 0%,#f8fafc 30%,#f8fafc 100%);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+button,input,select{font:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:22px 18px 56px}
+
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:50px;height:50px;border-radius:15px;background:linear-gradient(135deg,#0284c7,#6366f1);display:grid;place-items:center;box-shadow:0 6px 18px rgba(2,132,199,.28);flex:none}
+.brand-mark svg{width:28px;height:28px}
+h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.4px;line-height:1.1}
+h1 b{color:var(--brand)}
+.tagline{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+.header-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(15,23,42,.04);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,#0284c7,#4f46e5);color:#fff;border-color:transparent}
+.btn.gold{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border-color:transparent}
+
+/* 학생 계정 & 입장 바 */
+.student-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:16px}
+.student-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.avatar-circle{width:44px;height:44px;border-radius:50%;background:#e0f2fe;display:grid;place-items:center;font-size:22px;flex:none}
+.student-meta strong{display:block;font-size:15.5px}
+.student-meta span{font-size:13px;color:var(--muted)}
+.student-right{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* 우리 반 공지 & 선생님 피드백 배너 */
+.notice-banner{display:none;padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,#eff6ff,#f0fdf4);border:1px solid #93c5fd;margin-bottom:18px}
+.notice-banner.show{display:block}
+.notice-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.notice-title{font-weight:800;font-size:14.5px;color:#1d4ed8}
+.notice-body{margin:6px 0 0;font-size:14px;color:#1e293b;line-height:1.5}
+
+/* 내 성적표 & 선생님 피드백 패널 */
+.my-panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:20px;box-shadow:var(--shadow)}
+.my-panel h3{margin:0 0 10px;font-size:16px;font-weight:800}
+.my-report-box{padding:12px 14px;border-radius:12px;background:#fefce8;border:1px solid #fde047;margin-bottom:12px;font-size:13.5px;line-height:1.55}
+.my-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.my-item{padding:11px 13px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;font-size:13px}
+.my-item strong{display:block;font-size:14px;margin-bottom:4px}
+.fb-badge{display:inline-block;margin-top:6px;padding:4px 9px;border-radius:8px;background:#dcfce7;color:#166534;font-weight:700;font-size:12.5px}
+
+/* 학교급 탭 + 과목 필터 */
+.grade-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.grade-btn{padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:14px;font-weight:700;cursor:pointer}
+.grade-btn[aria-pressed="true"]{background:#0f172a;color:#fff;border-color:#0f172a}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.8);color:var(--muted);font-size:13px;font-weight:700;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+
+.section{margin-bottom:30px}
+.sec-head{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.sec-dot{width:12px;height:12px;border-radius:50%;background:var(--cc,#0284c7)}
+.sec-head h2{margin:0;font-size:19px;font-weight:800}
+.sec-head .n{color:var(--faint);font-size:13.5px;font-weight:600}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:18px}
+.card{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--surface);border:1px solid var(--line);color:inherit;text-decoration:none;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(15,23,42,.12)}
+.cover{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,var(--accent,#0284c7),#1e293b);overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.grade-pill{position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:999px;background:rgba(15,23,42,.86);color:#fff;font-size:12px;font-weight:800}
+.assign-pill{position:absolute;bottom:10px;left:10px;padding:4px 10px;border-radius:999px;background:#f59e0b;color:#fff;font-size:12px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.time-pill{position:absolute;top:10px;right:10px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.92);color:#0f172a;font-size:12px;font-weight:800}
+.info{padding:15px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.title{margin:0;font-size:18px;font-weight:800;line-height:1.3}
+.go-btn{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#10b981,#059669);color:#fff}
+.desc{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}
+.objective{margin:0;padding:8px 10px;border-radius:10px;background:#f1f5f9;color:#334155;font-size:12.5px;line-height:1.45}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:auto;padding-top:4px}
+.tag{padding:3px 9px;border-radius:999px;background:#eff6ff;color:#1d4ed8;font-size:12px;font-weight:700}
+.progress{margin-left:auto;font-size:12.5px;color:#d97706;font-weight:800}
+
+/* 모달 */
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:100}
+.modal-backdrop.open{display:flex}
+.modal{width:100%;max-width:440px;background:#fff;border-radius:20px;padding:22px;box-shadow:0 24px 60px rgba(15,23,42,.3)}
+.modal-tabs{display:flex;gap:8px;margin-bottom:14px}
+.modal-tab{flex:1;padding:9px;border-radius:10px;border:1px solid var(--line);background:#f8fafc;font-weight:800;cursor:pointer}
+.modal-tab.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.field{margin-bottom:11px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:4px;color:#334155}
+.field input,.field select{width:100%;padding:9px 11px;border-radius:10px;border:1px solid #cbd5e1;font-size:14px}
+.avatars{display:flex;gap:6px;flex-wrap:wrap}
+.av-btn{width:38px;height:38px;border-radius:10px;border:2px solid #e2e8f0;background:#fff;font-size:20px;cursor:pointer}
+.av-btn.active{border-color:var(--brand);background:#e0f2fe}
+.auth-err{color:#dc2626;font-size:13px;font-weight:700;min-height:18px;margin-bottom:8px}
+footer{margin-top:28px;text-align:center;color:var(--faint);font-size:12.5px}
+footer a{color:inherit;text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3 2 8l10 5 10-5-10-5z"/>
+          <path d="M6 10.5V16c0 1.8 2.7 3 6 3s6-1.2 6-3v-5.5"/>
+          <path d="M22 8v6"/>
+        </svg>
+      </div>
+      <div>
+        <h1 id="siteBrand">EduVibe<b>Maker</b></h1>
+        <p class="tagline">선생님이 AI로 만들고, 학생은 게임처럼 즐기며 서로 자랑하는 교실 플랫폼</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a class="btn gold" href="/community">🏆 우리 반 자랑 · 소통</a>
+      <a class="btn primary" href="/teacher">교사 스튜디오 · 리포트</a>
+      <a class="btn" href="/admin">AI MCP 연결</a>
+    </div>
+  </header>
+
+  <section class="student-bar" id="studentBar">
+    <div class="student-left">
+      <div class="avatar-circle" id="stAvatar">🎓</div>
+      <div class="student-meta">
+        <strong id="stHeadline">체험 모드로 둘러보는 중</strong>
+        <span id="stSub">학생 로그인·회원가입하면 내 성적표, 선생님 피드백, 우리 반 자랑·댓글을 이용할 수 있어요!</span>
+      </div>
+    </div>
+    <div class="student-right" id="stActions">
+      <button type="button" class="btn primary" id="openAuthBtn">학생 로그인 / 회원가입</button>
+    </div>
+  </section>
+
+  <section class="notice-banner" id="noticeBanner">
+    <div class="notice-head">
+      <span class="notice-title" id="noticeTitle">우리 반 선생님 공지</span>
+      <span style="font-size:12.5px;color:#475569;font-weight:700" id="noticeTeacher"></span>
+    </div>
+    <p class="notice-body" id="noticeBody"></p>
+  </section>
+
+  <section class="my-panel" id="myPanel" hidden>
+    <h3>📘 나의 학습 성적표 & 선생님 피드백</h3>
+    <div id="myReportArea"></div>
+    <div class="my-list" id="myRecentList"></div>
+  </section>
+
+  <div class="grade-tabs" id="gradeTabs" role="group" aria-label="학교급 필터"></div>
+  <nav class="cats" id="cats" aria-label="과목 필터"></nav>
+  <main id="list" aria-live="polite"><div style="text-align:center;padding:40px;color:#64748b">수업 활동을 불러오는 중...</div></main>
+
+  <footer>
+    <span id="count">수업 활동 0개</span> ·
+    <a href="/community">우리 반 자랑 게시판</a> ·
+    <a href="/teacher">교사 스튜디오 · 리포트 · CSV</a> ·
+    <a href="/admin">AI MCP 연결</a> ·
+    <span id="host"></span>
+  </footer>
+</div>
+
+<!-- 학생 로그인 / 회원가입 모달 -->
+<div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authHeading">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <strong id="authHeading" style="font-size:18px">학생 교실 입장</strong>
+      <button type="button" id="closeAuthBtn" style="border:0;background:none;font-size:20px;cursor:pointer">✕</button>
+    </div>
+    <div class="modal-tabs">
+      <button type="button" class="modal-tab active" id="tabLogin">로그인</button>
+      <button type="button" class="modal-tab" id="tabRegister">회원가입</button>
+    </div>
+    <form id="authForm">
+      <div class="field"><label>아이디 (영문/숫자 3~24자)</label><input id="fUser" required autocomplete="username" placeholder="예: minjun05"></div>
+      <div class="field"><label>비밀번호 (4자 이상)</label><input id="fPass" type="password" required minlength="4" autocomplete="current-password" placeholder="4자 이상 입력"></div>
+      <div id="regFields" hidden>
+        <div class="field"><label>학생 이름 또는 별명</label><input id="fName" placeholder="예: 김민준"></div>
+        <div class="field"><label>소속 학급 선택</label><select id="fClass"></select></div>
+        <div class="field"><label>출석번호 (선택)</label><input id="fNo" placeholder="예: 12번"></div>
+        <div class="field"><label>아바타 선택</label><div class="avatars" id="avatarPicker"></div></div>
+      </div>
+      <div class="auth-err" id="authErr"></div>
+      <button type="submit" class="btn primary" style="width:100%;justify-content:center;padding:11px" id="authSubmitBtn">로그인</button>
+    </form>
+  </div>
+</div>
+
+<script>
+document.getElementById('host').textContent = location.hostname;
+const GRADES = [
+  { id: 'all', label: '전체 학교급' },
+  { id: 'elementary', label: '초등' },
+  { id: 'middle', label: '중등' },
+  { id: 'high', label: '고등' },
+  { id: 'common', label: '전 학년 공통' },
+];
+const SUBJECT_COLORS = { '수학': '#2563eb', '영어': '#7c3aed', '과학': '#059669', '국어': '#db2777', '사회': '#d97706', '정보·코딩': '#0891b2', '퀴즈·협동': '#ea580c', '공통': '#4f46e5' };
+const AVATARS = ['🎓', '🦊', '🐱', '🐶', '🦁', '🐼', '🚀', '🌟'];
+
+let lessons = [], classes = [], me = { loggedIn: false, student: null, stats: null };
+let selectedGrade = 'all', selectedSubject = '전체', authMode = 'login', pickedAvatar = '🎓';
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+function getAssignedSet() {
+  const curClass = me.loggedIn ? me.student.classCode : (EduVibe.getStudent().classCode || '');
+  const cls = classes.find(c => c.code.toLowerCase() === curClass.toLowerCase());
+  return { cls, set: new Set(cls?.assignedLessons || []) };
+}
+
+function renderStudentArea() {
+  const actions = document.getElementById('stActions');
+  const myPanel = document.getElementById('myPanel');
+  if (me.loggedIn && me.student) {
+    const s = me.student, st = me.stats || {};
+    document.getElementById('stAvatar').textContent = s.avatar || '🎓';
+    document.getElementById('stHeadline').textContent = `${s.classCode} · ${s.displayName}님 환영해요!`;
+    document.getElementById('stSub').textContent = `완료 활동 ${st.totalSubmissions || 0}건 · 평균 정답률 ${st.avgAccuracy || 0}% · 누적 점수 ${st.totalScore || 0}점`;
+    actions.innerHTML = '';
+    const toggleBtn = el('button', 'btn', '📘 내 성적표 · 선생님 피드백');
+    toggleBtn.type = 'button';
+    toggleBtn.onclick = () => { myPanel.hidden = !myPanel.hidden; };
+    const outBtn = el('button', 'btn', '로그아웃');
+    outBtn.type = 'button';
+    outBtn.onclick = async () => {
+      await fetch('/api/student/logout', { method: 'POST' });
+      me = await EduVibe.fetchMe();
+      myPanel.hidden = true;
+      renderStudentArea();
+      renderLessons();
+    };
+    actions.append(toggleBtn, outBtn);
+
+    // Render personal results & teacher report
+    const repArea = document.getElementById('myReportArea');
+    repArea.innerHTML = '';
+    if (st.teacherReport && st.teacherReport.overallComment) {
+      const box = el('div', 'my-report-box');
+      box.innerHTML = `<strong>👩‍🏫 ${st.teacherReport.teacherName}의 종합 학습 리포트 (${st.teacherReport.periodLabel})</strong><div style="margin-top:4px"></div>`;
+      box.querySelector('div').textContent = st.teacherReport.overallComment;
+      repArea.appendChild(box);
+    }
+    const list = document.getElementById('myRecentList');
+    list.innerHTML = '';
+    const recent = st.recentResults || [];
+    if (!recent.length) {
+      list.appendChild(el('div', 'my-item', '아직 완료한 활동이 없어요. 아래 수업 활동을 하나 완료해 보세요!'));
+    } else {
+      recent.forEach(r => {
+        const card = el('div', 'my-item');
+        card.append(el('strong', null, r.lessonTitle), el('div', null, `점수 ${r.score}/${r.maxScore} · 정답률 ${r.accuracy}% · ${r.durationSec}초`));
+        if (r.teacherFeedback && (r.teacherFeedback.stamp || r.teacherFeedback.publicComment)) {
+          const fb = el('div', 'fb-badge', `${r.teacherFeedback.stamp || '선생님 피드백'} ${r.teacherFeedback.publicComment || ''}`.trim());
+          card.appendChild(fb);
+        }
+        list.appendChild(card);
+      });
+    }
+  } else {
+    document.getElementById('stAvatar').textContent = '🎓';
+    document.getElementById('stHeadline').textContent = '체험 모드로 둘러보는 중';
+    document.getElementById('stSub').textContent = '학생 회원가입·로그인하면 내 성적표, 선생님 피드백, 우리 반 자랑·댓글을 이용할 수 있어요!';
+    actions.innerHTML = '';
+    const btn = el('button', 'btn primary', '학생 로그인 / 회원가입');
+    btn.id = 'openAuthBtn';
+    btn.type = 'button';
+    btn.onclick = () => openAuthModal('login');
+    actions.appendChild(btn);
+    myPanel.hidden = true;
+  }
+
+  // Class notice banner
+  const { cls } = getAssignedSet();
+  const banner = document.getElementById('noticeBanner');
+  if (cls && cls.notice) {
+    banner.classList.add('show');
+    document.getElementById('noticeTitle').textContent = `📢 ${cls.name} (${cls.code}) 교실 공지`;
+    document.getElementById('noticeTeacher').textContent = cls.teacherName || '';
+    document.getElementById('noticeBody').textContent = cls.notice;
+  } else {
+    banner.classList.remove('show');
+  }
+}
+
+function renderLessons() {
+  const $gt = document.getElementById('gradeTabs');
+  const $cats = document.getElementById('cats');
+  const $list = document.getElementById('list');
+  const { set: assignedSet } = getAssignedSet();
+
+  $gt.innerHTML = '';
+  GRADES.forEach(gr => {
+    const b = el('button', 'grade-btn', gr.label);
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(selectedGrade === gr.id));
+    b.onclick = () => { selectedGrade = gr.id; selectedSubject = '전체'; renderLessons(); };
+    $gt.appendChild(b);
+  });
+
+  const gradeFiltered = lessons.filter(item => {
+    if (selectedGrade === 'all') return true;
+    if (selectedGrade === 'common') return item.gradeLevel === 'all';
+    return item.gradeLevel === selectedGrade || item.gradeLevel === 'all';
+  });
+
+  const subjects = new Map();
+  gradeFiltered.forEach(l => { const s = l.subject || l.category || '공통'; subjects.set(s, (subjects.get(s) || 0) + 1); });
+  $cats.innerHTML = '';
+  const allChip = el('button', 'chip');
+  allChip.type = 'button';
+  allChip.setAttribute('aria-pressed', String(selectedSubject === '전체'));
+  allChip.append(el('span', null, '전체 과목'), el('span', null, `(${gradeFiltered.length})`));
+  allChip.onclick = () => { selectedSubject = '전체'; renderLessons(); };
+  $cats.appendChild(allChip);
+  for (const [subj, cnt] of subjects.entries()) {
+    const b = el('button', 'chip');
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(selectedSubject === subj));
+    b.append(el('span', null, subj), el('span', null, `(${cnt})`));
+    b.onclick = () => { selectedSubject = subj; renderLessons(); };
+    $cats.appendChild(b);
+  }
+
+  const finalItems = (selectedSubject === '전체' ? gradeFiltered : gradeFiltered.filter(l => (l.subject || l.category || '공통') === selectedSubject))
+    .slice()
+    .sort((a, b) => Number(assignedSet.has(b.id)) - Number(assignedSet.has(a.id)));
+
+  $list.innerHTML = '';
+  if (!finalItems.length) {
+    $list.appendChild(el('div', null, '선택한 조건에 맞는 수업 활동이 없습니다.'));
+    return;
+  }
+
+  const bySubj = new Map();
+  finalItems.forEach(item => { const k = item.subject || item.category || '공통'; if (!bySubj.has(k)) bySubj.set(k, []); bySubj.get(k).push(item); });
+
+  for (const [subj, items] of bySubj.entries()) {
+    const sec = el('section', 'section');
+    sec.style.setProperty('--cc', SUBJECT_COLORS[subj] || '#0284c7');
+    const head = el('div', 'sec-head');
+    head.append(el('span', 'sec-dot'), el('h2', null, subj), el('span', 'n', `${items.length}개 활동`));
+    const grid = el('div', 'grid');
+    items.forEach(g => {
+      const a = el('a', 'card');
+      a.href = g.url;
+      a.style.setProperty('--accent', g.color || '#0284c7');
+      const cover = el('div', 'cover');
+      if (g.cover) { const img = el('img'); img.src = g.cover; img.alt = g.title; cover.appendChild(img); }
+      cover.appendChild(el('span', 'grade-pill', g.gradeLabel || '전 학년 공통'));
+      if (g.estimatedMinutes) cover.appendChild(el('span', 'time-pill', `약 ${g.estimatedMinutes}분`));
+      if (assignedSet.has(g.id)) cover.appendChild(el('span', 'assign-pill', '★ 선생님 배포 과제'));
+      a.appendChild(cover);
+
+      const info = el('div', 'info');
+      const row = el('div', 'title-row');
+      row.appendChild(el('h3', 'title', g.title));
+      const go = el('span', 'go-btn');
+      go.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+      row.appendChild(go);
+      info.appendChild(row);
+      if (g.description) info.appendChild(el('p', 'desc', g.description));
+      if (g.learningObjective) info.appendChild(el('p', 'objective', `학습 목표: ${g.learningObjective}`));
+      const meta = el('div', 'meta');
+      (g.tags || []).slice(0, 3).forEach(t => meta.appendChild(el('span', 'tag', t)));
+      if (g.progress?.key) {
+        const v = localStorage.getItem(g.progress.key);
+        if (v !== null) meta.appendChild(el('span', 'progress', (g.progress.label || '{v}').replace('{v}', v)));
+      }
+      info.appendChild(meta);
+      a.appendChild(info);
+      grid.appendChild(a);
+    });
+    sec.append(head, grid);
+    $list.appendChild(sec);
+  }
+}
+
+// Auth modal logic
+const $modal = document.getElementById('authModal');
+function openAuthModal(mode = 'login') {
+  authMode = mode;
+  document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
+  document.getElementById('tabRegister').classList.toggle('active', mode === 'register');
+  document.getElementById('regFields').hidden = mode !== 'register';
+  document.getElementById('authSubmitBtn').textContent = mode === 'login' ? '로그인' : '회원가입 후 입장';
+  document.getElementById('authErr').textContent = '';
+  const sel = document.getElementById('fClass');
+  sel.innerHTML = '';
+  classes.forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c.code;
+    opt.textContent = `${c.code} (${c.name})`;
+    sel.appendChild(opt);
+  });
+  $modal.classList.add('open');
+}
+document.getElementById('tabLogin').onclick = () => openAuthModal('login');
+document.getElementById('tabRegister').onclick = () => openAuthModal('register');
+document.getElementById('closeAuthBtn').onclick = () => $modal.classList.remove('open');
+
+const ap = document.getElementById('avatarPicker');
+AVATARS.forEach(av => {
+  const b = el('button', 'av-btn' + (av === pickedAvatar ? ' active' : ''), av);
+  b.type = 'button';
+  b.onclick = () => {
+    pickedAvatar = av;
+    ap.querySelectorAll('.av-btn').forEach(x => x.classList.toggle('active', x.textContent === av));
+  };
+  ap.appendChild(b);
+});
+
+document.getElementById('authForm').onsubmit = async e => {
+  e.preventDefault();
+  const errEl = document.getElementById('authErr');
+  errEl.textContent = '';
+  const endpoint = authMode === 'login' ? '/api/student/login' : '/api/student/register';
+  const payload = authMode === 'login'
+    ? { username: document.getElementById('fUser').value, password: document.getElementById('fPass').value }
+    : {
+        username: document.getElementById('fUser').value,
+        password: document.getElementById('fPass').value,
+        displayName: document.getElementById('fName').value,
+        classCode: document.getElementById('fClass').value,
+        studentNo: document.getElementById('fNo').value,
+        avatar: pickedAvatar,
+      };
+  const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+  const j = await res.json();
+  if (!res.ok || !j.ok) { errEl.textContent = j.error || '처리 중 오류가 발생했습니다.'; return; }
+  $modal.classList.remove('open');
+  me = await EduVibe.fetchMe();
+  renderStudentArea();
+  renderLessons();
+};
+
+async function init() {
+  const [lRes, cRes, meData] = await Promise.all([
+    fetch('/api/lessons', { cache: 'no-store' }).then(r => r.json()),
+    fetch('/api/classes', { cache: 'no-store' }).then(r => r.json()),
+    EduVibe.fetchMe(),
+  ]);
+  lessons = Array.isArray(lRes) ? lRes : [];
+  classes = cRes.classes || [];
+  me = meData;
+  document.getElementById('count').textContent = `수업 활동 ${lessons.length}개`;
+  renderStudentArea();
+  renderLessons();
+  if (new URLSearchParams(location.search).get('auth') === 'login' && !me.loggedIn) openAuthModal('login');
+}
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "finalMissionComplete": true,
+  "completionPersists": true,
+  "resetAndRefund": true,
+  "fullFactoryPerformance": {
+    "frames": 86,
+    "totalMs": 158.10000000149012,
+    "maxMs": 4.299999997019768,
+    "errors": 0,
+    "maxParticles": 25,
+    "averageMs": 1.8383720930405827,
+    "objects": 80,
+    "particles": 1
+  },
+  "errors": []
+}

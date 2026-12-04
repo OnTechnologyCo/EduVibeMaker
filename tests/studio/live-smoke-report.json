@@ -1,0 +1,25 @@
+{
+  "at": "2026-10-03T09:55:19.658Z",
+  "providers": [
+    {
+      "id": "codex",
+      "status": "connected",
+      "reply": "connection ok"
+    },
+    {
+      "id": "antigravity",
+      "status": "connected",
+      "reply": "connection ok"
+    },
+    {
+      "id": "gemini",
+      "status": "not-installed"
+    },
+    {
+      "id": "claude",
+      "status": "connected",
+      "reply": "connection ok"
+    }
+  ],
+  "openai": "No API key supplied; request/response tested with mock in integration test."
+}

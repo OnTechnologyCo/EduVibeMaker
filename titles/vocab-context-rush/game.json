@@ -1,0 +1,26 @@
+{
+  "title": "수능 영단어 문맥 챌린지",
+  "description": "실전 영어 문맥 빈칸 추론 + 어원(접두사·어근) 힌트 + 자동 오답 노트로 고등 필수 어휘를 마스터하는 타임어택 활동입니다.",
+  "category": "영어",
+  "subject": "영어",
+  "gradeLevel": "high",
+  "gradeLabel": "고등 1~3학년",
+  "learningObjective": "접두사·어근(어원)을 단서로 영어 문맥 속 핵심 학술 어휘의 의미를 추론한다.",
+  "estimatedMinutes": 8,
+  "tags": ["고등 영어", "수능 어휘", "어원 · 오답노트"],
+  "color": "#7c3aed",
+  "added": "2026-12-04",
+  "order": 30,
+  "progress": {
+    "key": "ev_vocab_best",
+    "label": "최고 {v}점"
+  },
+  "hidden": false,
+  "i18n": {
+    "en": {
+      "title": "CSAT Vocab Context Rush",
+      "description": "Master high-school academic English vocabulary through context clues, etymology hints, and an automatic review sheet.",
+      "tags": ["High School English", "Vocabulary", "Etymology"]
+    }
+  }
+}

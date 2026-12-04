@@ -1,0 +1,48 @@
+시티 러너 (City Runner) - third-party assets and libraries
+==========================================================
+
+All 3D assets below were downloaded only from the authors' official distribution pages.
+No CC-BY assets are used, so no in-game attribution is legally required (credits are shown
+in Settings > 크레딧 anyway).
+
+1) Runner character  -> lib/models/runner.glb
+   Source : "Universal Base Characters" [Standard, free]  by Quaternius
+            https://quaternius.com/packs/universalbasecharacters.html
+            (download: https://quaternius.itch.io/universal-base-characters)
+            files used: Base Characters/Godot - UE/Superhero_Male_FullBody.gltf (+ textures),
+                        Hairstyles/Rigged to Head Bone/glTF/Hair_SimpleParted.gltf
+   Author : Quaternius (https://www.patreon.com/quaternius)
+   License: CC0 1.0 Universal (Public Domain Dedication)
+            https://creativecommons.org/publicdomain/zero/1.0/
+   Changes: hidden body parts removed (head/neck/hands kept); outfit (track jacket with hood,
+            joggers, sneakers) generated procedurally as offset/smoothed shells of the body
+            surface with a baked fabric texture; hair/eyebrows tinted; textures resized to
+            <=1024px WebP; mesh + animation compressed with meshoptimizer (EXT_meshopt_compression).
+
+2) Animations (merged into runner.glb, retargeted by bone name)
+   a. "Universal Animation Library" [Standard, free]  by Quaternius
+      https://quaternius.com/packs/universalanimationlibrary.html
+      (download: https://quaternius.itch.io/universal-animation-library)
+      clips: Idle_Loop (idle), Sprint_Loop (run), Jump_Start, Jump_Loop, Jump_Land, Roll,
+             Hit_Chest (hit), Death01 (death)
+      License: CC0 1.0 Universal
+   b. "Universal Animation Library 2" [Standard, free]  by Quaternius
+      https://quaternius.itch.io/universal-animation-library-2
+      clips: Hit_Knockback (knock), Slide_Loop (slide)
+      License: CC0 1.0 Universal
+
+3) three.js r170  -> lib/three.module.min.js, lib/addons/**
+   https://github.com/mrdoob/three.js  (examples/jsm: GLTFLoader, BufferGeometryUtils,
+   EffectComposer, RenderPass, UnrealBloomPass, OutputPass, ShaderPass, MaskPass, Pass,
+   CopyShader, LuminosityHighPassShader, OutputShader)
+   License: MIT (see lib/three.LICENSE.txt). Import paths rewritten to relative files.
+
+4) meshoptimizer decoder -> lib/addons/libs/meshopt_decoder.module.js
+   by Arseny Kapoulkine, shipped in the three.js repository (examples/jsm/libs)
+   https://github.com/zeux/meshoptimizer   License: MIT
+
+5) Fonts (loaded from Google Fonts at runtime, not bundled)
+   Black Han Sans, Gothic A1 - SIL Open Font License 1.1
+
+Everything else (track, platforms, buildings, trains, barriers, coins, power-ups, sky,
+graffiti, UI icons, sound effects and music) is generated procedurally by the game code.

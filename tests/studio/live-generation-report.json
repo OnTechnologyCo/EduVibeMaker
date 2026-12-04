@@ -1,0 +1,31 @@
+{
+  "at": "2026-10-03T10:07:54.117Z",
+  "provider": "claude",
+  "status": "done",
+  "title": "숫자 순서 3x3",
+  "files": [
+    {
+      "path": "index.html",
+      "bytes": 9342
+    },
+    {
+      "path": "game.json",
+      "bytes": 450
+    },
+    {
+      "path": "cover.svg",
+      "bytes": 2816
+    },
+    {
+      "path": "CREDITS.txt",
+      "bytes": 1222
+    },
+    {
+      "path": "RIGHTS_MANIFEST.json",
+      "bytes": 1456
+    }
+  ],
+  "playStart": true,
+  "browserErrors": [],
+  "published": false
+}

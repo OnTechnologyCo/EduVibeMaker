@@ -1,0 +1,7 @@
+{
+  "port": 18188,
+  "adminPort": 18189,
+  "accountPort": 18191,
+  "publicUrl": "",
+  "accountPublicUrl": ""
+}

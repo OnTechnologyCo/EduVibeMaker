@@ -1,0 +1,31 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict');
+const puppeteer=require('puppeteer-core');
+const {createTunnelManager}=require('../../lib/tunnel-manager'),{createStudio}=require('../../lib/studio'),{passwordHash,protect}=require('../../lib/admin-common');
+const repo=path.resolve(__dirname,'../..'),root=fs.mkdtempSync(path.join(os.tmpdir(),'arcade-tunnel-ui-')),port=19581,url='http://127.0.0.1:'+port;
+for(const d of ['admin','ui'])fs.cpSync(path.join(repo,d),path.join(root,d),{recursive:true});fs.mkdirSync(path.join(root,'data'));
+fs.writeFileSync(path.join(root,'data/admin.json'),JSON.stringify({salt:'fixture',password:passwordHash('fixture-password-123','fixture')}));
+const manager=createTunnelManager({root,gamePort:19580,accountPort:19583,protect}),studio=createStudio({root,port,portalPort:19580,tunnel:manager});
+let browser;
+(async()=>{try{
+ await new Promise(r=>studio.server.listen(port,'127.0.0.1',r));
+ browser=await puppeteer.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--no-sandbox']});
+ const page=await browser.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(url+'/tunnel.html',{waitUntil:'networkidle0'});assert.match(await page.$eval('#authNotice',e=>e.textContent),/로그인/);
+ const unauthorized=await page.evaluate(async()=>({status:(await fetch('/api/tunnel')).status}));assert.equal(unauthorized.status,401);
+ await page.evaluate(async()=>{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json','X-Arcade-Request':'1'},body:JSON.stringify({password:'fixture-password-123'})});if(!r.ok)throw Error('login');});
+ await page.reload({waitUntil:'networkidle0'});await page.waitForSelector('#content:not([hidden])');
+ const options=await page.$$eval('#provider option',options=>options.map(o=>o.value));assert.equal(options.length,6);
+ const layouts=[];for(const width of [360,390,1280]){await page.setViewport({width,height:900});for(const provider of options){await page.select('#provider',provider);const actual=await page.evaluate(()=>document.documentElement.scrollWidth);assert(actual<=width,provider+' overflow');layouts.push({width,provider});}}
+ await page.select('#provider','cloudflare-fixed');await page.type('#cloudflareToken','fixture-token-1234567890');await page.type('#cloudflareGamesUrl','https://games.example.com');await page.type('#cloudflareAccountUrl','https://account.example.com');
+ await page.evaluate(()=>window.dispatchEvent(new Event('blur')));await new Promise(r=>setTimeout(r,3300));assert.equal(await page.$eval('#cloudflareToken',e=>e.value),'fixture-token-1234567890');
+ await page.click('#save');await page.waitForFunction(()=>document.querySelector('#formMessage').textContent.includes('저장했습니다'));assert.equal(manager.snapshot().provider,'cloudflare-fixed');assert(manager.snapshot().hasCloudflareToken);assert.equal(await page.$eval('#cloudflareToken',e=>e.value),'');
+ await page.reload({waitUntil:'networkidle0'});assert.equal(await page.$eval('#provider',e=>e.value),'cloudflare-fixed');assert.match(await page.$eval('#cloudflareKeyStatus',e=>e.textContent),/저장됨/);
+ const keyBytes=fs.readFileSync(path.join(root,'data/tunnel/settings.json'),'utf8');assert(!keyBytes.includes('fixture-token-1234567890'));assert(!JSON.stringify(manager.snapshot()).includes('Protected'));
+ await page.select('#provider','tailscale-private');assert.match(await page.$eval('#providerHelp',e=>e.textContent),/인터넷의 ChatGPT MCP/);
+ await page.click('#save');await page.waitForFunction(()=>document.querySelector('#formMessage').textContent.includes('저장했습니다'));assert.equal(manager.snapshot().provider,'tailscale-private');assert(manager.snapshot().hasCloudflareToken);
+ const csrf=await page.evaluate(async()=>({status:(await fetch('/api/tunnel/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})).status}));assert.equal(csrf.status,415);
+ const out=path.join(repo,'tests/tunnel/artifacts');fs.mkdirSync(out,{recursive:true});await page.screenshot({path:path.join(out,'providers-desktop.png'),fullPage:true});await page.setViewport({width:390,height:844});await page.screenshot({path:path.join(out,'providers-mobile.png'),fullPage:true});
+ await page.goto(url+'/tunnel.html?lang=en',{waitUntil:'networkidle0'});await page.select('#provider','tailscale-private');await page.waitForFunction(()=>document.querySelector('#providerHelp').textContent.includes('Only authorized'));assert.equal(await page.$eval('#save',e=>/[가-힣]/.test(e.textContent)),false);
+ assert.deepEqual(errors,[]);console.log(JSON.stringify({result:'PASS',layouts:layouts.length,saved:true,dpapi:true,secretNotReturned:true,focusPreserved:true,auth:true,csrf:true,english:true,pageErrors:errors}));
+}finally{if(browser)await browser.close();await manager.close();studio.close();await fs.promises.rm(root,{recursive:true,force:true,maxRetries:5,retryDelay:200});}})().catch(e=>{console.error(e);process.exitCode=1;});

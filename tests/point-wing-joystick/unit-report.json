@@ -1,0 +1,9 @@
+{
+  "samples": 25921,
+  "checks": [
+    "radial dead zone, proportional speed, circular saturation, finite input",
+    "half deflection = half speed; diagonal speed equals axial speed",
+    "neutral immediately stops; keyboard takes priority"
+  ],
+  "pass": true
+}

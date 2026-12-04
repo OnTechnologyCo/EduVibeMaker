@@ -1,0 +1,48 @@
+{
+  "at": "2026-10-04T08:31:13.176Z",
+  "providers": [
+    {
+      "provider": "codex",
+      "effort": "low",
+      "permissionMode": "bypass",
+      "elapsedMs": 6879,
+      "activities": [
+        "started",
+        "responding",
+        "completed"
+      ],
+      "responseBytes": 59,
+      "processClosed": true
+    },
+    {
+      "provider": "claude",
+      "effort": "low",
+      "permissionMode": "bypass",
+      "elapsedMs": 4244,
+      "activities": [
+        "started",
+        "working",
+        "responding",
+        "completed"
+      ],
+      "responseBytes": 59,
+      "processClosed": true
+    },
+    {
+      "provider": "antigravity",
+      "effort": "low",
+      "permissionMode": "bypass",
+      "elapsedMs": 9319,
+      "activities": [
+        "started",
+        "diagnostic",
+        "working",
+        "responding",
+        "completed"
+      ],
+      "responseBytes": 60,
+      "processClosed": true
+    }
+  ],
+  "openai": "SSE tested with mock; no live API key supplied."
+}

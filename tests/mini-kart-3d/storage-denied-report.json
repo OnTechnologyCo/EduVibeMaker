@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "errors": [],
+  "result": {
+    "phase": "finished",
+    "countdown": -0.01666666666666101,
+    "elapsed": 54.68333333333151,
+    "rank": 1,
+    "lap": 3,
+    "player": {
+      "x": 1736.9506542187814,
+      "y": 1014.4652741357463,
+      "angle": -1.5700219384822738,
+      "speed": 223.6577153167704,
+      "boost": 22.125552086661905,
+      "boostTime": 0,
+      "drifting": true,
+      "total": 12147.852097632745,
+      "nextGate": 37,
+      "completedLaps": 3,
+      "recoveries": 0,
+      "boosts": 16
+    },
+    "length": 4048.6707472857042,
+    "result": {
+      "rank": 1,
+      "time": 54.68333333333151,
+      "mode": "race",
+      "course": "garden",
+      "car": "breeze",
+      "coins": 100,
+      "boosts": 16,
+      "drift": 433
+    },
+    "view": "result",
+    "save": {
+      "version": 1,
+      "coins": 100,
+      "owned": [
+        "breeze"
+      ],
+      "car": "breeze",
+      "course": 0,
+      "mode": "race",
+      "sound": true,
+      "assist": true,
+      "quality": "auto",
+      "camera": "chase",
+      "records": {
+        "garden:race": 54.68333333333151
+      },
+      "wins": 1
+    },
+    "storageAvailable": false,
+    "storageMessage": "이 브라우저에서는 저장할 수 없습니다. 이번 플레이는 계속할 수 있습니다.",
+    "errorCount": 0,
+    "input": {
+      "steer": 0,
+      "drift": false,
+      "boost": false,
+      "brake": false
+    }
+  }
+}

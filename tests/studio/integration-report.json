@@ -1,0 +1,5 @@
+{
+  "passed": 47,
+  "at": "2026-10-04T08:34:01.969Z",
+  "providerTests": "mock responses; real CLI smoke tested separately"
+}

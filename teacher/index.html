@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EduVibeMaker · 교사 스튜디오 & 학습 리포트</title>
+<style>
+:root{--bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--brand:#0284c7;--green:#10b981;--amber:#f59e0b;--red:#ef4444}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif}
+button,input,select,textarea{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 18px 64px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+h1{margin:0;font-size:24px;font-weight:800}
+.sub{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.green{background:var(--green);border-color:var(--green);color:#fff}
+.btn.danger{background:#fff;border-color:#fecaca;color:#dc2626}
+.btn.sm{padding:6px 10px;font-size:12.5px;border-radius:8px}
+
+/* 로그인 박스 */
+.login-card{max-width:440px;margin:56px auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 16px 40px rgba(15,23,42,.08)}
+.login-card h2{margin:0 0 8px;font-size:22px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:4px;color:#334155}
+.field input,.field select,.field textarea{width:100%;padding:9px 12px;border-radius:10px;border:1px solid #cbd5e1;font-size:14px;background:#fff}
+
+/* 탭 네비 */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;border-bottom:2px solid var(--line);padding-bottom:10px}
+.tab{padding:9px 16px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--muted);font-weight:800;font-size:14px;cursor:pointer}
+.tab.active{background:#0f172a;color:#fff}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}
+.card h2{margin:0 0 12px;font-size:17px;font-weight:800}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:13px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:16px}
+.filters select{padding:8px 11px;border-radius:9px;border:1px solid #cbd5e1;font-size:13.5px}
+.filters label{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--muted)}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.kpi .label{font-size:12.5px;font-weight:700;color:var(--muted)}
+.kpi .val{font-size:28px;font-weight:800;margin-top:6px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:18px}
+
+.bar-row{margin-bottom:12px}
+.bar-head{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:4px}
+.bar-track{height:10px;border-radius:999px;background:#e2e8f0;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#0284c7,#10b981)}
+
+.wrong-list{display:flex;flex-wrap:wrap;gap:8px}
+.wrong-pill{padding:6px 11px;border-radius:999px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:13px;font-weight:700}
+
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:10px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f1f5f9;font-weight:800;color:#334155;white-space:nowrap}
+.acc-pill{display:inline-block;padding:3px 9px;border-radius:999px;font-weight:800;font-size:12px}
+.acc-hi{background:#dcfce7;color:#166534}
+.acc-mid{background:#fef3c7;color:#92400e}
+.acc-lo{background:#fee2e2;color:#991b1b}
+.stamp-pill{display:inline-block;padding:3px 8px;border-radius:8px;background:#e0f2fe;color:#0369a1;font-weight:800;font-size:12px;margin-bottom:3px}
+
+/* 리포트 인쇄 카드 */
+.report-sheet{background:#fff;border:2px solid #cbd5e1;border-radius:18px;padding:24px}
+.report-header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0f172a;padding-bottom:12px;margin-bottom:16px}
+.report-header h3{margin:0;font-size:22px}
+
+/* 학급 배포 체크박스 */
+.assign-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:10px 0 14px}
+.assign-item{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#f8fafc;cursor:pointer}
+
+/* 모달 */
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:100}
+.modal-bg.open{display:flex}
+.modal{width:100%;max-width:480px;background:#fff;border-radius:18px;padding:22px;box-shadow:0 24px 60px rgba(15,23,42,.3)}
+.stamps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.stamp-btn{padding:6px 11px;border-radius:999px;border:1px solid #cbd5e1;background:#f8fafc;font-size:13px;font-weight:700;cursor:pointer}
+.stamp-btn.active{background:#0284c7;border-color:#0284c7;color:#fff}
+
+.toast{position:fixed;bottom:20px;right:20px;padding:10px 16px;border-radius:12px;background:#0f172a;color:#fff;font-size:13.5px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:200}
+.toast.show{opacity:1}
+
+@media print {
+  header,.tabs,.no-print,.toast{display:none!important}
+  body{background:#fff}
+  .wrap{max-width:100%;padding:0}
+  .report-sheet{border:0;padding:0;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- 교사 인증 게이트 -->
+  <section id="loginGate" class="login-card" hidden>
+    <h2>👩‍🏫 EduVibeMaker 교사 스튜디오 로그인</h2>
+    <p class="sub" id="pinHint" style="margin-bottom:16px">교사 전용 PIN을 입력하면 학급 배포, 학생 피드백 기록, 학습 리포트 인쇄, 커뮤니티 관리를 이용할 수 있습니다.</p>
+    <form id="teacherLoginForm">
+      <div class="field"><label>선생님 성함 / 호칭</label><input id="tNameInput" value="담임 선생님" required></div>
+      <div class="field"><label>교사 PIN (최초 기본값: 1234)</label><input id="tPinInput" type="password" required placeholder="PIN 입력"></div>
+      <p id="tLoginErr" style="color:#dc2626;font-size:13px;font-weight:700;min-height:18px"></p>
+      <button type="submit" class="btn primary" style="width:100%;justify-content:center;padding:11px">교사 스튜디오 입장</button>
+    </form>
+    <p style="margin-top:14px;text-align:center"><a href="/" style="color:#0284c7;font-size:13px;font-weight:700;text-decoration:none">← 교실 홈으로 돌아가기</a></p>
+  </section>
+
+  <!-- 교사 스튜디오 메인 -->
+  <div id="studioApp" hidden>
+    <header>
+      <div>
+        <h1>EduVibeMaker · 교사 스튜디오</h1>
+        <p class="sub" id="teacherGreeting">학급 배포 · 실시간 성취도 · 교사 피드백 · 학생별 학습 리포트 · 커뮤니티 관리</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="/">← 교실 홈</a>
+        <a class="btn" href="/community">🏆 자랑 게시판</a>
+        <a class="btn" href="/admin">AI MCP 연결</a>
+        <button type="button" class="btn green" id="csvBtn">엑셀(CSV) 다운로드</button>
+        <button type="button" class="btn" id="tLogoutBtn">로그아웃</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab active" data-tab="analytics">1. 실시간 성취도 & 피드백</button>
+      <button type="button" class="tab" data-tab="reports">2. 학생별 학습 리포트 (인쇄/PDF)</button>
+      <button type="button" class="tab" data-tab="classes">3. 학급 관리 & 수업 배포</button>
+      <button type="button" class="tab" data-tab="moderation">4. 우리 반 자랑 · 댓글 관리</button>
+    </nav>
+
+    <!-- TAB 1: 실시간 성취도 & 교사 피드백 -->
+    <section id="tab-analytics">
+      <div class="filters">
+        <label>학급 코드 <select id="classFilter"><option value="">전체 학급</option></select></label>
+        <label>수업 활동 <select id="lessonFilter"><option value="">전체 활동</option></select></label>
+        <label><input type="checkbox" id="liveToggle" checked> 5초마다 실시간 갱신</label>
+        <button type="button" class="btn primary sm" id="refreshBtn">새로고침</button>
+        <button type="button" class="btn danger sm" id="clearBtn" style="margin-left:auto">현재 필터 기록 초기화</button>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="label">총 활동 제출</div><div class="val" id="kTotal">0</div></div>
+        <div class="kpi"><div class="label">참여 학생 수</div><div class="val" id="kStudents">0</div></div>
+        <div class="kpi"><div class="label">학급 평균 정답률</div><div class="val" id="kAcc">0%</div></div>
+        <div class="kpi"><div class="label">평균 점수</div><div class="val" id="kScore">0</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card"><h2>수업 활동별 평균 정답률</h2><div id="lessonBars">데이터 없음</div></div>
+        <div class="card"><h2>자주 틀린 개념 Top 8 (수업 보충 포인트)</h2><div id="wrongBox" class="wrong-list">오답 기록 없음</div></div>
+      </div>
+
+      <div class="card">
+        <h2>학생 제출 내역 & 선생님 피드백 기록</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>제출 시각</th><th>학급</th><th>학생</th><th>수업 활동</th><th>점수</th><th>정답률</th><th>오답 메모</th><th>선생님 의견 · 도장</th><th>관리</th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 학생별 종합 학습 리포트 (인쇄/PDF) -->
+    <section id="tab-reports" hidden>
+      <div class="filters no-print">
+        <label>리포트 대상 학생 선택
+          <select id="reportStudentSelect"><option value="">학생을 선택하세요</option></select>
+        </label>
+        <button type="button" class="btn" id="autoDraftBtn">데이터 기반 교사 의견 초안 생성</button>
+        <button type="button" class="btn primary" id="saveReportBtn">리포트 의견 저장</button>
+        <button type="button" class="btn green" id="printReportBtn" style="margin-left:auto">🖨️ 리포트 인쇄 / PDF 저장</button>
+      </div>
+
+      <div id="reportSheet" class="report-sheet">
+        <p style="color:#64748b;text-align:center;padding:36px">위에서 학생을 선택하면 개별 성취 리포트가 생성됩니다.</p>
+      </div>
+    </section>
+
+    <!-- TAB 3: 학급 관리 & 수업 배포 -->
+    <section id="tab-classes" hidden>
+      <div class="grid-2">
+        <div class="card">
+          <h2>학급 생성 · 공지 · 수업 활동 배포</h2>
+          <form id="classForm">
+            <div class="field"><label>학급 코드 (학생 가입 시 선택)</label><input id="cCode" required placeholder="예: 5학년-2반"></div>
+            <div class="field"><label>학급 이름</label><input id="cName" required placeholder="예: 초등 5학년 2반"></div>
+            <div class="field"><label>학교급</label>
+              <select id="cGrade">
+                <option value="elementary">초등</option>
+                <option value="middle">중등</option>
+                <option value="high">고등</option>
+                <option value="all">전 학년 공통</option>
+              </select>
+            </div>
+            <div class="field"><label>교실 상단 공지사항 (학생 홈에 바로 표시)</label><textarea id="cNotice" rows="2" placeholder="예: 오늘 3교시는 분수 피자 팩토리 80% 이상 달성 후 자랑 게시판에 올려보세요!"></textarea></div>
+            <div class="field"><label>★ 이번 시간 배포 과제 선택 (체크한 활동이 학생 홈 상단에 강조 표시됨)</label><div id="assignChecks" class="assign-list"></div></div>
+            <button type="submit" class="btn primary">학급 설정 & 과제 배포 저장</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>등록된 학급 목록</h2>
+          <div id="classList"></div>
+          <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+          <h2>교사 PIN 변경</h2>
+          <form id="pinForm">
+            <div class="field"><label>선생님 표시 이름</label><input id="pTeacherName" required></div>
+            <div class="field"><label>새 PIN / 비밀번호 (4자 이상)</label><input id="pNewPin" type="password" minlength="4" required placeholder="새 PIN 입력"></div>
+            <button type="submit" class="btn">교사 PIN 저장</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>AI 바이브코딩 새 수업 만들기 프롬프트 (Claude · ChatGPT · Gemini MCP)</h2>
+        <div id="promptBox" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 우리 반 자랑 · 댓글 관리 -->
+    <section id="tab-moderation" hidden>
+      <div class="card">
+        <h2>우리 반 자랑 게시물 & 댓글 모더레이션</h2>
+        <p class="sub" style="margin-bottom:14px">선생님 공식 배지([선생님])로 격려 댓글을 달거나 부적절한 게시물·댓글을 즉시 삭제할 수 있습니다.</p>
+        <div id="modFeed"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- 제출별 교사 피드백 모달 -->
+<div class="modal-bg" id="fbModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <strong id="fbModalTitle" style="font-size:17px">선생님 피드백 작성</strong>
+      <button type="button" id="closeFbBtn" style="border:0;background:none;font-size:20px;cursor:pointer">✕</button>
+    </div>
+    <div class="field">
+      <label>칭찬 / 지도 도장 선택</label>
+      <div class="stamps" id="stampPicker"></div>
+    </div>
+    <div class="field">
+      <label>학생 공개 피드백 (학생의 "내 성적표"에 표시됨)</label>
+      <textarea id="fbPublic" rows="3" placeholder="예: 크기가 같은 분수 개념을 아주 잘 이해했어요! 다음엔 8등분도 도전해 보자!"></textarea>
+    </div>
+    <div class="field">
+      <label>교사 비공개 지도 메모 (선생님만 열람)</label>
+      <textarea id="fbPrivate" rows="2" placeholder="예: 통분 단계에서 1회 오답, 다음 차시 개별 확인 필요"></textarea>
+    </div>
+    <button type="button" class="btn primary" id="saveFbBtn" style="width:100%;justify-content:center">피드백 저장</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STAMPS = ['🌟 참 잘했어요', '🏆 개념 마스터', '🔥 열정 노력상', '💡 보충 지도 필요', '👏 창의적 풀이'];
+const PROMPTS = [
+  { title: '초등 수학 · 약수와 배수 보물찾기', text: 'LESSON_DEV_GUIDE.md를 읽고 초5 수학 "약수와 배수 보물찾기" 수업 활동을 만들어 EduVibeMaker에 등록해줘. 8단계 미션, 힌트, 완료 시 EduVibe.reportResult() + EduVibe.renderShareWidget()을 연동해줘.' },
+  { title: '중등 과학 · 원소기호 화학 조합 랩', text: 'LESSON_DEV_GUIDE.md를 읽고 중2 과학 "원소기호·분자식 조합 연구실" 수업 활동을 만들어 등록해줘. H2O, CO2 등 10개 분자 조합 실습과 EduVibe.reportResult() + 자랑하기 위젯을 연동해줘.' },
+  { title: '고등 한국사 · 연표 타임라인 챌린지', text: 'LESSON_DEV_GUIDE.md를 읽고 고등 한국사 "근현대사 연표 순서 맞추기" 수업 활동을 만들어 등록해줘. 오답 노트와 EduVibe.reportResult() + 자랑하기 위젯을 연동해줘.' }
+];
+
+let teacherInfo = { loggedIn: false, teacherName: '담임 선생님' };
+let allLessons = [], allClasses = [], latestData = null, savedReports = {};
+let editingResultId = null, selectedStamp = STAMPS[0];
+
+const $toast = document.getElementById('toast');
+function toast(msg) { $toast.textContent = msg; $toast.classList.add('show'); setTimeout(() => $toast.classList.remove('show'), 2200); }
+function fmtTime(iso) { try { return new Date(iso).toLocaleString('ko-KR', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch { return iso; } }
+
+// Tabs
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b === btn));
+    ['analytics', 'reports', 'classes', 'moderation'].forEach(t => {
+      document.getElementById('tab-' + t).hidden = btn.dataset.tab !== t;
+    });
+    if (btn.dataset.tab === 'reports') renderReportStudentList();
+    if (btn.dataset.tab === 'classes') renderClassManager();
+    if (btn.dataset.tab === 'moderation') loadModeration();
+  };
+});
+
+// Teacher Auth
+async function checkTeacherAuth() {
+  const me = await (await fetch('/api/teacher/me', { cache: 'no-store' })).json();
+  teacherInfo = me;
+  if (!me.loggedIn) {
+    document.getElementById('loginGate').hidden = false;
+    document.getElementById('studioApp').hidden = true;
+    document.getElementById('tNameInput').value = me.teacherName || '담임 선생님';
+    if (me.isDefaultPin) {
+      document.getElementById('pinHint').textContent = '최초 기본 교사 PIN은 1234입니다. 로그인 후 [학급 관리] 탭에서 원하는 PIN으로 변경하세요.';
+    }
+    return false;
+  }
+  document.getElementById('loginGate').hidden = true;
+  document.getElementById('studioApp').hidden = false;
+  document.getElementById('teacherGreeting').textContent = `👩‍🏫 ${me.teacherName} 로그인 중 · 학급 배포 · 실시간 성취도 · 학생 리포트 · 커뮤니티 관리`;
+  document.getElementById('pTeacherName').value = me.teacherName || '담임 선생님';
+  return true;
+}
+
+document.getElementById('teacherLoginForm').onsubmit = async e => {
+  e.preventDefault();
+  document.getElementById('tLoginErr').textContent = '';
+  const r = await fetch('/api/teacher/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ teacherName: document.getElementById('tNameInput').value, pin: document.getElementById('tPinInput').value }),
+  });
+  const j = await r.json();
+  if (!r.ok || !j.ok) { document.getElementById('tLoginErr').textContent = j.error || '로그인 실패'; return; }
+  await bootStudio();
+};
+
+document.getElementById('tLogoutBtn').onclick = async () => {
+  await fetch('/api/teacher/logout', { method: 'POST' });
+  checkTeacherAuth();
+};
+
+// Tab 1: Analytics & Per-Result Feedback
+function buildQuery() {
+  const p = new URLSearchParams();
+  const cc = document.getElementById('classFilter').value;
+  const lid = document.getElementById('lessonFilter').value;
+  if (cc) p.set('classCode', cc);
+  if (lid) p.set('lessonId', lid);
+  return p.toString() ? '?' + p.toString() : '';
+}
+
+async function refreshAnalytics() {
+  if (!teacherInfo.loggedIn) return;
+  const [data, repRes] = await Promise.all([
+    fetch('/api/classroom/results' + buildQuery(), { cache: 'no-store' }).then(r => r.json()),
+    fetch('/api/classroom/reports', { cache: 'no-store' }).then(r => r.json()),
+  ]);
+  latestData = data;
+  savedReports = repRes.reports || {};
+  const s = data.summary || {};
+
+  const cf = document.getElementById('classFilter');
+  const curClass = cf.value;
+  cf.innerHTML = '<option value="">전체 학급</option>';
+  (s.classCodes || []).forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; cf.appendChild(o); });
+  cf.value = curClass;
+
+  document.getElementById('kTotal').textContent = s.totalSubmissions || 0;
+  document.getElementById('kStudents').textContent = s.uniqueStudents || 0;
+  document.getElementById('kAcc').textContent = `${s.avgAccuracy || 0}%`;
+  document.getElementById('kScore').textContent = s.avgScore || 0;
+
+  const bars = document.getElementById('lessonBars');
+  bars.innerHTML = '';
+  if (!s.byLesson?.length) bars.textContent = '아직 제출된 활동 기록이 없습니다.';
+  else s.byLesson.forEach(item => {
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    row.innerHTML = `<div class="bar-head"><span></span><span>${item.avgAccuracy}%</span></div><div class="bar-track"><div class="bar-fill" style="width:${item.avgAccuracy}%"></div></div>`;
+    row.querySelector('.bar-head span').textContent = `${item.lessonTitle} (${item.submissions}건)`;
+    bars.appendChild(row);
+  });
+
+  const wb = document.getElementById('wrongBox');
+  wb.innerHTML = '';
+  if (!s.topWrongTopics?.length) wb.textContent = '오답 기록이 쌓이면 수업 보충 포인트가 자동으로 표시됩니다.';
+  else s.topWrongTopics.forEach(w => {
+    const sp = document.createElement('span'); sp.className = 'wrong-pill'; sp.textContent = `${w.topic} (${w.count}회)`;
+    wb.appendChild(sp);
+  });
+
+  const tbody = document.getElementById('rows');
+  tbody.innerHTML = '';
+  const list = data.results || [];
+  if (!list.length) {
+    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#64748b;padding:24px">제출된 활동 기록이 없습니다.</td></tr>';
+  } else {
+    list.forEach(r => {
+      const tr = document.createElement('tr');
+      const td = txt => { const e = document.createElement('td'); e.textContent = txt; return e; };
+      const cls = r.accuracy >= 80 ? 'acc-hi' : r.accuracy >= 50 ? 'acc-mid' : 'acc-lo';
+      const tdAcc = document.createElement('td');
+      const pill = document.createElement('span'); pill.className = `acc-pill ${cls}`; pill.textContent = `${r.accuracy}%`;
+      tdAcc.appendChild(pill);
+
+      const tdFb = document.createElement('td');
+      if (r.teacherFeedback) {
+        if (r.teacherFeedback.stamp) {
+          const st = document.createElement('div'); st.className = 'stamp-pill'; st.textContent = r.teacherFeedback.stamp; tdFb.appendChild(st);
+        }
+        if (r.teacherFeedback.publicComment) {
+          const pc = document.createElement('div'); pc.style.fontSize = '12.5px'; pc.textContent = r.teacherFeedback.publicComment; tdFb.appendChild(pc);
+        }
+        if (r.teacherFeedback.privateMemo) {
+          const pm = document.createElement('div'); pm.style.cssText = 'font-size:12px;color:#64748b;margin-top:2px'; pm.textContent = `[비공개] ${r.teacherFeedback.privateMemo}`; tdFb.appendChild(pm);
+        }
+      } else {
+        tdFb.textContent = '-';
+      }
+
+      const tdAct = document.createElement('td');
+      const fbBtn = document.createElement('button');
+      fbBtn.type = 'button'; fbBtn.className = 'btn sm';
+      fbBtn.textContent = r.teacherFeedback ? '피드백 수정' : '피드백 작성';
+      fbBtn.onclick = () => openFeedbackModal(r);
+      tdAct.appendChild(fbBtn);
+
+      tr.append(
+        td(fmtTime(r.completedAt)), td(r.classCode), td(`${r.avatar || '🎓'} ${r.studentName}`),
+        td(r.lessonTitle), td(`${r.score} / ${r.maxScore}`), tdAcc,
+        td((r.wrongItems || []).join(', ') || '-'), tdFb, tdAct
+      );
+      tbody.appendChild(tr);
+    });
+  }
+}
+
+// Feedback modal
+const $fbModal = document.getElementById('fbModal');
+function renderStampPicker() {
+  const sp = document.getElementById('stampPicker');
+  sp.innerHTML = '';
+  STAMPS.forEach(st => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'stamp-btn' + (st === selectedStamp ? ' active' : '');
+    b.textContent = st;
+    b.onclick = () => { selectedStamp = st; renderStampPicker(); };
+    sp.appendChild(b);
+  });
+}
+function openFeedbackModal(rec) {
+  editingResultId = rec.id;
+  selectedStamp = rec.teacherFeedback?.stamp || STAMPS[0];
+  document.getElementById('fbModalTitle').textContent = `${rec.classCode} ${rec.studentName} · ${rec.lessonTitle} 피드백`;
+  document.getElementById('fbPublic').value = rec.teacherFeedback?.publicComment || '';
+  document.getElementById('fbPrivate').value = rec.teacherFeedback?.privateMemo || '';
+  renderStampPicker();
+  $fbModal.classList.add('open');
+}
+document.getElementById('closeFbBtn').onclick = () => $fbModal.classList.remove('open');
+document.getElementById('saveFbBtn').onclick = async () => {
+  if (!editingResultId) return;
+  const r = await fetch(`/api/classroom/results/${editingResultId}/feedback`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      stamp: selectedStamp,
+      publicComment: document.getElementById('fbPublic').value,
+      privateMemo: document.getElementById('fbPrivate').value,
+    }),
+  });
+  const j = await r.json();
+  if (j.ok) { $fbModal.classList.remove('open'); toast('선생님 피드백을 저장했습니다!'); refreshAnalytics(); }
+  else toast(j.error || '저장 실패');
+};
+
+// Tab 2: Student Comprehensive Report (Printable / PDF)
+function renderReportStudentList() {
+  const sel = document.getElementById('reportStudentSelect');
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">학생을 선택하세요</option>';
+  const students = latestData?.summary?.byStudent || [];
+  students.forEach(s => {
+    const o = document.createElement('option');
+    o.value = s.studentKey;
+    o.textContent = `[${s.classCode}] ${s.studentName} (완료 ${s.submissions}건 · 평균 ${s.avgAccuracy}%)`;
+    sel.appendChild(o);
+  });
+  if (cur && students.some(s => s.studentKey === cur)) sel.value = cur;
+  else if (students.length) sel.value = students[0].studentKey;
+  renderReportSheet();
+}
+
+function getSelectedStudentSummary() {
+  const key = document.getElementById('reportStudentSelect').value;
+  if (!key || !latestData) return null;
+  const st = (latestData.summary.byStudent || []).find(x => x.studentKey === key);
+  if (!st) return null;
+  const records = (latestData.results || []).filter(r => (r.studentId || `${r.classCode}::${r.studentName}`) === key);
+  return { st, records, saved: savedReports[key] || null };
+}
+
+function renderReportSheet() {
+  const host = document.getElementById('reportSheet');
+  const info = getSelectedStudentSummary();
+  if (!info) {
+    host.innerHTML = '<p style="color:#64748b;text-align:center;padding:36px">학생 활동 데이터가 쌓이면 여기에서 개별 학습 리포트를 생성·인쇄할 수 있습니다.</p>';
+    return;
+  }
+  const { st, records, saved } = info;
+  const today = new Date().toLocaleDateString('ko-KR');
+  host.innerHTML =
+    `<div class="report-header">` +
+      `<div><h3>📘 개별 학습 성취 리포트</h3><p style="margin:4px 0 0;color:#475569;font-size:14px">학급: <strong>${st.classCode}</strong> · 학생: <strong>${st.avatar} ${st.studentName}</strong></p></div>` +
+      `<div style="text-align:right;font-size:13px;color:#475569"><div>EduVibeMaker 교실 스튜디오</div><div>발급일: ${today} · 담당: ${teacherInfo.teacherName}</div></div>` +
+    `</div>` +
+    `<div class="kpis">` +
+      `<div class="kpi"><div class="label">완료 활동 수</div><div class="val">${st.submissions}건</div></div>` +
+      `<div class="kpi"><div class="label">종합 평균 정답률</div><div class="val">${st.avgAccuracy}%</div></div>` +
+      `<div class="kpi"><div class="label">누적 획득 점수</div><div class="val">${st.totalScore}점</div></div>` +
+    `</div>` +
+    `<div style="margin-bottom:16px"><strong>과목별 성취도</strong><div id="repSubjBars" style="margin-top:8px"></div></div>` +
+    `<div style="margin-bottom:16px"><strong>활동별 상세 기록</strong><div class="table-wrap" style="margin-top:6px"><table><thead><tr><th>일시</th><th>수업 활동</th><th>점수</th><th>정답률</th><th>오답 메모</th><th>교사 피드백</th></tr></thead><tbody id="repRows"></tbody></table></div></div>` +
+    `<div style="border-top:1px solid #cbd5e1;padding-top:14px">` +
+      `<div class="field"><label>평가 기간 / 제목</label><input id="repPeriod" value="${saved?.periodLabel || '2026학년도 수시 형성평가'}"></div>` +
+      `<div class="field"><label>선생님 종합 의견 (학생 성적표 & 생활기록부 참고용)</label><textarea id="repOverall" rows="4" placeholder="위 [데이터 기반 교사 의견 초안 생성] 버튼을 누르면 자동으로 초안이 작성됩니다."></textarea></div>` +
+    `</div>`;
+
+  const sb = host.querySelector('#repSubjBars');
+  st.subjectMastery.forEach(m => {
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    row.innerHTML = `<div class="bar-head"><span>${m.subject} (${m.count}회)</span><span>${m.avgAccuracy}%</span></div><div class="bar-track"><div class="bar-fill" style="width:${m.avgAccuracy}%"></div></div>`;
+    sb.appendChild(row);
+  });
+
+  const tb = host.querySelector('#repRows');
+  records.forEach(r => {
+    const tr = document.createElement('tr');
+    const td = t => { const e = document.createElement('td'); e.textContent = t; return e; };
+    const fbTxt = r.teacherFeedback ? `${r.teacherFeedback.stamp || ''} ${r.teacherFeedback.publicComment || ''}`.trim() : '-';
+    tr.append(td(fmtTime(r.completedAt)), td(r.lessonTitle), td(`${r.score}/${r.maxScore}`), td(`${r.accuracy}%`), td((r.wrongItems || []).join(', ') || '-'), td(fbTxt || '-'));
+    tb.appendChild(tr);
+  });
+
+  host.querySelector('#repOverall').value = saved?.overallComment || '';
+}
+
+document.getElementById('reportStudentSelect').onchange = renderReportSheet;
+document.getElementById('autoDraftBtn').onclick = () => {
+  const info = getSelectedStudentSummary();
+  if (!info) return;
+  const { st } = info;
+  const topSubj = st.subjectMastery.slice().sort((a, b) => b.avgAccuracy - a.avgAccuracy)[0];
+  const wrongTxt = st.wrongTopics.length
+    ? `특히 [${st.wrongTopics.slice(0, 3).join(', ')}] 개념에서 일부 오답이 관찰되어 복습 활동으로 보완하면 더욱 높은 성취가 기대됩니다.`
+    : `주요 학습 개념을 오답 없이 정확하게 이해하고 있으며, 심화 미션과 또래 도우미 활동에서도 뛰어난 역량을 보입니다.`;
+  const draft = `${st.studentName} 학생은 총 ${st.submissions}회의 인터랙티브 수업 활동에 성실히 참여하여 평균 정답률 ${st.avgAccuracy}%(누적 ${st.totalScore}점)를 달성했습니다. ${topSubj ? `${topSubj.subject} 영역에서 ${topSubj.avgAccuracy}%의 우수한 이해도를 보였으며, ` : ''}${wrongTxt}`;
+  const ta = document.getElementById('repOverall');
+  if (ta) ta.value = draft;
+  toast('학생 데이터를 바탕으로 교사 의견 초안을 생성했습니다!');
+};
+
+document.getElementById('saveReportBtn').onclick = async () => {
+  const info = getSelectedStudentSummary();
+  if (!info) return;
+  const payload = {
+    studentKey: info.st.studentKey,
+    studentName: info.st.studentName,
+    classCode: info.st.classCode,
+    periodLabel: document.getElementById('repPeriod').value,
+    overallComment: document.getElementById('repOverall').value,
+  };
+  const r = await fetch('/api/classroom/reports', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+  const j = await r.json();
+  if (j.ok) { savedReports[info.st.studentKey] = j.report; toast('학생 학습 리포트를 저장했습니다!'); }
+  else toast(j.error || '저장 실패');
+};
+document.getElementById('printReportBtn').onclick = () => window.print();
+
+// Tab 3: Class Management & Assignment Publishing
+async function renderClassManager() {
+  const [cRes, lRes] = await Promise.all([
+    fetch('/api/classes', { cache: 'no-store' }).then(r => r.json()),
+    fetch('/api/lessons', { cache: 'no-store' }).then(r => r.json()),
+  ]);
+  allClasses = cRes.classes || [];
+  allLessons = Array.isArray(lRes) ? lRes : [];
+
+  const ac = document.getElementById('assignChecks');
+  ac.innerHTML = '';
+  allLessons.forEach(l => {
+    const lbl = document.createElement('label');
+    lbl.className = 'assign-item';
+    lbl.innerHTML = `<input type="checkbox" value="${l.id}"><div><strong>${l.title}</strong><div style="font-size:12px;color:#64748b">${l.gradeLabel} · ${l.subject}</div></div>`;
+    ac.appendChild(lbl);
+  });
+
+  const cl = document.getElementById('classList');
+  cl.innerHTML = '';
+  allClasses.forEach(c => {
+    const box = document.createElement('div');
+    box.style.cssText = 'padding:12px;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:10px;background:#f8fafc';
+    box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><strong>${c.code} · ${c.name}</strong><button type="button" class="btn sm">편집 불러오기</button></div><div style="font-size:12.5px;color:#475569;margin-top:4px">배포 과제: ${(c.assignedLessons || []).join(', ') || '없음'}</div><div style="font-size:12.5px;color:#0369a1;margin-top:3px">공지: ${c.notice || '-'}</div>`;
+    box.querySelector('button').onclick = () => {
+      document.getElementById('cCode').value = c.code;
+      document.getElementById('cName').value = c.name;
+      document.getElementById('cGrade').value = c.gradeLevel || 'all';
+      document.getElementById('cNotice').value = c.notice || '';
+      const set = new Set(c.assignedLessons || []);
+      ac.querySelectorAll('input[type=checkbox]').forEach(cb => { cb.checked = set.has(cb.value); });
+    };
+    cl.appendChild(box);
+  });
+
+  const pb = document.getElementById('promptBox');
+  pb.innerHTML = '';
+  PROMPTS.forEach(p => {
+    const d = document.createElement('div');
+    d.style.cssText = 'padding:12px;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc';
+    d.innerHTML = `<strong style="font-size:13.5px;color:#0369a1">${p.title}</strong><p style="font-size:12.5px;color:#334155;line-height:1.45">${p.text}</p><button type="button" class="btn sm">프롬프트 복사</button>`;
+    d.querySelector('button').onclick = async () => { try { await navigator.clipboard.writeText(p.text); toast('프롬프트 복사 완료!'); } catch {} };
+    pb.appendChild(d);
+  });
+}
+
+document.getElementById('classForm').onsubmit = async e => {
+  e.preventDefault();
+  const assignedLessons = Array.from(document.querySelectorAll('#assignChecks input:checked')).map(cb => cb.value);
+  const r = await fetch('/api/classes', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      code: document.getElementById('cCode').value,
+      name: document.getElementById('cName').value,
+      gradeLevel: document.getElementById('cGrade').value,
+      notice: document.getElementById('cNotice').value,
+      assignedLessons,
+    }),
+  });
+  const j = await r.json();
+  if (j.ok) { toast('학급 설정 및 과제 배포가 저장되었습니다!'); renderClassManager(); refreshAnalytics(); }
+  else toast(j.error || '저장 실패');
+};
+
+document.getElementById('pinForm').onsubmit = async e => {
+  e.preventDefault();
+  const r = await fetch('/api/teacher/pin', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ teacherName: document.getElementById('pTeacherName').value, newPin: document.getElementById('pNewPin').value }),
+  });
+  const j = await r.json();
+  if (j.ok) { document.getElementById('pNewPin').value = ''; toast('교사 PIN이 안전하게 변경되었습니다!'); }
+  else toast(j.error || '변경 실패');
+};
+
+// Tab 4: Community Moderation
+async function loadModeration() {
+  const { posts } = await (await fetch('/api/community/posts', { cache: 'no-store' })).json();
+  const host = document.getElementById('modFeed');
+  host.innerHTML = '';
+  if (!posts.length) { host.textContent = '아직 등록된 학생 자랑 게시물이 없습니다.'; return; }
+  posts.forEach(p => {
+    const box = document.createElement('div');
+    box.style.cssText = 'border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin-bottom:12px;background:#f8fafc';
+    const top = document.createElement('div');
+    top.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px';
+    const title = document.createElement('strong');
+    title.textContent = `${p.avatar || '🎓'} ${p.authorName} (${p.classCode}) · ${p.lessonTitle} ${p.accuracy}% (${p.score}점)`;
+    const delPost = document.createElement('button');
+    delPost.type = 'button'; delPost.className = 'btn danger sm'; delPost.textContent = '게시물 삭제';
+    delPost.onclick = async () => { await fetch(`/api/community/posts/${p.id}`, { method: 'DELETE' }); toast('게시물을 삭제했습니다.'); loadModeration(); };
+    top.append(title, delPost);
+
+    const msg = document.createElement('p'); msg.style.margin = '6px 0 10px'; msg.textContent = p.message;
+    const cmts = document.createElement('div');
+    (p.comments || []).forEach(c => {
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:#fff;border-radius:8px;margin-bottom:5px;font-size:13px';
+      const txt = document.createElement('span');
+      txt.textContent = `${c.authorRole === 'teacher' ? '[선생님] ' : ''}${c.authorName}: ${c.text}`;
+      const dc = document.createElement('button');
+      dc.type = 'button'; dc.className = 'btn danger sm'; dc.textContent = '댓글 삭제';
+      dc.onclick = async () => { await fetch(`/api/community/posts/${p.id}/comments/${c.id}`, { method: 'DELETE' }); toast('댓글을 삭제했습니다.'); loadModeration(); };
+      row.append(txt, dc);
+      cmts.appendChild(row);
+    });
+
+    const form = document.createElement('form');
+    form.style.cssText = 'display:flex;gap:8px;margin-top:8px';
+    const inp = document.createElement('input');
+    inp.placeholder = '[선생님] 공식 격려 댓글 남기기...';
+    inp.style.cssText = 'flex:1;padding:8px 10px;border-radius:9px;border:1px solid #cbd5e1';
+    const sb = document.createElement('button'); sb.type = 'submit'; sb.className = 'btn primary sm'; sb.textContent = '선생님 댓글 등록';
+    form.append(inp, sb);
+    form.onsubmit = async e => {
+      e.preventDefault();
+      if (!inp.value.trim()) return;
+      await fetch(`/api/community/posts/${p.id}/comments`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: inp.value, asTeacher: true }),
+      });
+      toast('선생님 댓글이 등록되었습니다!');
+      loadModeration();
+    };
+
+    box.append(top, msg, cmts, form);
+    host.appendChild(box);
+  });
+}
+
+document.getElementById('csvBtn').onclick = () => { location.href = '/api/classroom/results.csv' + buildQuery(); };
+document.getElementById('refreshBtn').onclick = () => { refreshAnalytics(); toast('최신 데이터를 불러왔습니다.'); };
+document.getElementById('classFilter').onchange = refreshAnalytics;
+document.getElementById('lessonFilter').onchange = refreshAnalytics;
+document.getElementById('clearBtn').onclick = async () => {
+  const cc = document.getElementById('classFilter').value;
+  if (!confirm(`${cc || '전체'} 기록을 초기화할까요?`)) return;
+  const r = await fetch('/api/classroom/results' + (cc ? '?classCode=' + encodeURIComponent(cc) : ''), { method: 'DELETE' });
+  const j = await r.json();
+  if (j.ok) { toast(`${j.removed}건 삭제 완료`); refreshAnalytics(); }
+};
+
+async function bootStudio() {
+  const ok = await checkTeacherAuth();
+  if (!ok) return;
+  allLessons = await (await fetch('/api/lessons', { cache: 'no-store' })).json();
+  const lf = document.getElementById('lessonFilter');
+  lf.innerHTML = '<option value="">전체 활동</option>';
+  allLessons.forEach(l => { const o = document.createElement('option'); o.value = l.id; o.textContent = `[${l.gradeLabel}] ${l.title}`; lf.appendChild(o); });
+  await refreshAnalytics();
+}
+bootStudio();
+setInterval(() => { if (teacherInfo.loggedIn && document.getElementById('liveToggle').checked) refreshAnalytics(); }, 5000);
+</script>
+</body>
+</html>

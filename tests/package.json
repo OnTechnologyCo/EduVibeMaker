@@ -1,0 +1,6 @@
+{
+  "name": "billion-arcade-tests",
+  "private": true,
+  "description": "억만 아케이드 자동 테스트 (puppeteer-core + 이 PC의 Chrome)",
+  "dependencies": { "puppeteer-core": "^23.0.0" }
+}

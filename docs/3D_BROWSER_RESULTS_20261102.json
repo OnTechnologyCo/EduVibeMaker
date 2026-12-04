@@ -1,0 +1,71 @@
+{
+  "passed": 36,
+  "metrics": [
+    {
+      "width": 390,
+      "height": 844,
+      "draw_calls": 38,
+      "triangles": 72616,
+      "textures": 38,
+      "geometries": 23,
+      "estimated_model_decoded_bytes": 20470896,
+      "frame_ms": 76.88333333325055,
+      "js_ms_p95": 3.2999999970197678,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "quality": "low",
+      "enemy_cap": 4,
+      "particle_cap": 40
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "draw_calls": 42,
+      "triangles": 72664,
+      "textures": 38,
+      "geometries": 25,
+      "estimated_model_decoded_bytes": 20470896,
+      "frame_ms": 66.49090909111229,
+      "js_ms_p95": 3.100000001490116,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "quality": "low",
+      "enemy_cap": 4,
+      "particle_cap": 40
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "draw_calls": 48,
+      "triangles": 72736,
+      "textures": 38,
+      "geometries": 31,
+      "estimated_model_decoded_bytes": 20470896,
+      "frame_ms": 74.62608695645694,
+      "js_ms_p95": 2.8000000044703484,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "quality": "low",
+      "enemy_cap": 4,
+      "particle_cap": 40
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "draw_calls": 48,
+      "triangles": 72736,
+      "textures": 38,
+      "geometries": 31,
+      "estimated_model_decoded_bytes": 20470896,
+      "frame_ms": 131.48275862068965,
+      "js_ms_p95": 3.1999999955296516,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "quality": "low",
+      "enemy_cap": 4,
+      "particle_cap": 40
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "model_sha256": "48c0618db9b11187c9e719bc7888dd8fca24be04ce518a114cac677137ce0460",
+  "browser": "Chrome/156.0.8078.76",
+  "mobile": "browser touch emulation; no physical phone test",
+  "operating_data_used": false
+}

@@ -1,0 +1,33 @@
+{
+  "at": "2026-10-23T06:31:22.529Z",
+  "checks": [
+    "빌드된 Windows EXE 실행 및 stdout 통신",
+    "기본 비활성: 인증정보 없이 외부 연결하지 않음",
+    "DPAPI 실제 암·복호화, 키 비노출, 명령행 키 없음, 게임·회원만 전달",
+    "유효성·설정 충돌 방어, 다른 계정으로 기존 키 유출 방지, 빈 키 입력 시 보존",
+    "연결 모듈 비정상 종료 후 제한된 자동 재실행",
+    "비정상 발급 URL 차단 및 수동 재연결",
+    "관리자 인증·동일 출처·서버 PC 제한 및 CSRF 필수 헤더 유지",
+    "동적 회원 URL·게임 복귀 URL, HTTPS Secure 쿠키·회원 출처 분리·신뢰 범위 제한",
+    "PC·모바일 설정 화면, 실제 저장/연결/중지 조작, 가로 넘침 및 JS 오류 없음",
+    "인증키 명시 삭제와 손상 설정 원본 보존"
+  ],
+  "errors": [],
+  "layouts": [
+    {
+      "width": 1280,
+      "scrollWidth": 1280,
+      "form": true,
+      "keyField": "password"
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "form": true,
+      "keyField": "password"
+    }
+  ],
+  "productionDataUsed": false,
+  "passed": true,
+  "finishedAt": "2026-10-23T06:31:29.986Z"
+}

@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "files": 14,
+  "totalBytes": 441231,
+  "engineSteps": 1078673,
+  "saveRestores": 9189,
+  "coreSeeds": 400,
+  "errors": 0,
+  "externalRequests": 0,
+  "viewports": [
+    [
+      390,
+      844
+    ],
+    [
+      360,
+      640
+    ],
+    [
+      844,
+      390
+    ],
+    [
+      1280,
+      800
+    ]
+  ],
+  "highEffectsP95Ms": 2.699999999254942
+}

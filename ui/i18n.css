@@ -1,0 +1,8 @@
+.arcade-language{display:inline-flex;align-items:center;gap:6px;flex:none;font:12px/1.4 system-ui,sans-serif;color:inherit;white-space:nowrap}
+.arcade-language select{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px;padding:5px 7px;min-width:82px;min-height:34px}
+.arcade-language option{color:#182235;background:#fff}
+.arcade-language select:focus-visible{outline:2px solid #8ad8ff;outline-offset:2px}
+@media(max-width:520px){.arcade-language>span{display:none}body:not([data-i18n-no-picker]) header{flex-wrap:wrap}body:not([data-i18n-no-picker]) header nav{flex-wrap:wrap}.arcade-language select{max-width:100px}}
+
+.arcade-auth-language{position:fixed;right:12px;top:12px;z-index:30;margin:0;padding:4px 8px;background:#181b2a;border-radius:10px}body.arcade-studio-ui .topbar nav{padding-right:200px}html[lang=en] body.arcade-studio-ui .topbar{height:auto;min-height:76px;flex-wrap:wrap}html[lang=en] body.arcade-studio-ui .topbar .brand span{max-width:260px;line-height:1.35}@media(max-width:620px){body.arcade-studio-ui .topbar nav{padding-right:100px}.arcade-auth-language{right:8px;top:8px}}
+.arcade-dialog-language,.arcade-auth-language.arcade-dialog-language{position:static;right:auto;top:auto;margin:0}.arcade-dialog-language>span{display:none}.dialog-head:has(.arcade-dialog-language){flex-wrap:wrap}

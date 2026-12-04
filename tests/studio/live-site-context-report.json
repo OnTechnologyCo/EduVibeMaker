@@ -1,0 +1,32 @@
+{
+  "at": "2026-10-04T01:14:36.282Z",
+  "provider": "claude",
+  "model": "sonnet",
+  "effort": "low",
+  "source": "isolated copy of current installed custom page",
+  "sourceBytes": 16288,
+  "portalAnalysisFindings": 9,
+  "portalExactTitleOnlyChange": true,
+  "memberAnalysisFindings": 12,
+  "originalFunctions": [
+    "card",
+    "catInfo",
+    "chip",
+    "el",
+    "groupByCategory",
+    "isNew",
+    "load",
+    "readProgress",
+    "render",
+    "section",
+    "select"
+  ],
+  "memberLinks": [
+    "/account#login",
+    "/account#register",
+    "/account#shop"
+  ],
+  "productPrice": 3000,
+  "realSiteUnchanged": true,
+  "appliedOnlyToTemporaryFixture": true
+}

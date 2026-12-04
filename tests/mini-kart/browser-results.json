@@ -1,0 +1,259 @@
+{
+  "date": "2026-09-26T13:50:57.610Z",
+  "base": "http://127.0.0.1:18190/mini-kart/",
+  "checks": [
+    "설정/크레딧/차고 화면과 잔액 부족 방어",
+    "실제 CDP 다중 터치: 조향+드리프트, 부스터, 취소 이벤트",
+    "키보드 조향/복귀/Esc 일시정지, 실제 마우스 계속하기",
+    "포커스 상실 자동 일시정지",
+    "3랩 물리 완주 → 결과/보상/중복 보상 방지",
+    "새로고침 후 코인/기록/설정 유지",
+    "실제 보상으로 차량 해금/차감/재선택 중복 차감 방지",
+    "3코스 기록 도전 완주 및 코스별 기록 저장",
+    "390×844/360×640/1280×800/844×390: 메뉴·차고·설정·크레딧·주행·일시정지·결과 버튼 검사",
+    "DPR 2 렌더링 및 성능 표본 수집",
+    "손상 저장 데이터 백업 및 초기화",
+    "localStorage 차단 환경에서 시작/완주 가능",
+    "런타임 오류 0 / 외부 네트워크 요청 0"
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "layouts": [
+    {
+      "screen": "menu-390x844",
+      "w": 390,
+      "h": 844,
+      "scrollW": 390,
+      "scrollH": 844,
+      "bad": []
+    },
+    {
+      "screen": "garage-390x844",
+      "w": 390,
+      "h": 844,
+      "scrollW": 390,
+      "scrollH": 844,
+      "bad": []
+    },
+    {
+      "screen": "settings-390x844",
+      "w": 390,
+      "h": 844,
+      "scrollW": 390,
+      "scrollH": 844,
+      "bad": []
+    },
+    {
+      "screen": "credits-390x844",
+      "w": 390,
+      "h": 844,
+      "scrollW": 390,
+      "scrollH": 844,
+      "bad": []
+    },
+    {
+      "screen": "racing-390x844",
+      "w": 390,
+      "h": 844,
+      "scrollW": 390,
+      "scrollH": 844,
+      "bad": []
+    },
+    {
+      "screen": "pause-390x844",
+      "w": 390,
+      "h": 844,
+      "scrollW": 390,
+      "scrollH": 844,
+      "bad": []
+    },
+    {
+      "screen": "result-390x844",
+      "w": 390,
+      "h": 844,
+      "scrollW": 390,
+      "scrollH": 844,
+      "bad": []
+    },
+    {
+      "screen": "menu-360x640",
+      "w": 360,
+      "h": 640,
+      "scrollW": 360,
+      "scrollH": 640,
+      "bad": []
+    },
+    {
+      "screen": "garage-360x640",
+      "w": 360,
+      "h": 640,
+      "scrollW": 360,
+      "scrollH": 640,
+      "bad": []
+    },
+    {
+      "screen": "settings-360x640",
+      "w": 360,
+      "h": 640,
+      "scrollW": 360,
+      "scrollH": 640,
+      "bad": []
+    },
+    {
+      "screen": "credits-360x640",
+      "w": 360,
+      "h": 640,
+      "scrollW": 360,
+      "scrollH": 640,
+      "bad": []
+    },
+    {
+      "screen": "race-360x640",
+      "w": 360,
+      "h": 640,
+      "scrollW": 360,
+      "scrollH": 640,
+      "bad": []
+    },
+    {
+      "screen": "pause-360x640",
+      "w": 360,
+      "h": 640,
+      "scrollW": 360,
+      "scrollH": 640,
+      "bad": []
+    },
+    {
+      "screen": "result-360x640",
+      "w": 360,
+      "h": 640,
+      "scrollW": 360,
+      "scrollH": 640,
+      "bad": []
+    },
+    {
+      "screen": "menu-1280x800",
+      "w": 1280,
+      "h": 800,
+      "scrollW": 1280,
+      "scrollH": 800,
+      "bad": []
+    },
+    {
+      "screen": "garage-1280x800",
+      "w": 1280,
+      "h": 800,
+      "scrollW": 1280,
+      "scrollH": 800,
+      "bad": []
+    },
+    {
+      "screen": "settings-1280x800",
+      "w": 1280,
+      "h": 800,
+      "scrollW": 1280,
+      "scrollH": 800,
+      "bad": []
+    },
+    {
+      "screen": "credits-1280x800",
+      "w": 1280,
+      "h": 800,
+      "scrollW": 1280,
+      "scrollH": 800,
+      "bad": []
+    },
+    {
+      "screen": "race-1280x800",
+      "w": 1280,
+      "h": 800,
+      "scrollW": 1280,
+      "scrollH": 800,
+      "bad": []
+    },
+    {
+      "screen": "pause-1280x800",
+      "w": 1280,
+      "h": 800,
+      "scrollW": 1280,
+      "scrollH": 800,
+      "bad": []
+    },
+    {
+      "screen": "result-1280x800",
+      "w": 1280,
+      "h": 800,
+      "scrollW": 1280,
+      "scrollH": 800,
+      "bad": []
+    },
+    {
+      "screen": "menu-844x390",
+      "w": 844,
+      "h": 390,
+      "scrollW": 844,
+      "scrollH": 390,
+      "bad": []
+    },
+    {
+      "screen": "garage-844x390",
+      "w": 844,
+      "h": 390,
+      "scrollW": 844,
+      "scrollH": 390,
+      "bad": []
+    },
+    {
+      "screen": "settings-844x390",
+      "w": 844,
+      "h": 390,
+      "scrollW": 844,
+      "scrollH": 390,
+      "bad": []
+    },
+    {
+      "screen": "credits-844x390",
+      "w": 844,
+      "h": 390,
+      "scrollW": 844,
+      "scrollH": 390,
+      "bad": []
+    },
+    {
+      "screen": "race-844x390",
+      "w": 844,
+      "h": 390,
+      "scrollW": 844,
+      "scrollH": 390,
+      "bad": []
+    },
+    {
+      "screen": "pause-844x390",
+      "w": 844,
+      "h": 390,
+      "scrollW": 844,
+      "scrollH": 390,
+      "bad": []
+    },
+    {
+      "screen": "result-844x390",
+      "w": 844,
+      "h": 390,
+      "scrollW": 844,
+      "scrollH": 390,
+      "bad": []
+    }
+  ],
+  "metrics": {
+    "frames": 360,
+    "meanMs": 0.2766666666915019,
+    "p95Ms": 0.5,
+    "renderMeanMs": 0.1962311554878163,
+    "particles": 0,
+    "marks": 0,
+    "trackSamples": 288,
+    "dpr": 2,
+    "backgroundBytes": 10992640
+  },
+  "passed": true
+}

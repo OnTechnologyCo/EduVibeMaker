@@ -1,0 +1,29 @@
+{
+  "at": "2026-10-04T08:31:26.682Z",
+  "passed": 22,
+  "checks": [
+    "Default administrator listens on loopback only",
+    "Direct external Host is blocked before enabling",
+    "External address suggestion uses game hostname and administrator port",
+    "Direct address rejects bind address, same game origin, credentials and non-root URLs",
+    "Saving enables next-start wildcard binding and reports current binding",
+    "Direct access still requires login",
+    "Direct HTTP login sets usable HttpOnly session cookie",
+    "Authenticated direct external client reads connection settings",
+    "External client cannot change listening policy",
+    "External client cannot change executable via model refresh",
+    "External client cannot repeat initial setup",
+    "Game origin cannot access direct administrator API",
+    "Unknown DNS Host remains rejected when listening publicly",
+    "Unconfigured forwarded request cannot impersonate trusted HTTPS proxy",
+    "Restart binds administrator to 0.0.0.0",
+    "Restart invalidates old remote sessions",
+    "Real LAN interface accepts external login screen without setup secret",
+    "Real LAN interface accepts administrator authentication",
+    "Local settings show persisted direct access checkbox and address",
+    "Changing bind mode shows restart instruction",
+    "Disabling direct access rejects external requests immediately",
+    "Restart after disabling returns to loopback"
+  ],
+  "internetRouterTested": false
+}

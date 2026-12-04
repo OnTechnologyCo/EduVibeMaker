@@ -1,0 +1,41 @@
+{
+  "at": "2026-10-04T04:00:38.116Z",
+  "liveProvider": null,
+  "effort": null,
+  "checks": 24,
+  "passed": [
+    "Reproduce original false positive: lookup removed while title element remains",
+    "Changed lookup is reviewed and is not falsely counted as preserved",
+    "DOM ID deletion still blocked",
+    "function deletion still blocked",
+    "event deletion still blocked",
+    "invalid syntax still blocked",
+    "/api/games deletion still blocked",
+    "saved-game deletion still blocked",
+    "Previously errored conversation can complete a new request",
+    "Generated draft fixes name overwrite and retains its DOM element",
+    "API response includes lookup changes for review",
+    "Changed lookup review opens automatically in administrator UI",
+    "Publication still waits for user review",
+    "Unreviewed publication remains blocked",
+    "Reviewed fixed title passes publication validation in isolated fixture",
+    "Actual browser keeps requested name and emphasis after old API name arrives",
+    "Browser tab title is not overwritten by old public site name",
+    "Existing stored game progress still appears",
+    "Existing game search still filters the correct link",
+    "Existing category buttons still filter games",
+    "Member menu still opens with actual account destinations",
+    "Help dialog and manual link remain functional",
+    "Fixed actual main page has no browser script errors",
+    "Real failed conversation, history and draft are unchanged by testing"
+  ],
+  "sourceBytes": 41210,
+  "source": "isolated copy of failed project; no conversation content in report",
+  "selectorChanges": {
+    "removed": [
+      "site-name"
+    ],
+    "added": []
+  },
+  "realSiteModified": false
+}

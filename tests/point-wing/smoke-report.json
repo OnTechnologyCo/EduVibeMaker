@@ -1,0 +1,162 @@
+{
+  "views": [
+    {
+      "size": [
+        390,
+        844
+      ],
+      "menu": {
+        "w": 390,
+        "h": 844,
+        "scroll": 390,
+        "board": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "bottom": 0
+        },
+        "bad": []
+      },
+      "play": {
+        "w": 390,
+        "h": 844,
+        "scroll": 390,
+        "board": {
+          "x": 13,
+          "y": 153.796875,
+          "width": 364,
+          "height": 576,
+          "bottom": 729.796875
+        },
+        "bad": []
+      }
+    },
+    {
+      "size": [
+        360,
+        640
+      ],
+      "menu": {
+        "w": 360,
+        "h": 640,
+        "scroll": 360,
+        "board": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "bottom": 0
+        },
+        "bad": []
+      },
+      "play": {
+        "w": 360,
+        "h": 640,
+        "scroll": 360,
+        "board": {
+          "x": 31.5,
+          "y": 103,
+          "width": 297,
+          "height": 471,
+          "bottom": 574
+        },
+        "bad": []
+      }
+    },
+    {
+      "size": [
+        844,
+        390
+      ],
+      "menu": {
+        "w": 844,
+        "h": 390,
+        "scroll": 844,
+        "board": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "bottom": 0
+        },
+        "bad": []
+      },
+      "play": {
+        "w": 844,
+        "h": 390,
+        "scroll": 844,
+        "board": {
+          "x": 315.5,
+          "y": 47,
+          "width": 213,
+          "height": 338,
+          "bottom": 385
+        },
+        "bad": []
+      }
+    },
+    {
+      "size": [
+        1280,
+        800
+      ],
+      "menu": {
+        "w": 1280,
+        "h": 800,
+        "scroll": 1280,
+        "board": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "bottom": 0
+        },
+        "bad": []
+      },
+      "play": {
+        "w": 1280,
+        "h": 800,
+        "scroll": 1280,
+        "board": {
+          "x": 456.5,
+          "y": 138.59375,
+          "width": 367,
+          "height": 581,
+          "bottom": 719.59375
+        },
+        "bad": []
+      }
+    }
+  ],
+  "checks": [
+    "real keyboard + relative mouse joystick + automatic shooting",
+    "real touch start/move/end drag",
+    "boss kill -> module choice -> next sector",
+    "defeat -> reward -> retry",
+    "reload -> saved sortie continuation"
+  ],
+  "errors": [],
+  "external": [],
+  "metrics": {
+    "errorCount": 0,
+    "renderer": {
+      "frames": 51,
+      "meanMs": 0.5764705884617334,
+      "p95Ms": 0.2000000011175871,
+      "particles": 0,
+      "particleLimit": 380,
+      "explosions": 0,
+      "pool": 0,
+      "dpr": 1
+    },
+    "audio": {
+      "state": "running",
+      "voices": 3,
+      "limit": 48
+    },
+    "frames": 87,
+    "meanMs": 0.46436781618187484,
+    "p95Ms": 0.40000000037252903
+  }
+}

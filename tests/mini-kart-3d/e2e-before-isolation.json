@@ -1,0 +1,308 @@
+{
+  "startedAt": "2026-10-01T08:12:48.845Z",
+  "base": "http://127.0.0.1:18190/mini-kart/",
+  "checks": [
+    "기존 v1 저장의 코인·보유차·최고기록·우승 횟수 유지",
+    "그래픽·카메라·음소거 설정 변경 및 재실행 유지",
+    "차량 구매·선택·잔액 부족·중복 차감 방지",
+    "실제 다중 터치 조향+드리프트·부스터·브레이크·취소 처리",
+    "실제 키보드 조향·제동·카메라·복귀·일시정지와 포커스 상실 자동정지",
+    "3랩 완주→결과→보상 단일 지급→새로고침 기록 유지",
+    "360×640·390×844·1280×800·844×390 주요 화면 넘침·버튼 가림 검사",
+    "3개 3D 코스 모두 기록 모드 정상 완주 및 기록 저장",
+    "높음·중간·낮음·자동 그래픽과 추적·근접·보닛 카메라 전환",
+    "손상 저장 자동 백업 및 복구"
+  ],
+  "layouts": [
+    {
+      "screen": "settings-390x844",
+      "w": 390,
+      "h": 844,
+      "scrollW": 390,
+      "scrollH": 844,
+      "bad": []
+    },
+    {
+      "screen": "menu-390x844",
+      "w": 390,
+      "h": 844,
+      "scrollW": 390,
+      "scrollH": 844,
+      "bad": []
+    },
+    {
+      "screen": "garage-390x844",
+      "w": 390,
+      "h": 844,
+      "scrollW": 390,
+      "scrollH": 844,
+      "bad": []
+    },
+    {
+      "screen": "race-390x844",
+      "w": 390,
+      "h": 844,
+      "scrollW": 390,
+      "scrollH": 844,
+      "bad": []
+    },
+    {
+      "screen": "pause-390x844",
+      "w": 390,
+      "h": 844,
+      "scrollW": 390,
+      "scrollH": 844,
+      "bad": []
+    },
+    {
+      "screen": "result-390x844",
+      "w": 390,
+      "h": 844,
+      "scrollW": 390,
+      "scrollH": 844,
+      "bad": []
+    },
+    {
+      "screen": "menu-360x640",
+      "w": 360,
+      "h": 640,
+      "scrollW": 360,
+      "scrollH": 640,
+      "bad": []
+    },
+    {
+      "screen": "garage-360x640",
+      "w": 360,
+      "h": 640,
+      "scrollW": 360,
+      "scrollH": 640,
+      "bad": []
+    },
+    {
+      "screen": "settings-360x640",
+      "w": 360,
+      "h": 640,
+      "scrollW": 360,
+      "scrollH": 640,
+      "bad": []
+    },
+    {
+      "screen": "credits-360x640",
+      "w": 360,
+      "h": 640,
+      "scrollW": 360,
+      "scrollH": 640,
+      "bad": []
+    },
+    {
+      "screen": "race-360x640",
+      "w": 360,
+      "h": 640,
+      "scrollW": 360,
+      "scrollH": 640,
+      "bad": []
+    },
+    {
+      "screen": "pause-360x640",
+      "w": 360,
+      "h": 640,
+      "scrollW": 360,
+      "scrollH": 640,
+      "bad": []
+    },
+    {
+      "screen": "result-360x640",
+      "w": 360,
+      "h": 640,
+      "scrollW": 360,
+      "scrollH": 640,
+      "bad": []
+    },
+    {
+      "screen": "menu-1280x800",
+      "w": 1280,
+      "h": 800,
+      "scrollW": 1280,
+      "scrollH": 800,
+      "bad": []
+    },
+    {
+      "screen": "garage-1280x800",
+      "w": 1280,
+      "h": 800,
+      "scrollW": 1280,
+      "scrollH": 800,
+      "bad": []
+    },
+    {
+      "screen": "settings-1280x800",
+      "w": 1280,
+      "h": 800,
+      "scrollW": 1280,
+      "scrollH": 800,
+      "bad": []
+    },
+    {
+      "screen": "credits-1280x800",
+      "w": 1280,
+      "h": 800,
+      "scrollW": 1280,
+      "scrollH": 800,
+      "bad": []
+    },
+    {
+      "screen": "race-1280x800",
+      "w": 1280,
+      "h": 800,
+      "scrollW": 1280,
+      "scrollH": 800,
+      "bad": []
+    },
+    {
+      "screen": "pause-1280x800",
+      "w": 1280,
+      "h": 800,
+      "scrollW": 1280,
+      "scrollH": 800,
+      "bad": []
+    },
+    {
+      "screen": "result-1280x800",
+      "w": 1280,
+      "h": 800,
+      "scrollW": 1280,
+      "scrollH": 800,
+      "bad": []
+    },
+    {
+      "screen": "menu-844x390",
+      "w": 844,
+      "h": 390,
+      "scrollW": 844,
+      "scrollH": 390,
+      "bad": []
+    },
+    {
+      "screen": "garage-844x390",
+      "w": 844,
+      "h": 390,
+      "scrollW": 844,
+      "scrollH": 390,
+      "bad": []
+    },
+    {
+      "screen": "settings-844x390",
+      "w": 844,
+      "h": 390,
+      "scrollW": 844,
+      "scrollH": 390,
+      "bad": []
+    },
+    {
+      "screen": "credits-844x390",
+      "w": 844,
+      "h": 390,
+      "scrollW": 844,
+      "scrollH": 390,
+      "bad": []
+    },
+    {
+      "screen": "race-844x390",
+      "w": 844,
+      "h": 390,
+      "scrollW": 844,
+      "scrollH": 390,
+      "bad": []
+    },
+    {
+      "screen": "pause-844x390",
+      "w": 844,
+      "h": 390,
+      "scrollW": 844,
+      "scrollH": 390,
+      "bad": []
+    },
+    {
+      "screen": "result-844x390",
+      "w": 844,
+      "h": 390,
+      "scrollW": 844,
+      "scrollH": 390,
+      "bad": []
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "externalRequests": [],
+  "metrics": [
+    {
+      "engine": "three.js r170 / WebGL2",
+      "quality": "low",
+      "effectiveQuality": "low",
+      "camera": "chase",
+      "drawCalls": 68,
+      "triangles": 60232,
+      "geometries": 80,
+      "textures": 15,
+      "shadowMap": 0,
+      "bloom": false,
+      "pixelRatio": 1,
+      "renderMeanMs": 191.17966195303327,
+      "particles": 62,
+      "marks": 0,
+      "frames": 16,
+      "meanMs": 432.15625000046566,
+      "p95Ms": 2747,
+      "trackSamples": 288,
+      "dpr": 1,
+      "backgroundBytes": 0
+    },
+    {
+      "engine": "three.js r170 / WebGL2",
+      "quality": "low",
+      "effectiveQuality": "low",
+      "camera": "chase",
+      "drawCalls": 67,
+      "triangles": 55626,
+      "geometries": 81,
+      "textures": 15,
+      "shadowMap": 0,
+      "bloom": false,
+      "pixelRatio": 1,
+      "renderMeanMs": 246.63074780583136,
+      "particles": 64,
+      "marks": 0,
+      "frames": 34,
+      "meanMs": 387.6088235299377,
+      "p95Ms": 2244.10000000149,
+      "trackSamples": 320,
+      "dpr": 1,
+      "backgroundBytes": 0
+    },
+    {
+      "engine": "three.js r170 / WebGL2",
+      "quality": "low",
+      "effectiveQuality": "low",
+      "camera": "chase",
+      "drawCalls": 81,
+      "triangles": 64586,
+      "geometries": 78,
+      "textures": 14,
+      "shadowMap": 0,
+      "bloom": false,
+      "pixelRatio": 1,
+      "renderMeanMs": 373.5492147499388,
+      "particles": 0,
+      "marks": 0,
+      "frames": 54,
+      "meanMs": 414.3462962971793,
+      "p95Ms": 2244.10000000149,
+      "trackSamples": 320,
+      "dpr": 1,
+      "backgroundBytes": 0
+    }
+  ],
+  "passed": false,
+  "failure": "TimeoutError: Waiting failed: 60000ms exceeded\n    at new WaitTask (file:///<repo-root>/tests/node_modules/puppeteer-core/lib/esm/puppeteer/common/WaitTask.js:45:34)\n    at IsolatedWorld.waitForFunction (file:///<repo-root>/tests/node_modules/puppeteer-core/lib/esm/puppeteer/api/Realm.js:22:26)\n    at CdpFrame.waitForFunction (file:///<repo-root>/tests/node_modules/puppeteer-core/lib/esm/puppeteer/api/Frame.js:568:43)\n    at CdpFrame.<anonymous> (file:///<repo-root>/tests/node_modules/puppeteer-core/lib/esm/puppeteer/util/decorators.js:101:27)\n    at CdpPage.waitForFunction (file:///<repo-root>/tests/node_modules/puppeteer-core/lib/esm/puppeteer/api/Page.js:1430:37)\n    at file:///<repo-root>/tests/mini-kart-3d/e2e.mjs:64:411",
+  "finishedAt": "2026-10-01T08:17:16.655Z"
+}

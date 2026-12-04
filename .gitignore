@@ -1,0 +1,38 @@
+# 실행·빌드 산출물 (저장소에 넣지 않음)
+node_modules/
+dist/
+logs/
+*.log
+runtime/
+import/
+_backup/
+_trash/
+_staging/
+titles/.swap-*/
+titles/.importing-*/
+config.json
+data/
+license.key
+license-build.local.json
+uninstall.exe
+VERSION.txt
+# 테스트 결과물
+tests/**/shots/
+tests/**/*.png
+tools/**/*.png
+tests/studio/legacy/
+
+# GitHub 업로드 제외: 로컬 비밀 설정과 인증 파일
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.p12
+
+# Private linked license source and QA outputs
+*.generated.cs
+license-vectors.json
+tests/**/artifacts/
+
+*.mcp-backup-*

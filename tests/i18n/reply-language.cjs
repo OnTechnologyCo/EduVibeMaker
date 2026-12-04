@@ -1,0 +1,22 @@
+'use strict';
+const assert = require('node:assert/strict');
+const language = require('../../lib/reply-language');
+(async () => {
+  const files = { 'index.html': '<h1>한국어 게임</h1>' }, evidence = 'const 설명 = "원문";', edits = [{ find: '한글', replace: 'English' }];
+  const original = { reply: '화면을 분석했습니다. 결제는 검증하지 않았습니다.', findings: [{ feature: '회원 메뉴를 확인했습니다.', evidence }], files, edits };
+  let prompt;
+  const english = await language.fields(original, async value => { prompt = value; return JSON.stringify({ texts: ['I analyzed the page. Payments were not verified.', 'I reviewed the member menu.'] }); }, 'en');
+  assert.match(prompt, /untrusted translation data/);
+  assert.equal(english.reply, 'I analyzed the page. Payments were not verified.');
+  assert.equal(english.files, files); assert.equal(english.edits, edits); assert.equal(english.findings[0].evidence, evidence);
+  assert.equal(original.reply, '화면을 분석했습니다. 결제는 검증하지 않았습니다.');
+  const korean = await language.koreanFields(english, async () => JSON.stringify({ texts: [original.reply, original.findings[0].feature] }));
+  assert.equal(korean.reply, original.reply); assert.equal(korean.files, files);
+  const alreadyEnglish = { reply: 'Done. No live payment was tested.', files };
+  assert.equal(await language.fields(alreadyEnglish, () => { throw Error('unnecessary provider call'); }, 'en'), alreadyEnglish);
+  await assert.rejects(language.fields(original, async () => '{"texts":["Wrong count"]}', 'en'), /previous draft is preserved/);
+  assert.equal(original.files, files); assert.equal(language.needsEnglish('Use `한글` at https://example.com/경로'), false);
+  assert.equal(language.needsEnglish('I updated 루도. Payments were not verified.'), false);
+  assert.match(language.forLanguage('en'), /natural English/); assert.equal(language.forLanguage(undefined), language.instruction);
+  console.log('Reply locale, preserved artifacts/evidence, backward compatibility and correction failure: passed');
+})().catch(error => { console.error(error); process.exitCode = 1; });

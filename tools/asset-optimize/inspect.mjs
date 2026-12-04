@@ -1,0 +1,11 @@
+import { NodeIO } from '@gltf-transform/core';
+import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
+const io = new NodeIO().registerExtensions(ALL_EXTENSIONS);
+const doc = await io.read(process.argv[2]);
+const r = doc.getRoot();
+console.log('meshes', r.listMeshes().map(m => m.getName() + ':' + m.listPrimitives().map(p => p.getAttribute('POSITION').getCount()).join('+')));
+console.log('skins', r.listSkins().map(s => s.getName() + ' joints=' + s.listJoints().length));
+console.log('materials', r.listMaterials().map(m => m.getName()));
+console.log('textures', r.listTextures().map(t => t.getName() + ' ' + t.getURI() + ' ' + (t.getImage()||[]).length));
+console.log('anims', r.listAnimations().length, r.listAnimations().map(a => a.getName() + '(' + (a.listSamplers()[0]?.getInput()?.getMaxNormalized?.([])||[''])  + ')').join(', '));
+if (process.argv[3]) console.log('joints', r.listSkins()[0]?.listJoints().map(j => j.getName()).join(','));

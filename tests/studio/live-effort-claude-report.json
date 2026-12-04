@@ -1,0 +1,12 @@
+{
+  "at": "2026-10-04T07:33:35.368Z",
+  "providers": [
+    {
+      "id": "claude",
+      "status": "connected",
+      "effort": "low",
+      "reply": "connection ok"
+    }
+  ],
+  "openai": "No API key supplied; request/response tested with mock in integration test."
+}

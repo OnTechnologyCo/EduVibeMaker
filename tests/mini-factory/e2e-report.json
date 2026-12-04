@@ -1,0 +1,104 @@
+{
+  "ok": true,
+  "errors": [],
+  "external": [],
+  "results": [
+    "390x844:menu",
+    "390x844:play",
+    "390x844:settings",
+    "390x844:result",
+    "390x844:pause",
+    "390x844:help",
+    "390x844:missions",
+    "390x844:sandbox",
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "metrics": {
+        "frames": 69,
+        "totalMs": 39.99999998509884,
+        "maxMs": 1,
+        "errors": 0,
+        "maxParticles": 0,
+        "averageMs": 0.5797101447115773,
+        "objects": 10,
+        "particles": 0
+      }
+    },
+    "360x640:menu",
+    "360x640:play",
+    "360x640:settings",
+    "360x640:result",
+    "360x640:pause",
+    "360x640:help",
+    "360x640:missions",
+    "360x640:sandbox",
+    {
+      "viewport": [
+        360,
+        640
+      ],
+      "metrics": {
+        "frames": 67,
+        "totalMs": 37.3000000230968,
+        "maxMs": 1,
+        "errors": 0,
+        "maxParticles": 0,
+        "averageMs": 0.5567164182551761,
+        "objects": 10,
+        "particles": 0
+      }
+    },
+    "1280x800:menu",
+    "1280x800:play",
+    "1280x800:settings",
+    "1280x800:result",
+    "1280x800:pause",
+    "1280x800:help",
+    "1280x800:missions",
+    "1280x800:sandbox",
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "metrics": {
+        "frames": 82,
+        "totalMs": 48.69999999925494,
+        "maxMs": 1.199999999254942,
+        "errors": 0,
+        "maxParticles": 0,
+        "averageMs": 0.5939024390153042,
+        "objects": 10,
+        "particles": 0
+      }
+    },
+    "844x390:menu",
+    "844x390:play",
+    "844x390:settings",
+    "844x390:result",
+    "844x390:pause",
+    "844x390:help",
+    "844x390:missions",
+    "844x390:sandbox",
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "metrics": {
+        "frames": 66,
+        "totalMs": 36.600000001490116,
+        "maxMs": 1.4000000022351742,
+        "errors": 0,
+        "maxParticles": 0,
+        "averageMs": 0.5545454545680321,
+        "objects": 10,
+        "particles": 0
+      }
+    }
+  ],
+  "screenshots": "<repo-root>\\tests\\mini-factory\\screenshots"
+}

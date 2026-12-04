@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>분수 피자 팩토리 · EduVibeMaker</title>
+<script src="/ui/eduvibe-sdk.js"></script>
+<style>
+:root{--bg:#fff7ed;--card:#ffffff;--ink:#1e293b;--muted:#64748b;--accent:#ea580c;--green:#16a34a;--red:#dc2626;--line:#fed7aa}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,#ffedd5,#fff7ed 40%);color:var(--ink);font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif}
+.app{max-width:940px;margin:0 auto;padding:18px 16px 48px}
+.hud{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:18px}
+.hud-item{font-weight:800;font-size:15px}
+.hud-item span{color:var(--accent)}
+
+.stage{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+@media(max-width:740px){.stage{grid-template-columns:1fr}}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 10px 26px rgba(234,88,12,.08)}
+
+.order-box{background:#fffbeb;border:2px dashed #f59e0b;border-radius:16px;padding:16px;text-align:center;margin-bottom:16px}
+.order-customer{font-size:14px;font-weight:700;color:#b45309;margin-bottom:6px}
+.frac-big{display:inline-flex;flex-direction:column;align-items:center;font-size:44px;font-weight:900;color:#c2410c;line-height:1;margin:4px 0}
+.frac-big .bar{width:64px;height:5px;background:#c2410c;border-radius:99px;margin:6px 0}
+.order-note{font-size:14px;color:#475569;margin-top:8px;font-weight:600}
+
+.ctrl-label{font-size:13.5px;font-weight:800;color:#475569;margin:14px 0 8px}
+.denom-btns{display:flex;flex-wrap:wrap;gap:8px}
+.denom-btn{flex:1;min-width:54px;padding:10px 8px;border-radius:12px;border:2px solid #cbd5e1;background:#f8fafc;font:800 15px inherit;cursor:pointer;transition:all .15s}
+.denom-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;transform:scale(1.04)}
+
+.pizza-wrap{display:flex;flex-direction:column;align-items:center}
+svg.pizza{width:100%;max-width:340px;height:auto;cursor:pointer;user-select:none;filter:drop-shadow(0 12px 20px rgba(154,52,18,.18))}
+.slice{transition:transform .14s,fill .14s;transform-origin:160px 160px}
+.slice:hover{opacity:.92}
+.live-frac{margin-top:12px;font-size:17px;font-weight:800;color:#0f172a;background:#f1f5f9;padding:8px 16px;border-radius:999px}
+
+.btn-row{display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;padding:13px 16px;border-radius:14px;border:0;font:800 16px inherit;cursor:pointer}
+.btn.serve{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;box-shadow:0 4px 0 #166534}
+.btn.serve:active{transform:translateY(2px)}
+.btn.hint{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;flex:0.6}
+.btn.clear{background:#f1f5f9;color:#334155;flex:0.5}
+
+.feedback{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:14px;font-weight:700;line-height:1.5;display:none}
+.feedback.ok{display:block;background:#dcfce7;color:#166534;border:1px solid #86efac}
+.feedback.err{display:block;background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
+.feedback.info{display:block;background:#e0f2fe;color:#075985;border:1px solid #7dd3fc}
+
+.done-card{background:var(--card);border:2px solid #86efac;border-radius:24px;padding:28px;text-align:center;box-shadow:0 14px 36px rgba(22,163,74,.12)}
+.done-card h2{margin:0 0 8px;font-size:28px;color:#15803d}
+.stat-row{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:18px 0}
+.stat-pill{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px 18px;font-weight:800}
+.stat-pill b{display:block;font-size:22px;color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="hud">
+    <div class="hud-item">미션 <span id="roundTxt">1 / 8</span></div>
+    <div class="hud-item">점수 <span id="scoreTxt">0</span>점</div>
+    <div class="hud-item">연속 정답 <span id="streakTxt">0</span>🔥</div>
+    <div class="hud-item">경과 시간 <span id="timeTxt">0초</span></div>
+  </div>
+
+  <div id="gameArea" class="stage">
+    <section class="panel">
+      <div class="order-box">
+        <div class="order-customer" id="customerTxt">손님 주문</div>
+        <div class="frac-big"><span id="ordNum">1</span><span class="bar"></span><span id="ordDen">2</span></div>
+        <div class="order-note" id="orderNote">피자를 똑같이 자른 뒤 토핑 조각을 눌러 선택하세요!</div>
+      </div>
+
+      <div class="ctrl-label">1단계: 피자를 몇 등분으로 자를까요? (분모)</div>
+      <div class="denom-btns" id="denomBtns"></div>
+
+      <div class="ctrl-label">2단계: 오른쪽 피자에서 조각을 클릭해 토핑을 올리세요 (분자)</div>
+      <div class="btn-row">
+        <button type="button" class="btn clear" id="clearBtn">초기화</button>
+        <button type="button" class="btn hint" id="hintBtn">힌트</button>
+        <button type="button" class="btn serve" id="serveBtn">피자 서빙하기!</button>
+      </div>
+      <div class="feedback" id="feedback"></div>
+    </section>
+
+    <section class="panel pizza-wrap">
+      <svg class="pizza" id="pizzaSvg" viewBox="0 0 320 320" role="img" aria-label="분수 피자"></svg>
+      <div class="live-frac" id="liveFrac">현재 만든 분수: 0 / 4</div>
+    </section>
+  </div>
+
+  <div id="doneArea" class="done-card" hidden></div>
+</div>
+
+<script>
+EduVibe.mountTopBar(null, '분수 피자 팩토리 (초등 수학)');
+
+const ROUNDS = [
+  { num: 1, den: 2, label: '기본 분수 1/2', note: '피자 반 판을 만들어 주세요!', hint: '2등분 중 1조각(또는 4등분 중 2조각)을 선택하면 1/2이에요.' },
+  { num: 3, den: 4, label: '진분수 3/4', note: '4조각 중 3조각에 페퍼로니를 올려 주세요!', hint: '분모가 4이므로 4등분 버튼(또는 8등분 중 6조각)을 활용해 보세요.' },
+  { num: 2, den: 3, label: '진분수 2/3', note: '3등분한 피자 중 2조각을 주문합니다!', hint: '3등분에서 2조각, 또는 6등분에서 4조각이 같아요.' },
+  { num: 3, den: 5, label: '진분수 3/5', note: '다섯 친구 중 세 명이 먹을 만큼 주세요!', hint: '5등분 버튼을 누른 뒤 3조각을 클릭하세요.' },
+  { num: 5, den: 6, label: '진분수 5/6', note: '한 조각만 남기고 모두 토핑을 올려 주세요!', hint: '6등분 중 5조각을 선택하면 5/6가 됩니다.' },
+  { num: 1, den: 2, mustDen: 6, label: '크기가 같은 분수 (1/2 = 3/6)', note: '도전! 6등분 판을 사용해 1/2과 같은 양을 만들어 보세요!', hint: '6등분 피자의 절반은 3조각(3/6)입니다.' },
+  { num: 2, den: 3, mustDen: 6, label: '크기가 같은 분수 (2/3 = 4/6)', note: '도전! 6등분 판으로 2/3와 크기가 같은 피자를 만들어 보세요!', hint: '2/3의 분모·분자에 각각 2를 곱하면 4/6이에요.' },
+  { num: 3, den: 4, mustDen: 8, label: '크기가 같은 분수 (3/4 = 6/8)', note: '최종 미션! 8등분 판으로 3/4과 같은 양을 서빙하세요!', hint: '3/4의 분모·분자에 2를 곱하면 6/8입니다.' },
+];
+
+const DENOMS = [2, 3, 4, 5, 6, 8];
+let idx = 0, score = 0, streak = 0, correctFirstTry = 0, roundFailed = false;
+let currentDen = 4, selected = new Set();
+const wrongTopics = [];
+const startMs = Date.now();
+
+const $svg = document.getElementById('pizzaSvg');
+const $fb = document.getElementById('feedback');
+
+const timerId = setInterval(() => {
+  document.getElementById('timeTxt').textContent = Math.floor((Date.now() - startMs) / 1000) + '초';
+}, 500);
+
+function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+
+function renderDenomButtons() {
+  const host = document.getElementById('denomBtns');
+  host.innerHTML = '';
+  DENOMS.forEach(d => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'denom-btn' + (d === currentDen ? ' active' : '');
+    b.textContent = d + '등분';
+    b.onclick = () => {
+      currentDen = d;
+      selected = new Set();
+      renderDenomButtons();
+      drawPizza();
+    };
+    host.appendChild(b);
+  });
+}
+
+function drawPizza() {
+  $svg.innerHTML = '';
+  const cx = 160, cy = 160, r = 132;
+  // Crust
+  const crust = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  crust.setAttribute('cx', cx); crust.setAttribute('cy', cy); crust.setAttribute('r', r + 14);
+  crust.setAttribute('fill', '#d97706'); crust.setAttribute('stroke', '#92400e'); crust.setAttribute('stroke-width', '5');
+  $svg.appendChild(crust);
+
+  for (let i = 0; i < currentDen; i++) {
+    const a0 = (i / currentDen) * Math.PI * 2 - Math.PI / 2;
+    const a1 = ((i + 1) / currentDen) * Math.PI * 2 - Math.PI / 2;
+    const x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0);
+    const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+    const largeArc = (a1 - a0) > Math.PI ? 1 : 0;
+    const isSel = selected.has(i);
+
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('class', 'slice');
+    g.style.cursor = 'pointer';
+
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', `M ${cx} ${cy} L ${x0.toFixed(1)} ${y0.toFixed(1)} A ${r} ${r} 0 ${largeArc} 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z`);
+    path.setAttribute('fill', isSel ? '#ef4444' : '#fde68a');
+    path.setAttribute('stroke', '#fff7ed');
+    path.setAttribute('stroke-width', '4');
+    g.appendChild(path);
+
+    if (isSel) {
+      const mid = (a0 + a1) / 2;
+      const px = cx + r * 0.56 * Math.cos(mid), py = cy + r * 0.56 * Math.sin(mid);
+      const pep = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      pep.setAttribute('cx', px.toFixed(1)); pep.setAttribute('cy', py.toFixed(1)); pep.setAttribute('r', currentDen >= 6 ? '11' : '15');
+      pep.setAttribute('fill', '#991b1b');
+      g.appendChild(pep);
+
+      const bas = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      bas.setAttribute('cx', (cx + r * 0.34 * Math.cos(mid + 0.12)).toFixed(1));
+      bas.setAttribute('cy', (cy + r * 0.34 * Math.sin(mid + 0.12)).toFixed(1));
+      bas.setAttribute('r', '6'); bas.setAttribute('fill', '#16a34a');
+      g.appendChild(bas);
+    }
+
+    g.onclick = () => {
+      if (selected.has(i)) selected.delete(i);
+      else selected.add(i);
+      drawPizza();
+    };
+    $svg.appendChild(g);
+  }
+  document.getElementById('liveFrac').textContent = `현재 만든 분수: ${selected.size} / ${currentDen}`;
+}
+
+function loadRound() {
+  const r = ROUNDS[idx];
+  roundFailed = false;
+  selected = new Set();
+  currentDen = r.mustDen || (r.den === 5 ? 5 : 4);
+  document.getElementById('roundTxt').textContent = `${idx + 1} / ${ROUNDS.length}`;
+  document.getElementById('customerTxt').textContent = `주문 #${idx + 1} · ${r.label}`;
+  document.getElementById('ordNum').textContent = r.num;
+  document.getElementById('ordDen').textContent = r.den;
+  document.getElementById('orderNote').textContent = r.note;
+  $fb.className = 'feedback';
+  $fb.textContent = '';
+  renderDenomButtons();
+  drawPizza();
+}
+
+document.getElementById('clearBtn').onclick = () => { selected = new Set(); drawPizza(); };
+document.getElementById('hintBtn').onclick = () => {
+  $fb.className = 'feedback info';
+  $fb.textContent = '힌트: ' + ROUNDS[idx].hint;
+};
+
+document.getElementById('serveBtn').onclick = () => {
+  const r = ROUNDS[idx];
+  const n = selected.size, d = currentDen;
+  const valueMatch = n * r.den === r.num * d;
+  const denMatch = !r.mustDen || d === r.mustDen;
+
+  if (valueMatch && denMatch) {
+    EduVibe.sfxCorrect();
+    streak += 1;
+    if (!roundFailed) correctFirstTry += 1;
+    const gained = roundFailed ? 80 : 100 + Math.min(streak - 1, 5) * 10;
+    score += gained;
+    document.getElementById('scoreTxt').textContent = score;
+    document.getElementById('streakTxt').textContent = streak;
+    const g = gcd(n, d);
+    const eqText = d !== r.den ? ` (${n}/${d} = ${n / g}/${d / g} 크기가 같은 분수!)` : '';
+    $fb.className = 'feedback ok';
+    $fb.textContent = `정답! ${n}/${d} 피자를 완벽하게 서빙했어요! +${gained}점${eqText}`;
+
+    setTimeout(() => {
+      idx += 1;
+      if (idx < ROUNDS.length) loadRound();
+      else finishLesson();
+    }, 1150);
+  } else {
+    EduVibe.sfxWrong();
+    streak = 0;
+    document.getElementById('streakTxt').textContent = 0;
+    if (!roundFailed) {
+      roundFailed = true;
+      wrongTopics.push(r.label);
+    }
+    $fb.className = 'feedback err';
+    if (valueMatch && !denMatch) {
+      $fb.textContent = `분수의 크기는 맞지만, 이번 도전은 ${r.mustDen}등분 판을 사용해야 해요! (${r.mustDen}등분 버튼을 눌러보세요)`;
+    } else {
+      $fb.textContent = `아쉬워요! 만든 피자는 ${n}/${d}이에요. 목표는 ${r.num}/${r.den}입니다. 다시 도전해 보세요!`;
+    }
+  }
+};
+
+async function finishLesson() {
+  clearInterval(timerId);
+  EduVibe.sfxWin();
+  const durationSec = Math.max(1, Math.round((Date.now() - startMs) / 1000));
+  const accuracy = Math.round((correctFirstTry / ROUNDS.length) * 100);
+  const maxScore = 100 * ROUNDS.length + 200;
+
+  const rep = await EduVibe.reportResult({
+    lessonId: 'fraction-pizza-lab',
+    lessonTitle: '분수 피자 팩토리',
+    gradeLevel: 'elementary',
+    subject: '수학',
+    score,
+    maxScore,
+    accuracy,
+    durationSec,
+    wrongItems: wrongTopics,
+    bestKey: 'ev_fraction_best',
+  });
+
+  document.getElementById('gameArea').hidden = true;
+  const done = document.getElementById('doneArea');
+  done.hidden = false;
+  done.innerHTML =
+    `<h2>분수 피자 마스터 완료!</h2>` +
+    `<p style="color:#475569;margin:0">8개의 분수 주문을 모두 성공적으로 완료했어요.</p>` +
+    `<div class="stat-row">` +
+    `<div class="stat-pill">총점<b>${score}점</b></div>` +
+    `<div class="stat-pill">첫 시도 정답률<b>${accuracy}%</b></div>` +
+    `<div class="stat-pill">소요 시간<b>${durationSec}초</b></div>` +
+    `</div>` +
+    `<p style="font-size:14px;color:${rep.ok ? '#15803d' : '#b45309'};font-weight:700">${rep.ok ? '✓ 선생님 교실 대시보드에 결과가 자동 기록되었습니다!' : '결과 로컬 저장 완료'}</p>` +
+    (wrongTopics.length ? `<p style="font-size:13.5px;color:#b91c1c">복습 추천 개념: ${wrongTopics.join(', ')}</p>` : `<p style="font-size:13.5px;color:#15803d">모든 분수 미션을 한 번에 통과했어요!</p>`) +
+    `<div id="shareSlot"></div>` +
+    `<div class="btn-row" style="max-width:420px;margin:20px auto 0">` +
+    `<button type="button" class="btn serve" onclick="location.reload()">다시 도전하기</button>` +
+    `<button type="button" class="btn clear" onclick="location.href='/'">교실 홈으로</button>` +
+    `</div>`;
+  EduVibe.renderShareWidget(document.getElementById('shareSlot'), {
+    lessonId: 'fraction-pizza-lab', lessonTitle: '분수 피자 팩토리', resultId: rep.record?.id, score, maxScore, accuracy, durationSec
+  });
+}
+
+loadRound();
+</script>
+</body>
+</html>

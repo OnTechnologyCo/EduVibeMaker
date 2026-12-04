@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';
+import {Race,Track,COURSES,defaultSave,validateSave} from '../../titles/mini-kart/core.mjs';
+import {heightAt,SCALE,worldPoint} from '../../titles/mini-kart/world3d.mjs';
+const checks=[];
+const r=new Race();r.phase='racing';for(let i=0;i<180;i++)r.step(1/60,{steer:0});const speedBefore=r.cars[0].speed;for(let i=0;i<90;i++)r.step(1/60,{steer:0,brake:true});assert(r.cars[0].speed<speedBefore*.45);checks.push('브레이크 실제 속도 감소');
+const tr=r.track,c=r.cars[0],edge=tr.at(c.total,tr.width*.85);c.x=edge.x;c.y=edge.y;r.step(1/60,{steer:0});assert(tr.nearest(c.x,c.y).distance<=tr.width*.73-9.9);checks.push('3D 가드레일과 일치하는 차량 경계 충돌');
+for(const def of COURSES){const track=new Track(def);assert(Math.abs(heightAt(track,0)-heightAt(track,track.length))<1e-8);for(let i=0;i<1000;i++){const d=i/1000*track.length,p=track.at(d),v=worldPoint(p.x,p.y,heightAt(track,d));assert([v.x,v.y,v.z].every(Number.isFinite));assert(Math.abs(heightAt(track,d+.1)-heightAt(track,d))<.03);}}checks.push('3개 3D 코스의 폐곡선 높이 연속성 및 3,000개 좌표 유한성');
+const old={version:1,coins:777,owned:['breeze','flare'],car:'flare',course:2,mode:'time',sound:false,assist:false,records:{'garden:race':73.2},wins:8};const migrated=validateSave(old);for(const key of Object.keys(old))assert.deepEqual(migrated[key],old[key]);assert.equal(migrated.quality,'auto');assert.equal(migrated.camera,'chase');checks.push('이전 버전 저장 필드 전체 보존');
+const normalized=validateSave({...defaultSave(),quality:'invalid',camera:'invalid'});assert.equal(normalized.quality,'auto');assert.equal(normalized.camera,'chase');checks.push('잘못된 그래픽/카메라 설정 안전 기본값');
+const result={at:new Date().toISOString(),passed:true,checks,speedBefore,speedAfter:r.cars[0].speed};fs.writeFileSync(new URL('./3d-contract-report.json',import.meta.url),JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));

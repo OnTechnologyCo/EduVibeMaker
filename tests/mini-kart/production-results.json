@@ -1,0 +1,32 @@
+{
+  "startedAt": "2026-09-26T13:53:36.185Z",
+  "base": "http://127.0.0.1:18188",
+  "errors": [],
+  "externalRequests": [],
+  "passed": true,
+  "portalGames": 14,
+  "testHookDisabled": true,
+  "wallSeconds": 53.92,
+  "result": {
+    "rank": 1,
+    "time": 54.68333333333151,
+    "mode": "race",
+    "course": "garden",
+    "car": "breeze",
+    "coins": 100,
+    "boosts": 16,
+    "drift": 435
+  },
+  "metrics": {
+    "frames": 360,
+    "meanMs": 0.5950000000056914,
+    "p95Ms": 0.8999999994412065,
+    "renderMeanMs": 0.4049673817000337,
+    "particles": 64,
+    "marks": 178,
+    "trackSamples": 288,
+    "dpr": 2,
+    "backgroundBytes": 10992640
+  },
+  "finishedAt": "2026-09-26T13:54:41.497Z"
+}
