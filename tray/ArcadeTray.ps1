@@ -28,7 +28,7 @@ $TunnelStatusFile = Join-Path $GamesDir 'data\tunnel-status.json'
 $AdminPortForTunnel = if ($Config -and $Config.adminPort) { [int]$Config.adminPort } elseif ($Port -eq 65535) { 18189 } else { $Port + 1 }
 $LogDir    = Join-Path $GamesDir 'logs'
 $TrayLog   = Join-Path $LogDir 'tray.log'
-$StartupLnk = Join-Path ([Environment]::GetFolderPath('Startup')) '억만 아케이드 서버.lnk'
+$StartupLnk = Join-Path ([Environment]::GetFolderPath('Startup')) 'EduVibeMaker 교실 서버.lnk'
 New-Item -ItemType Directory -Force $LogDir | Out-Null
 
 # 트레이는 하나만
@@ -177,8 +177,10 @@ $miOpenLocal = New-Object System.Windows.Forms.ToolStripMenuItem '이 PC에서 �
 $miCopy = New-Object System.Windows.Forms.ToolStripMenuItem '사이트 주소 복사'
 $miRestart = New-Object System.Windows.Forms.ToolStripMenuItem '서버 재시작'
 $miToggle = New-Object System.Windows.Forms.ToolStripMenuItem '서버 중지'
-$miManage = New-Object System.Windows.Forms.ToolStripMenuItem '게임 관리 (가져오기·숨김·삭제)…'
-$miStudio = New-Object System.Windows.Forms.ToolStripMenuItem '관리자 · MCP 연결'
+$miTeacher = New-Object System.Windows.Forms.ToolStripMenuItem '교사 스튜디오 열기 (성취도 · 리포트)'
+$miCommunity = New-Object System.Windows.Forms.ToolStripMenuItem '우리 반 자랑 게시판 열기'
+$miManage = New-Object System.Windows.Forms.ToolStripMenuItem '수업 활동 관리 (가져오기·숨김·삭제)…'
+$miStudio = New-Object System.Windows.Forms.ToolStripMenuItem '관리자 · AI MCP 연결'
 $miTunnel = New-Object System.Windows.Forms.ToolStripMenuItem 'SSHTunnel 외부 접속 설정 / Tunnel'
 $miTunnelState = New-Object System.Windows.Forms.ToolStripMenuItem 'SSHTunnel: 사용 안 함 / Disabled'
 $miTunnelState.Enabled = $false
@@ -196,6 +198,8 @@ $miExit = New-Object System.Windows.Forms.ToolStripMenuItem '종료 (서버도 �
 [void]$menu.Items.Add((New-Object System.Windows.Forms.ToolStripSeparator))
 [void]$menu.Items.Add($miOpen)
 [void]$menu.Items.Add($miOpenLocal)
+[void]$menu.Items.Add($miTeacher)
+[void]$menu.Items.Add($miCommunity)
 [void]$menu.Items.Add($miCopy)
 [void]$menu.Items.Add((New-Object System.Windows.Forms.ToolStripSeparator))
 [void]$menu.Items.Add($miManage)
@@ -279,7 +283,7 @@ function Set-TrayState([string]$s) {
   if ($script:state -ne $s) {
     $script:state = $s
     $notify.Icon = $Icons[$s]
-    $tip = [BillionArcadeUi.Language]::Text("억만 아케이드 서버 - $($StateText[$s]) ($Port)")
+    $tip = [BillionArcadeUi.Language]::Text("EduVibeMaker 교실 서버 - $($StateText[$s]) ($Port)")
     if ($tip.Length -gt 63) { $tip = $tip.Substring(0, 63) }
     $notify.Text = $tip
   }
@@ -293,7 +297,7 @@ function Set-AutoStart([bool]$on) {
     $lnk.TargetPath = Join-Path $env:WINDIR 'System32\wscript.exe'
     $lnk.Arguments = '"' + (Join-Path $TrayDir 'start-tray.vbs') + '"'
     $lnk.WorkingDirectory = $TrayDir
-    $lnk.Description = '억만 아케이드 게임 서버 트레이'
+    $lnk.Description = 'EduVibeMaker 교실 서버 트레이'
     $lnk.Save()
     Write-Log '자동 실행 켬'
   } else {
@@ -305,6 +309,8 @@ function Set-AutoStart([bool]$on) {
 
 $miOpen.Add_Click({ Start-Process ([BillionArcadeUi.Language]::Url($PublicUrl)) })
 $miOpenLocal.Add_Click({ Start-Process ([BillionArcadeUi.Language]::Url($LocalUrl)) })
+$miTeacher.Add_Click({ Start-Process ($LocalUrl + '/teacher') })
+$miCommunity.Add_Click({ Start-Process ($LocalUrl + '/community') })
 $miCopy.Add_Click({ [System.Windows.Forms.Clipboard]::SetText($PublicUrl); Show-Balloon '주소 복사됨' $PublicUrl })
 $miManage.Add_Click({ Show-GameManager })
 $miInbox.Add_Click({ Start-Process explorer.exe $ImportDir })

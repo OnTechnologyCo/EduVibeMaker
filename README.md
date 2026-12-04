@@ -32,7 +32,12 @@
 ### Teacher Studio · Printable Student Learning Report (Print / PDF & Excel CSV)
 ![Teacher Report](docs/screenshots/teacher_report.png)
 
-## Quick Start (Node.js 18+)
+## Quick Start
+
+### Option 1 — Windows One-Click Installer (No Node.js Needed · Recommended)
+Download **`EduVibeMaker-Setup-v1.0.0.exe`** from [**GitHub Releases**](https://github.com/OnTechnologyCo/EduVibeMaker/releases/latest) (bundles Node.js runtime, installs without admin UAC, and includes a system tray launcher for Student Hub, Teacher Studio, Community Showcase, and AI MCP setup).
+
+### Option 2 — Run from Source (Node.js 18+)
 
 ```bash
 node server.js

@@ -36,3 +36,7 @@ license-vectors.json
 tests/**/artifacts/
 
 *.mcp-backup-*
+
+# Inno Setup build outputs
+/build-stage/
+/dist/

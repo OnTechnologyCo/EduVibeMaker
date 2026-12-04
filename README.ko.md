@@ -36,7 +36,13 @@
 
 ---
 
-## 빠른 실행 (Node.js 18+)
+## 빠른 설치 & 실행
+
+### 방법 1 — Windows 간편 설치 프로그램 (Node.js 별도 설치 불필요 · 권장)
+1. [**최신 릴리즈(v1.0.0)**](https://github.com/OnTechnologyCo/EduVibeMaker/releases/latest)에서 **`EduVibeMaker-Setup-v1.0.0.exe`** 를 내려받아 실행합니다. *(Node.js 런타임 내장, 관리자 권한 없이 학교 PC에서도 설치 가능)*
+2. 설치가 끝나면 트레이 아이콘에서 교실 서버가 자동 실행되며, 시작 메뉴/트레이에서 **교실 홈(`/`) · 교사 스튜디오(`/teacher`, 기본 PIN `1234`) · 우리 반 자랑(`/community`) · AI MCP(`/admin`)** 를 바로 열 수 있습니다.
+
+### 방법 2 — 소스코드 직접 실행 (Node.js 18+)
 
 ```bash
 node server.js
